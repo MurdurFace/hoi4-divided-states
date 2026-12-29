@@ -5,7 +5,7 @@ province: what already exists, and where the province's own content goes.
 
 ## What exists
 
-- **A shared Canadian tree** (`data/focus/canada.toml`, 49 focuses). A province without a tree of its own uses all of it, and a breakaway or free city
+- **A shared Canadian tree** (`data/focus/canada.toml`, 69 focuses). A province without a tree of its own uses all of it, and a breakaway or free city
   may too. It has four roots, and a province's own tree keeps whole branches of it with `[[include]]`:
 
 | Root | Branch | Columns | In a province's own tree |
@@ -14,6 +14,7 @@ province: what already exists, and where the province's own content goes.
 | `dsa_ca_the_provincial_books` | Economy: debt, works, power, plants. Up to 8 factories, one research slot | 17 to 27 | Keep it, or hide parts and replace them |
 | `dsa_ca_the_military_district` | Militia | 32 to 38 | Usually keep |
 | `dsa_ca_the_ottawa_question` | Mend Confederation or live without it | 44 to 50 | Usually keep. Hidden from Newfoundland |
+| `dsa_ca_lg_plans_for_the_province` | After the war, 1944 to 1949 | 56 to 73 | Added to the nine provinces' own trees by `tools/content.py`: never include it by hand. Hidden from Newfoundland |
 
 - **The bargain with Ottawa** (`data/world/canada.toml`, `data/events/canada.toml`). Nine provinces have a **standing** with Ottawa from 0 to 100, which starts at
   50 and falls by 1 a month until new terms are signed. Each may ask for a loan, ask for new terms, vote on leaving, or go back. Ottawa spends the Bank of

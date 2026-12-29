@@ -197,7 +197,7 @@ map files, and two mods that change the same file cannot both load.
 | **1.5** | Alaska, Hawaii and the Pacific islands | Built and tested: Hawaii ([design/HAW_tree.md](design/HAW_tree.md)), Alaska ([design/ALK_tree.md](design/ALK_tree.md)), Guam and Samoa. **Released on 25 December 2026** |
 | **1.6** | The other half of the map | Focuses for the 23 states that had none: four regional branches ([design/regional_branches.md](design/regional_branches.md)) and trees for Arizona, Connecticut, Florida, Kansas and Maryland; 102 real officers of 1936 ([design/officers.md](design/officers.md)); real names for divisions ([design/unit_names.md](design/unit_names.md)); news, cables and orders in the style of the time. Built and tested; the runs are in [testing_1_6.md](testing_1_6.md). **Released on 26 December 2026** |
 | **1.7** | New breakaways | Superior, Franklin, Lincoln and Chicago, each with its own tree; federations that can split ([design/breakaways_1_7.md](design/breakaways_1_7.md)). A federation chooses what it is for. Leagues a player founds, peace conferences led by the players, protection for threatened states, and a panel for what a new country needs first ([design/works.md](design/works.md)); for 1.7.1 every rule of the mod with a number or a ladder has a panel drawn with bars and buttons, built and tested ([design/panels.md](design/panels.md)). Built; the runs are in [testing_1_7.md](testing_1_7.md) |
-| **1.8** | The long game | Something to do after 1945: a contest over who is the Union's heir, the end of the war economy, late focuses; the common front against an overseas army ([design/common_front.md](design/common_front.md)). Both are on `dev/1.8`; the long game has not run in the game yet ([testing_1_8.md](testing_1_8.md)) |
+| **1.8** | The long game | Something to do after 1945: a contest over who is the Union's heir, the end of the war economy, late focuses; the common front against an overseas army ([design/common_front.md](design/common_front.md)). Both are on `dev/1.8`, and have run together in five games to January 1955 ([testing_1_8.md](testing_1_8.md)) |
 | **2.0** | The Caribbean | Puerto Rico, Cuba, Hispaniola and the Canal |
 
 **1.0.1, the first players' requests.** From friends playing solo on 1.0.0, Virginia among their states. Built before the five
@@ -233,8 +233,8 @@ section 10). With the setting off it needs its own balance run and multiplayer c
 
 **1.8, the long game.** Moved behind 1.7 on 23 December 2026. Its test runs have to reach 1955, which takes about three times as long as
 a run to January 1945, and nothing in 1.4 to 1.7 needs it. Coming last, it is also tested once against the finished map: the trees of
-1.6 and the federations that can split in 1.7. Still to add before it ships: something after 1945 for the Canadian provinces, which run out
-of focuses before 1950.
+1.6 and the federations that can split in 1.7. The provinces got late focuses of their own on 29 December, and everyone a
+program to choose each year, for the 1950s.
 Built on 28 December 2026 on `dev/1.8`: the states rally when an overseas power takes American ground
 ([design/common_front.md](design/common_front.md)), also when a state brings a foreign army in as its guest, and a country annexed by the invader's ally comes back. The long game was merged the same day.
 

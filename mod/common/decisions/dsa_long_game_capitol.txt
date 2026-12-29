@@ -1,8 +1,8 @@
-dsa_capitol_category = {
+dsa_lg_programs_category = {
 	dsa_lg_state_highway = {
 		icon = generic_construction
 		visible = { date > 1943.1.1 }
-		available = { is_subject = no }
+		available = { OR = { is_subject = no dsa_is_province = yes } }
 		cost = 100
 		fire_only_once = yes
 		days_remove = 180
@@ -18,14 +18,14 @@ dsa_capitol_category = {
 				limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } }
 				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
 			}
-			dsa_strengthen_works = yes
+			if = { limit = { dsa_is_province = yes } dsa_ca_strengthen_works = yes } else = { dsa_strengthen_works = yes }
 		}
 		ai_will_do = { base = 1 modifier = { factor = 0 OR = { NOT = { has_political_power > 175 } dsa_lg_saving_up = yes } } }
 	}
 	dsa_lg_river_works = {
 		icon = generic_electricity
 		visible = { date > 1943.1.1 }
-		available = { is_subject = no }
+		available = { OR = { is_subject = no dsa_is_province = yes } }
 		cost = 150
 		fire_only_once = yes
 		days_remove = 180
@@ -38,14 +38,14 @@ dsa_capitol_category = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
-			dsa_strengthen_farms = yes
+			if = { limit = { dsa_is_province = yes } dsa_ca_strengthen_primary = yes } else = { dsa_strengthen_farms = yes }
 		}
 		ai_will_do = { base = 1 modifier = { factor = 0 OR = { NOT = { has_political_power > 225 } dsa_lg_saving_up = yes } } }
 	}
 	dsa_lg_laboratories = {
 		icon = generic_research
 		visible = { date > 1943.1.1 }
-		available = { is_subject = no }
+		available = { OR = { is_subject = no dsa_is_province = yes } }
 		cost = 200
 		fire_only_once = yes
 		days_remove = 180
@@ -61,7 +61,7 @@ dsa_capitol_category = {
 	dsa_lg_great_terminal = {
 		icon = generic_train
 		visible = { date > 1943.1.1 }
-		available = { is_subject = no }
+		available = { OR = { is_subject = no dsa_is_province = yes } }
 		cost = 250
 		fire_only_once = yes
 		days_remove = 180
@@ -74,9 +74,104 @@ dsa_capitol_category = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
-			dsa_strengthen_standing = yes
+			if = { limit = { dsa_is_province = yes } dsa_ca_strengthen_government = yes } else = { dsa_strengthen_standing = yes }
 		}
 		ai_will_do = { base = 1 modifier = { factor = 0 OR = { NOT = { has_political_power > 325 } dsa_lg_saving_up = yes } } }
+	}
+	dsa_lg_program_housing = {
+		icon = generic_construction
+		visible = { date > 1945.12.31 }
+		available = {  custom_trigger_tooltip = { tooltip = dsa_lg_tt_one_program NOT = { has_country_flag = dsa_lg_program } } }
+		cost = 100
+		fire_only_once = no
+		days_remove = 365
+		complete_effect = {
+			set_country_flag = { flag = dsa_lg_program value = 1 days = 365 }
+			hidden_effect = { set_country_flag = { flag = dsa_lg_program_housing_had value = 1 days = 1460 } }
+			add_timed_idea = { idea = dsa_lg_program_housing_spirit days = 365 }
+			log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] took up the program housing"
+		}
+		remove_effect = {
+		}
+		ai_will_do = { base = 1 modifier = { factor = 3 has_stability < 0.5 } modifier = { factor = 0.2 has_country_flag = dsa_lg_program_housing_had } modifier = { factor = 0 OR = { NOT = { has_political_power > 175 } dsa_lg_saving_up = yes } } }
+	}
+	dsa_lg_program_industry = {
+		icon = generic_factory
+		visible = { date > 1945.12.31 }
+		available = {  custom_trigger_tooltip = { tooltip = dsa_lg_tt_one_program NOT = { has_country_flag = dsa_lg_program } } }
+		cost = 150
+		fire_only_once = no
+		days_remove = 365
+		complete_effect = {
+			set_country_flag = { flag = dsa_lg_program value = 1 days = 365 }
+			hidden_effect = { set_country_flag = { flag = dsa_lg_program_industry_had value = 1 days = 1460 } }
+			log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] took up the program industry"
+		}
+		remove_effect = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { base = 2 modifier = { factor = 0.2 has_country_flag = dsa_lg_program_industry_had } modifier = { factor = 0 OR = { NOT = { has_political_power > 225 } dsa_lg_saving_up = yes } } }
+	}
+	dsa_lg_program_research = {
+		icon = generic_research
+		visible = { date > 1945.12.31 }
+		available = {  custom_trigger_tooltip = { tooltip = dsa_lg_tt_one_program NOT = { has_country_flag = dsa_lg_program } } }
+		cost = 125
+		fire_only_once = no
+		days_remove = 365
+		complete_effect = {
+			set_country_flag = { flag = dsa_lg_program value = 1 days = 365 }
+			hidden_effect = { set_country_flag = { flag = dsa_lg_program_research_had value = 1 days = 1460 } }
+			add_timed_idea = { idea = dsa_lg_program_research_spirit days = 365 }
+			add_tech_bonus = { name = dsa_lg_program_research bonus = 0.25 uses = 1 category = industry category = electronics }
+			log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] took up the program research"
+		}
+		remove_effect = {
+		}
+		ai_will_do = { base = 2 modifier = { factor = 0.2 has_country_flag = dsa_lg_program_research_had } modifier = { factor = 0 OR = { NOT = { has_political_power > 200 } dsa_lg_saving_up = yes } } }
+	}
+	dsa_lg_program_fair = {
+		icon = generic_political_rally
+		visible = { date > 1945.12.31 }
+		available = {  custom_trigger_tooltip = { tooltip = dsa_lg_tt_one_program NOT = { has_country_flag = dsa_lg_program } } }
+		cost = 75
+		fire_only_once = no
+		days_remove = 365
+		complete_effect = {
+			set_country_flag = { flag = dsa_lg_program value = 1 days = 365 }
+			hidden_effect = { set_country_flag = { flag = dsa_lg_program_fair_had value = 1 days = 1460 } }
+			add_timed_idea = { idea = dsa_lg_program_fair_spirit days = 365 }
+			every_neighbor_country = {
+				limit = { NOT = { has_war_with = ROOT } }
+				add_opinion_modifier = { target = ROOT modifier = dsa_lg_fair_op }
+			}
+			log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] took up the program fair"
+		}
+		remove_effect = {
+		}
+		ai_will_do = { base = 1 modifier = { factor = 2 has_country_flag = dsa_agenda_survive } modifier = { factor = 0.2 has_country_flag = dsa_lg_program_fair_had } modifier = { factor = 0 OR = { NOT = { has_political_power > 150 } dsa_lg_saving_up = yes } } }
+	}
+	dsa_lg_program_maneuvers = {
+		icon = generic_military
+		visible = { date > 1945.12.31 }
+		available = { has_war = no custom_trigger_tooltip = { tooltip = dsa_lg_tt_one_program NOT = { has_country_flag = dsa_lg_program } } }
+		cost = 75
+		fire_only_once = no
+		days_remove = 365
+		complete_effect = {
+			set_country_flag = { flag = dsa_lg_program value = 1 days = 365 }
+			hidden_effect = { set_country_flag = { flag = dsa_lg_program_maneuvers_had value = 1 days = 1460 } }
+			add_timed_idea = { idea = dsa_lg_program_maneuvers_spirit days = 365 }
+			army_experience = 25
+			log = "DSA-LOG [GetDateText] long game: [ROOT.GetTag] took up the program maneuvers"
+		}
+		remove_effect = {
+		}
+		ai_will_do = { base = 0.5 modifier = { factor = 4 OR = { has_country_flag = dsa_agenda_expand has_country_flag = dsa_threatened } } modifier = { factor = 0.2 has_country_flag = dsa_lg_program_maneuvers_had } modifier = { factor = 0 OR = { NOT = { has_political_power > 150 } dsa_lg_saving_up = yes } } }
 	}
 	dsa_lg_win_over_a_region = {
 		icon = generic_welfare

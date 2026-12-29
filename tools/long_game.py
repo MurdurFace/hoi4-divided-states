@@ -5,7 +5,8 @@ For every state nation, whatever its focus tree:
   enter its nation, contest a rival's claim and, with half of the states behind it, call a Continental Congress. Washington
   and Columbus hold a claim once they have proclaimed, and recognising either is the same as backing it;
 - after the war: the men come home, the war orders stop (a slump or a boom), foreign missions return;
-- in At the Capitol: public works and winning over a region, for political power nobody else asks for.
+- in State Programs, which provinces and breakaways have too: public works, winning over a region, and from 1946 a program for
+  each year, for political power nobody else asks for.
 
 And dsa_lg_reopen_disputes, for the shared tree's Unfinished Business.
 
@@ -56,6 +57,7 @@ def build(c) -> None:
     congress, lawful, war = f"{p}_lg_congress", f"{p}_lg_lawful_heir", f"{p}_lg_union_war"
     renounced, declined, seated = f"{p}_lg_renounced", f"{p}_lg_place_declined", f"{p}_lg_place_offered"
     REC_W, REC_C = f"{p}_recognises_washington", f"{p}_recognises_columbus"
+    refused = f"{p}_lg_refused"
     begun, loser = f"{p}_columbus_restoration", f"{p}_lg_loser"
     # Asked of a claim, the Congress and a place in the nation. Until 1.8f it was "at peace", and Washington was at war with Japan from 1941 to 1955.
     quiet = f"{p}_lg_quiet_at_home = yes"
@@ -156,8 +158,8 @@ def build(c) -> None:
            f"\t\t\tif = {{ limit = {{ has_country_flag = {war} any_country = {{ has_country_flag = {war} has_war_with = PREV }} }} "
            f"clr_country_flag = {war} {p}_lg_lose_claim = yes }}\n\t\t}}\n\t}}\n}}\n")
     c.emit(f"common/opinion_modifiers/{p}_long_game.txt",
-           f"opinion_modifiers = {{\n\t{p}_lg_honest_broker_op = {{\n\t\tvalue = 20\n\t}}\n\t{p}_lg_mission_op = {{\n\t\tvalue = 25\n\t}}\n}}\n")
-    c.loc += [f' {p}_lg_honest_broker_op: "An honest broker"', f' {p}_lg_mission_op: "Received our mission"']
+           f"opinion_modifiers = {{\n\t{p}_lg_honest_broker_op = {{\n\t\tvalue = 20\n\t}}\n\t{p}_lg_mission_op = {{\n\t\tvalue = 25\n\t}}\n\t{p}_lg_fair_op = {{\n\t\tvalue = 15\n\t\tdecay = 0.5\n\t}}\n}}\n")
+    c.loc += [f' {p}_lg_honest_broker_op: "An honest broker"', f' {p}_lg_mission_op: "Received our mission"', f' {p}_lg_fair_op: "Invited us to its trade fair"']
 
     # -------------------------------------------------------------- events ----
     def event(n: int, picture: str, *options: str, extra: str = "") -> str:
@@ -193,7 +195,9 @@ def build(c) -> None:
         f"add_namespace = {NS}\n",
         # .1 FROM asks for our recognition. The refusal comes first, for a player who lets it lapse.
         event(1, "conference",
-              option("1.a", "base = 45", log("[ROOT.GetTag] would not back [FROM.GetTag]"), answer(14)),
+              option("1.a", "base = 45", log("[ROOT.GetTag] would not back [FROM.GetTag]"), answer(14),
+                     # A person is not asked again and again: in 1.8g one claimant sent 99 requests.
+                     f"if = {{ limit = {{ is_ai = no }} custom_effect_tooltip = {NS}.1.a.tt set_country_flag = {{ flag = {refused}_@FROM value = 1 days = {u['refusal_days']} }} }}"),
               option("1.b", "base = 25 modifier = { factor = 4 is_in_faction_with = FROM } "
                             "modifier = { factor = 1.5 is_neighbor_of = FROM } "
                             "modifier = { factor = 1.5 has_opinion = { target = FROM value > 25 } } "
@@ -309,7 +313,7 @@ def build(c) -> None:
     say = {
         "1.t": "[From.GetNameDefCap] Asks for Recognition",
         "1.d": "A note from [From.GetNameDef], delivered by its envoy this morning, states that it is the rightful heir to the United States and asks that we recognize it as such. The envoy said that recognition would lay no tax on us and call up no men.\\n\\nThe attorney general advises that we can recognize only one claimant at a time, and that a recognition can be withdrawn.",
-        "1.a": "Decline, with regret.", "1.b": "Recognize their claim.",
+        "1.a": "Decline, with regret.", "1.a.tt": f"They will not ask us again for {u['refusal_days'] // 365} years.", "1.b": "Recognize their claim.",
         "2.t": "[From.GetNameDefCap] Offers Us a Place",
         "2.d": "A note from [From.GetNameDef] recalls that we have recognized it as the heir to the Union, and invites us to enter its nation. Our separate government would end. We would send members to its legislature, our Guard would pass under its command, and its flag would fly over our capitol. The note expresses confidence in our answer and sets no date for it.",
         "2.a": "Decline. Our recognition stands.", "2.b": "Accept, and enter the nation.",
@@ -362,7 +366,9 @@ def build(c) -> None:
     # ------------------------------------------- the decisions of the Union ----
     cat = f"{p}_lg_union_category"
     c.emit(f"common/decisions/categories/{p}_long_game.txt",
-           f"{cat} = {{\n\ticon = GFX_decision_category_generic_democracy\n\tallowed = {{ {state} }}\n\tvisible = {{ date > {u['from']} }}\n}}\n")
+           f"{cat} = {{\n\ticon = GFX_decision_category_generic_democracy\n\tallowed = {{ {state} }}\n\tvisible = {{ date > {u['from']} }}\n}}\n"
+           f"{p}_lg_programs_category = {{\n\ticon = GFX_decision_category_generic_industry\n\tallowed = {{ OR = {{ {state} {p}_is_province = yes {p}_br_is_breakaway = yes }} }}\n"
+           f"\tvisible = {{ date > {data['works']['from']} }}\n}}\n")
     everyone = " ".join(sorted(t for t in c.nations))
     restoring = f"OR = {{ tag = {FED} AND = {{ tag = {OHI} has_country_flag = {begun} }} }}"
     names = {}
@@ -404,7 +410,7 @@ def build(c) -> None:
                      [f"FROM = {{ country_event = {{ id = {NS}.1 days = 2 }} }}", log("[ROOT.GetTag] asked [FROM.GetTag] for recognition")],
                      f"base = 4 modifier = {{ factor = 3 FROM = {{ is_in_faction_with = ROOT }} }} modifier = {{ factor = 2 FROM = {{ is_neighbor_of = ROOT }} }} "
                      + short(u["ask_cost"] + u["ask_spare"]), u["ask_cooldown"],
-                     f"{other} is_subject = no NOT = {{ {claimant} }} NOT = {{ {backs('ROOT')} }}"),
+                     f"{other} is_subject = no NOT = {{ {claimant} }} NOT = {{ {backs('ROOT')} }} NOT = {{ has_country_flag = {refused}_@ROOT }}"),
            *decision("offer_a_place", "Offer [From.GetNameDef] a Place in the Nation",
                      f"They have recognized our claim for {u['place_after']} days or more. Invite them to enter our nation. If they accept, their land, their people and their army become ours by consent.",
                      "generic_form_nation", u["place_cost"], f"{opens} {claimant} NOT = {{ {restoring} }}",
@@ -454,17 +460,43 @@ def build(c) -> None:
               f' {p}_lg_tt_quiet: "Not at war with another state"',
               f' {p}_lg_tt_congress: "Every state that backs us is offered a place in our nation, if our governments could share one. Every other claimant must acknowledge us or stand apart."']
 
-    # -------------------------------------------------- At the Capitol, and the plants ----
+    # ------------------------------------------------------- State Programs, and the plants ----
     works, r = data["works"], data["region"]
-    cap = [f"{p}_capitol_category = {{"]   # written by tools/capitol.py
+    # A category of its own: At the Capitol is hidden from people since they have the panel Affairs of State (tools/own_feet.py).
+    province, breakaway = f"{p}_is_province = yes", f"{p}_br_is_breakaway = yes"
+    programs = f"{p}_lg_programs_category"
+    cap = [f"{programs} = {{"]
+    c.loc += [f' {programs}: "Public Programs"', f' {programs}_desc: "Works and yearly programs that the government pays for with political power."',
+              f' {p}_lg_tt_one_program: "No other yearly program is running"']
+
+    def ladder(line: str) -> str:
+        """The provinces have their own spirits for what a government strengthens (data/ideas)."""
+        for ours, theirs in works["province_ladders"].items():
+            if line.strip() == f"{p}_strengthen_{ours} = yes":
+                return f"if = {{ limit = {{ {province} }} {p}_ca_strengthen_{theirs} = yes }} else = {{ {line.strip()} }}"
+        return line
     for work in data["work"]:
         did = f"{p}_lg_{work['id']}"
         names[did] = (work["name"], work["desc"])
-        cap += [f"\t{did} = {{", f"\t\ticon = {work['icon']}", f"\t\tvisible = {{ date > {works['from']} }}", f"\t\tavailable = {{ is_subject = no }}",
+        cap += [f"\t{did} = {{", f"\t\ticon = {work['icon']}", f"\t\tvisible = {{ date > {works['from']} }}", f"\t\tavailable = {{ OR = {{ is_subject = no {province} }} }}",
                 f"\t\tcost = {work['cost']}", "\t\tfire_only_once = yes", f"\t\tdays_remove = {works['days']}",
                 "\t\tcomplete_effect = {", f"\t\t\t{log('[ROOT.GetTag] began ' + work['id'])}", "\t\t}",
-                "\t\tremove_effect = {", *["\t\t\t" + x for x in work["reward"].strip().splitlines()], "\t\t}",
+                "\t\tremove_effect = {", *["\t\t\t" + ladder(x) for x in work["reward"].strip().splitlines()], "\t\t}",
                 f"\t\tai_will_do = {{ base = 1 {short(work['cost'] + works['ai_spare'])} }}", "\t}"]
+    # One program at a time, for a year, and then the choice is open again.
+    running, y = f"{p}_lg_program", data["programs"]
+    for prog in data["program"]:
+        did = f"{p}_lg_program_{prog['id']}"
+        names[did] = (prog["name"], prog["desc"])
+        cap += [f"\t{did} = {{", f"\t\ticon = {prog['icon']}", f"\t\tvisible = {{ date > {y['from']} }}",
+                f"\t\tavailable = {{ {prog.get('available', '')} custom_trigger_tooltip = {{ tooltip = {p}_lg_tt_one_program NOT = {{ has_country_flag = {running} }} }} }}",
+                f"\t\tcost = {prog['cost']}", "\t\tfire_only_once = no", f"\t\tdays_remove = {y['days']}", "\t\tcomplete_effect = {",
+                f"\t\t\tset_country_flag = {{ flag = {running} value = 1 days = {y['days']} }}",
+                f"\t\t\thidden_effect = {{ set_country_flag = {{ flag = {did}_had value = 1 days = {y['ai_again_days']} }} }}",
+                *([f"\t\t\t{timed(prog['spirit'], y['days'])}"] if "spirit" in prog else []), *["\t\t\t" + x for x in prog.get("start", "").strip().splitlines()],
+                f"\t\t\t{log('[ROOT.GetTag] took up the program ' + prog['id'])}", "\t\t}",
+                "\t\tremove_effect = {", *["\t\t\t" + ladder(x) for x in prog.get("end", "").strip().splitlines()], "\t\t}",
+                f"\t\tai_will_do = {{ {prog['ai']} modifier = {{ factor = 0.2 has_country_flag = {did}_had }} {short(prog['cost'] + works['ai_spare'])} }}", "\t}"]
     won, win = f"{p}_lg_won_over", f"{p}_lg_win_over_a_region"
     names[win] = ("Win Over [From.GetName]", f"Pay the teachers, pensioners and road crews of the region what its old government owed them. Adds {r['compliance']} compliance in [From.GetName]. A region can be won over once in {r['cooldown']} days.")
     cap += [f"\t{win} = {{", "\t\ticon = generic_welfare", "\t\tstate_target = yes", "\t\ttarget_array = controlled_states",

@@ -1,6 +1,6 @@
 # The long game (1.8)
 
-Status: **designed and built on 23 December 2026, merged into 1.8 on 28 December, not yet run in the game** ([testing_1_8.md](../testing_1_8.md)). Data in
+Status: **designed and built on 23 December 2026, merged into 1.8 on 28 December, five games to January 1955 since then** ([testing_1_8.md](../testing_1_8.md)). Data in
 [data/long_game.toml](../../data/long_game.toml), generator in `tools/long_game.py`, spirits in
 `data/ideas/long_game.toml`, focuses at the end of [data/focus/shared.toml](../../data/focus/shared.toml). Columbus's side is in
 `tools/columbus_union.py`. Everything here is **invented** unless marked **Real**.
@@ -80,7 +80,14 @@ arms plants, or reopen its disputes and lead its league into one nation. The 10 
 dates spread them from 1943 to 1949. On paper (`tools/audit_trees.py --until 1950`) they halve the idle time of a state on this
 tree but do not end it: five states checked against the old tree go from 1,480 to 1,880 idle days by 1950 down to 700 to 1,090.
 The rest of a small state's time goes on continuous focuses and the decisions below. Since 1.8 the branch also stands at the end of every state's own tree: in run 1.8f 14 of the 27 states left in January 1949 had no focus to take, all of them with trees of their own.
-Provinces and breakaways do not have it.
+Breakaways do not have it.
+
+**The Canadian provinces** have a branch of their own (`data/focus/canada.toml`, 20 focuses from June 1944, of which a province gets 10). One
+choice of two: *Power as a Public Service* (factories, wires to the farms) or *A Hospital in Every District* (health, veterans at the
+university, a research slot). One of three, by where the province stands: *A Share of the Taxes* under Ottawa, *Not a Province Any Longer*
+once it is free, *The Open Line* to the American states for either. **Real:** the tax agreements of 1947, the Trans-Canada
+Highway Act of 1949, and Saskatchewan's union hospital districts stand behind it, moved and changed. Newfoundland does not
+have the branch: its texts speak of a province.
 
 ## 5. After the war
 
@@ -104,6 +111,7 @@ Sending the men home, the slump and boom and the reconversion still need full pe
   once they have proclaimed, without paying.
 - **Ask for Recognition** (50). Any state with no claim of its own can back one claimant, and is free to refuse or to change its mind.
   Recognising Washington or Columbus counts as backing it. A state that turns to another claimant withdraws that.
+  The same claimant asks again after 270 days, but a person who refused is left alone for three years.
 - **Offer a Place in the Nation** (75). After a year's backing, a state can be asked to enter the claimant's nation, as a
   league's member can. Washington and Columbus have their conventions for this.
 - **Contest a Rival's Claim** (100, from 1947). The rival can step down, put it to the states (whoever has more backers keeps its
@@ -117,10 +125,18 @@ A war over a claim follows the rules for wars outside the disputes (stalemate af
 someone capitulates. The game's own peace conference then decides the land, and a claimant that capitulated loses its claim. Washington and
 Columbus never lose theirs: they lose 20 legitimacy.
 
-## 7. Public works
+## 7. Public programs
 
-From 1943, in *At the Capitol*: the State Highway (100), a dam on the river (150), the State Laboratories (200) and the Great Terminal (250).
+A decision category of its own, *Public Programs*, for states, provinces and breakaways. Until 29 December 2026 the works, the regions and the
+reconversion were in *At the Capitol*, which people have not seen since the panels of 1.7.1, so only the AI could use them.
+
+**The works.** From 1943: the State Highway (100), a dam on the river (150), the State Laboratories (200) and the Great Terminal (250).
 Each once, finished after 180 days. An AI saving for a claim or for the Congress puts these, the letters and the regions off. The AI buys one only when it has 75 more than the price, so its disputes and leagues come first.
+
+**A program for the year.** From 1946, one at a time, open again when it ends: *Build Houses* (100: stability, population), *Lend to New
+Industry* (150: a civilian factory at the end), *Fund Research at the Colleges* (125), *Hold a Trade Fair* (75: trade, goodwill of the
+neighbors) and *Hold Maneuvers* (75, only at peace: experience, a readier army). They are for the 1950s, when the focuses have run out: the ten
+survivors of run 1.8i went from a median of 389 political power in 1949 to 1,094 in 1955. The numbers are in `data/long_game.toml`.
 
 ## 8. Columbus
 

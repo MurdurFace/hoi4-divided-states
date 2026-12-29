@@ -5,6 +5,7 @@
 #   dsa_ca_the_provincial_books  economy         x 17-27
 #   dsa_ca_the_military_district militia         x 32-38
 #   dsa_ca_the_ottawa_question   Confederation   x 44-50   hidden from Newfoundland
+#   dsa_ca_lg_plans_for_the_province  after 1944  x 56-73  added to the nine provinces' own trees by tools/content.py
 # Fields as in shared.toml.
 
 [tree]
@@ -874,3 +875,468 @@ add_political_power = 75
 if = { limit = { country_exists = ENG } ENG = { add_opinion_modifier = { target = ROOT modifier = dsa_ca_loyal_to_the_crown } } }
 """
 
+# ============================================================== AFTER THE WAR ====
+# Late focuses, from 1944 to 1949 (docs/design/long_game.md section 4), for the nine provinces, at the end of their own trees
+# (tools/content.py). One choice of two and one of three, so a province gets 10 of the 20. Not Newfoundland, which is no province.
+
+[[focus]]
+id = "dsa_ca_lg_plans_for_the_province"
+allow_branch = "NOT = { tag = NFL }"
+name = "Plans for the Province"
+desc = "The committee on reconstruction reports to the premier's office. It asks what the province will do with its returning men, its war plants and its place in Canada, and wants an answer on each before the money is spent."
+icon = "GFX_focus_generic_commission"
+x = 64
+y = 0
+cost = 5
+filters = ["POLITICAL"]
+available = """
+date > 1944.6.1
+"""
+ai_raw = """
+base = 20
+"""
+reward = """
+add_political_power = 50
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_ca_lg_the_regiments_come_home"
+name = "The Regiments Come Home"
+desc = "The regiments will march from the station to the armory and be paid off there. The province keeps a register of jobs, farms and rooms, and an officer will see each man before he leaves the building."
+icon = "GFX_focus_generic_soldier_salute"
+x = 64
+y = 1
+requires = ["dsa_ca_lg_plans_for_the_province"]
+filters = ["STABILITY"]
+available = """
+date > 1945.1.1
+"""
+ai_raw = """
+base = 12
+"""
+reward = """
+dsa_ca_strengthen_relief = yes
+add_stability = 0.03
+"""
+
+[[focus]]
+id = "dsa_ca_lg_a_provincial_power_commission"
+name = "Power as a Public Service"
+desc = "One public commission will plan the power stations and the lines for the whole province. Private companies may sell to it or build under its license, and it will set one rate for town and country."
+icon = "GFX_focus_generic_industry_1"
+x = 57
+y = 1
+requires = ["dsa_ca_lg_plans_for_the_province"]
+exclusive = ["dsa_ca_lg_a_hospital_in_every_district"]
+filters = ["INDUSTRY"]
+ai_raw = """
+base = 10
+"""
+reward = """
+add_ideas = dsa_ca_lg_power_spirit
+"""
+
+[[focus]]
+id = "dsa_ca_lg_wires_to_the_farms"
+name = "Wires to the Farms"
+desc = "Most farms still have no electric light. The commission will run a line down any road where enough farmers sign for it, and spread the cost over the whole system."
+icon = "GFX_focus_generic_self_management"
+x = 56
+y = 2
+requires = ["dsa_ca_lg_a_provincial_power_commission"]
+filters = ["INDUSTRY"]
+available = """
+date > 1945.6.1
+"""
+ai_raw = """
+base = 10
+"""
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+dsa_ca_strengthen_primary = yes
+"""
+
+[[focus]]
+id = "dsa_ca_lg_mills_on_the_line"
+name = "Mills on the Power Line"
+desc = "Cheap power is offered to any firm that will build beside the new line. The province asks that what it now ships out raw leave as finished goods where it can."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 58
+y = 2
+cost = 15
+requires = ["dsa_ca_lg_a_provincial_power_commission"]
+filters = ["INDUSTRY"]
+available = """
+date > 1946.1.1
+"""
+ai_raw = """
+base = 10
+"""
+reward = """
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_ca_lg_a_surplus_of_power"
+name = "A Surplus of Power"
+desc = "The new stations make more power than the province can use. The commission is told to hold the surplus for industry here, and to publish the price to any firm that asks."
+icon = "GFX_goal_generic_production2"
+x = 57
+y = 3
+cost = 15
+requires = ["dsa_ca_lg_wires_to_the_farms", "dsa_ca_lg_mills_on_the_line"]
+filters = ["INDUSTRY", "RESEARCH"]
+available = """
+date > 1948.1.1
+"""
+ai_raw = """
+base = 10
+"""
+reward = """
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = dsa_ca_lg_power bonus = 0.5 uses = 2 category = industry category = electronics }
+"""
+
+[[focus]]
+id = "dsa_ca_lg_a_hospital_in_every_district"
+name = "A Hospital in Every District"
+desc = "Municipalities may join to build a hospital and tax themselves to run it, and the province will match what they raise. A patient from the district will pay little or nothing at the door."
+icon = "GFX_focus_generic_welfare"
+x = 61
+y = 1
+requires = ["dsa_ca_lg_plans_for_the_province"]
+exclusive = ["dsa_ca_lg_a_provincial_power_commission"]
+filters = ["STABILITY"]
+ai_raw = """
+base = 9
+modifier = { factor = 1.5 has_stability < 0.5 }
+"""
+reward = """
+add_ideas = dsa_ca_lg_hospitals_spirit
+"""
+
+[[focus]]
+id = "dsa_ca_lg_nurses_by_train_and_boat"
+name = "Nurses by Train and Boat"
+desc = "Some districts are too small for a hospital and too far from one. Nurses will reach them on a fixed schedule by rail, by road or by boat, with a dentist and an X-ray machine twice a year."
+icon = "GFX_goal_generic_improve_relations"
+x = 60
+y = 2
+requires = ["dsa_ca_lg_a_hospital_in_every_district"]
+filters = ["STABILITY", "MANPOWER"]
+available = """
+date > 1945.6.1
+"""
+ai_raw = """
+base = 10
+"""
+reward = """
+dsa_ca_strengthen_relief = yes
+add_stability = 0.05
+add_manpower = 2000
+"""
+
+[[focus]]
+id = "dsa_ca_lg_veterans_at_the_university"
+name = "Veterans at the University"
+desc = "Every veteran who can pass the entrance examination will have a place and a living allowance. Classes will run from morning until night, in army huts if the halls are full."
+icon = "GFX_focus_generic_university_1"
+x = 62
+y = 2
+cost = 15
+requires = ["dsa_ca_lg_a_hospital_in_every_district"]
+filters = ["RESEARCH"]
+available = """
+date > 1946.1.1
+"""
+ai_raw = """
+base = 10
+"""
+reward = """
+add_tech_bonus = { name = dsa_ca_lg_veterans bonus = 0.5 uses = 2 category = industry category = electronics }
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_ca_lg_a_medical_school"
+name = "A Medical School"
+desc = "The university will train the province's own doctors, with a teaching hospital and laboratories beside it. Students who take a grant will serve for two years in a country district."
+icon = "GFX_focus_research"
+x = 61
+y = 3
+cost = 15
+requires = ["dsa_ca_lg_nurses_by_train_and_boat", "dsa_ca_lg_veterans_at_the_university"]
+filters = ["RESEARCH"]
+available = """
+date > 1948.1.1
+"""
+ai_raw = """
+base = 10
+"""
+reward = """
+add_research_slot = 1
+"""
+
+[[focus]]
+id = "dsa_ca_lg_a_share_of_the_taxes"
+name = "A Share of the Taxes"
+desc = "Our treasurer will go to Ottawa with an offer. The Dominion may collect the income tax for both governments, and in return will pay the province a fixed sum for every resident each year."
+icon = "GFX_focus_generic_conference"
+x = 67
+y = 1
+requires = ["dsa_ca_lg_plans_for_the_province"]
+exclusive = ["dsa_ca_lg_a_country_by_itself", "dsa_ca_lg_the_open_line"]
+filters = ["POLITICAL"]
+available = """
+date > 1945.6.1
+is_subject_of = CAN
+"""
+ai_raw = """
+base = 12
+modifier = { factor = 0.3 has_country_flag = dsa_ca_wary }
+"""
+reward = """
+dsa_ca_raise_standing = yes
+add_ideas = dsa_ca_lg_tax_agreement_spirit
+"""
+
+[[focus]]
+id = "dsa_ca_lg_the_premiers_meet_each_year"
+name = "The Premiers Meet Each Year"
+desc = "Propose that the premiers and the Prime Minister meet every autumn, in public, with an agenda sent out beforehand. Our delegation will ask for relief, roads and the debt to come first."
+icon = "GFX_goal_generic_major_alliance"
+x = 67
+y = 2
+requires = ["dsa_ca_lg_a_share_of_the_taxes"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+date > 1946.6.1
+is_subject_of = CAN
+"""
+ai_raw = """
+base = 10
+"""
+reward = """
+dsa_ca_raise_standing = yes
+add_stability = 0.05
+add_political_power = 50
+"""
+
+[[focus]]
+id = "dsa_ca_lg_a_road_across_canada"
+name = "A Road Across Canada"
+desc = "No paved road crosses Canada from sea to sea. The provinces will each build their own stretch to one standard, and Ottawa will pay half. Ours will be surveyed this season."
+icon = "GFX_focus_generic_railroad"
+x = 67
+y = 3
+cost = 15
+requires = ["dsa_ca_lg_the_premiers_meet_each_year"]
+filters = ["INDUSTRY"]
+available = """
+date > 1948.1.1
+is_subject_of = CAN
+"""
+ai_raw = """
+base = 10
+"""
+reward = """
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+random_owned_controlled_state = {
+	limit = { free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+CAN = { add_opinion_modifier = { target = ROOT modifier = dsa_ca_lg_road_op } }
+every_other_country = {
+	limit = { dsa_is_province = yes is_subject_of = CAN }
+	add_opinion_modifier = { target = ROOT modifier = dsa_ca_lg_road_op }
+	add_stability = 0.02
+}
+dsa_ca_strengthen_works = yes
+"""
+
+[[focus]]
+id = "dsa_ca_lg_a_country_by_itself"
+name = "Not a Province Any Longer"
+desc = "We answer to no other government, and the laws still call us a province. The House will pass a constitution of our own, with the King, a president or neither at the head of it."
+icon = "GFX_goal_generic_national_unity"
+x = 70
+y = 1
+requires = ["dsa_ca_lg_plans_for_the_province"]
+exclusive = ["dsa_ca_lg_a_share_of_the_taxes", "dsa_ca_lg_the_open_line"]
+filters = ["POLITICAL"]
+available = """
+date > 1945.6.1
+is_subject = no
+"""
+ai_raw = """
+base = 12
+"""
+reward = """
+add_stability = 0.05
+dsa_ca_strengthen_government = yes
+"""
+
+[[focus]]
+id = "dsa_ca_lg_envoys_of_our_own"
+name = "Envoys of Our Own"
+desc = "Instruct our agents general to present themselves as ministers in every capital that will receive them. They will report on trade first, and on the intentions of Ottawa second."
+icon = "GFX_focus_generic_british_trade"
+x = 70
+y = 2
+requires = ["dsa_ca_lg_a_country_by_itself"]
+filters = ["POLITICAL"]
+available = """
+date > 1946.6.1
+is_subject = no
+"""
+ai_raw = """
+base = 10
+"""
+reward = """
+add_ideas = dsa_ca_lg_envoys_spirit
+"""
+
+[[focus]]
+id = "dsa_ca_lg_a_pact_with_the_neighbors"
+name = "A Pact with the Neighbors"
+desc = "Offer each government on our borders the same treaty. It will fix the line where it now stands, open the crossings and send any quarrel to a judge whom both sides accept."
+icon = "GFX_goal_generic_positive_trade_relations"
+x = 70
+y = 3
+cost = 15
+requires = ["dsa_ca_lg_envoys_of_our_own"]
+filters = ["POLITICAL", "STABILITY"]
+available = """
+date > 1948.1.1
+is_subject = no
+"""
+ai_raw = """
+base = 10
+"""
+reward = """
+every_neighbor_country = {
+	limit = { NOT = { has_war_with = ROOT } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_ca_lg_pact_op }
+}
+add_political_power = 100
+add_stability = 0.05
+"""
+
+[[focus]]
+id = "dsa_ca_lg_the_open_line"
+name = "The Open Line"
+desc = "Whatever is settled with Ottawa, the nearest customers are over the border. The province will ask the American states for lower duties on what we sell, and will lower its own charges in exchange."
+icon = "GFX_goal_generic_trade"
+x = 73
+y = 1
+requires = ["dsa_ca_lg_plans_for_the_province"]
+exclusive = ["dsa_ca_lg_a_share_of_the_taxes", "dsa_ca_lg_a_country_by_itself"]
+filters = ["POLITICAL", "INDUSTRY"]
+available = """
+date > 1945.6.1
+"""
+ai_raw = """
+base = 7
+modifier = { factor = 2 has_country_flag = dsa_ca_wary }
+"""
+reward = """
+add_ideas = dsa_ca_lg_open_line_spirit
+"""
+
+[[focus]]
+id = "dsa_ca_lg_one_customs_house"
+name = "One Customs House"
+desc = "Send two inspectors to each crossing, one from either side, to sit at the same desk. A truck will be stopped once and pay once, and the takings will be divided at the end of the month."
+icon = "GFX_goal_generic_intelligence_exchange"
+x = 73
+y = 2
+requires = ["dsa_ca_lg_the_open_line"]
+filters = ["POLITICAL"]
+available = """
+date > 1946.6.1
+"""
+ai_raw = """
+base = 10
+"""
+reward = """
+every_neighbor_country = {
+	limit = { dsa_is_state_nation = yes }
+	add_opinion_modifier = { target = ROOT modifier = dsa_ca_good_neighbor }
+}
+add_political_power = 75
+"""
+
+[[focus]]
+id = "dsa_ca_lg_plants_for_two_markets"
+name = "Plants for Two Markets"
+desc = "A firm that builds here can now sell on both sides of the line. The province will prepare the sites near the crossings and the ports, and lease them on long terms."
+icon = "GFX_goal_generic_construct_civ_factory"
+x = 73
+y = 3
+cost = 15
+requires = ["dsa_ca_lg_one_customs_house"]
+filters = ["INDUSTRY"]
+available = """
+date > 1948.1.1
+"""
+ai_raw = """
+base = 10
+"""
+reward = """
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+
+[[focus]]
+id = "dsa_ca_lg_since_the_suspension"
+name = "Since the Suspension"
+desc = "Young people voting for the first time this year do not remember Confederation as it was before the suspension. The House will debate what the province has become, and print the debate for the schools."
+icon = "GFX_goal_generic_political_pressure"
+x = 64
+y = 4
+requires_any = ["dsa_ca_lg_a_surplus_of_power", "dsa_ca_lg_a_medical_school"]
+filters = ["POLITICAL"]
+available = """
+date > 1949.1.1
+"""
+ai_raw = """
+base = 15
+"""
+reward = """
+add_political_power = 100
+add_stability = 0.05
+add_war_support = 0.05
+dsa_ca_strengthen_government = yes
+"""

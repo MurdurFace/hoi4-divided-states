@@ -9,6 +9,7 @@ claim_cost = 100
 ask_cost = 50
 ask_spare = 25                # an AI asks only with this much left afterwards
 ask_cooldown = 270            # days before the same state is asked again by the same claimant
+refusal_days = 1095           # ...and before a person who refused is
 back_cost = 25                # to recognise a claimant unasked, or to take a recognition back
 place_cost = 75
 place_after = 365             # a state must have backed a claimant this long before it is asked to enter
@@ -46,11 +47,12 @@ ai_power = 150                # an AI keeps its political power for other things
 from = "1943.1.1"
 days = 180
 ai_spare = 75
+province_ladders = { works = "works", farms = "primary", standing = "government" }   # dsa_strengthen_X becomes dsa_ca_strengthen_Y
 
 [[work]]
 id = "state_highway"
-name = "Build the State Highway"
-desc = "The State builds a four-lane highway across its territory, with new bridges at the river crossings. Two stretches will open to traffic when the work is done."
+name = "Build the Highway"
+desc = "The government builds a four-lane highway across its territory, with new bridges at the river crossings. Two stretches will open to traffic when the work is done."
 icon = "generic_construction"
 cost = 100
 reward = """
@@ -68,7 +70,7 @@ dsa_strengthen_works = yes
 [[work]]
 id = "river_works"
 name = "Dam the River"
-desc = "The State builds a dam above the towns that flood most often. The reservoir will water farms in the dry months, and the powerhouse will supply a new factory."
+desc = "The government builds a dam above the towns that flood most often. The reservoir will water farms in the dry months, and the powerhouse will supply a new factory."
 icon = "generic_electricity"
 cost = 150
 reward = """
@@ -82,8 +84,8 @@ dsa_strengthen_farms = yes
 
 [[work]]
 id = "laboratories"
-name = "Endow the State Laboratories"
-desc = "The State endows laboratories to test seed, steel and drinking water, with funds enough for the staff to do research of their own."
+name = "Endow the Public Laboratories"
+desc = "The government endows laboratories to test seed, steel and drinking water, with funds enough for the staff to do research of their own."
 icon = "generic_research"
 cost = 200
 reward = """
@@ -94,7 +96,7 @@ add_ideas = dsa_lg_laboratories_spirit
 [[work]]
 id = "great_terminal"
 name = "Raise the Great Terminal"
-desc = "The State brings its rail, road, water and air freight together at one terminal. Two factories will be built beside the yards, and shippers will pay for the space by the ton."
+desc = "The government brings its rail, road, water and air freight together at one terminal. Two factories will be built beside the yards, and shippers will pay for the space by the ton."
 icon = "generic_train"
 cost = 250
 reward = """
@@ -105,3 +107,70 @@ random_owned_controlled_state = {
 }
 dsa_strengthen_standing = yes
 """
+
+# A program for the year, from 1946: one at a time, and open to be chosen again when it ends. It gives power a use in the 1950s, when the
+# focuses have run out. `start` happens at once, `spirit` lasts the year, `end` comes with the end of it.
+[programs]
+from = "1945.12.31"
+days = 365
+ai_again_days = 1460          # an AI takes the same program again within this time only if nothing else suits it
+
+[[program]]
+id = "housing"
+name = "Build Houses"
+desc = "For a year the government buys land, lays water and sewer lines, and lends to families who will build. People living in huts and trailers go to the head of the list."
+icon = "generic_construction"
+cost = 100
+spirit = "program_housing"
+ai = "base = 1 modifier = { factor = 3 has_stability < 0.5 }"
+
+[[program]]
+id = "industry"
+name = "Lend to New Industry"
+desc = "The government lends to a manufacturer who will open a plant here. The plant is built within the year: one civilian factory, with a building slot for it, in one of our own regions."
+icon = "generic_factory"
+cost = 150
+end = """
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+ai = "base = 2"
+
+[[program]]
+id = "research"
+name = "Fund Research at the Colleges"
+desc = "Grants go to the colleges for a year of work on problems that industry has brought to them. The results are published for any firm here to use."
+icon = "generic_research"
+cost = 125
+spirit = "program_research"
+start = "add_tech_bonus = { name = dsa_lg_program_research bonus = 0.25 uses = 1 category = industry category = electronics }"
+ai = "base = 2"
+
+[[program]]
+id = "fair"
+name = "Hold a Trade Fair"
+desc = "Exhibition halls are opened to buyers from across the continent and overseas. The visitors include officials from the governments next door, who will think better of us for the invitation."
+icon = "generic_political_rally"
+cost = 75
+spirit = "program_fair"
+start = """
+every_neighbor_country = {
+	limit = { NOT = { has_war_with = ROOT } }
+	add_opinion_modifier = { target = ROOT modifier = dsa_lg_fair_op }
+}
+"""
+ai = "base = 1 modifier = { factor = 2 has_country_flag = dsa_agenda_survive }"
+
+[[program]]
+id = "maneuvers"
+name = "Hold Maneuvers"
+desc = "The army spends a season in the field, with umpires, and the reserves are called out to join it. Farmers are paid for the fences."
+icon = "generic_military"
+cost = 75
+available = "has_war = no"
+spirit = "program_maneuvers"
+start = "army_experience = 25"
+ai = "base = 0.5 modifier = { factor = 4 OR = { has_country_flag = dsa_agenda_expand has_country_flag = dsa_threatened } }"

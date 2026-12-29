@@ -29,5 +29,5 @@ Load an autosave from 1946 or later and take over a state that has grown (`tag G
 1. Open the decisions. *The Question of the Union* should be there, with *Claim the Succession* open to a state that has gained three regions.
 2. Claim it, then ask two states for recognition. Each should answer within a few days.
 3. Read a requirement that is not met. It should be in plain words.
-4. Look at *At the Capitol* for the public works, and *Win Over a Region* on a region taken from somebody.
+4. Look at *Public Programs* for the public works and, from 1946, the program for the year, and *Win Over a Region* on a region taken from somebody.
 5. Take over a state on the shared tree (`tag KNS`) and find the branch from *What Is the State For?*. Its columns should not overlap.
