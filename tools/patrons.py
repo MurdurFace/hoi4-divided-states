@@ -71,7 +71,7 @@ def build(c) -> None:
     any_channel = "OR = { " + " ".join(f"{p}_patron_channel_{t} = yes" for t in patrons) + " }"
     c.emit(f"common/decisions/categories/{p}_patrons.txt",
            f"{cat} = {{\n\ticon = GFX_decision_category_generic_foreign_policy\n"
-           f"\tallowed = {{ {p}_is_state_nation = yes }}\n\tvisible = {{ {any_channel} }}\n}}\n")
+           f"\tallowed = {{ {p}_is_state_nation = yes }}\n\tvisible = {{ OR = {{ {any_channel} {p}_guest_open = yes has_country_flag = {p}_guest_host }} }}\n}}\n")
     c.loc += [f' {cat}: "Foreign Patrons"',
               f' {cat}_desc: "The great powers are watching the divided continent. Some of them have friends here already. '
               f'A patron can make us stronger, and every step toward one makes our neighbors and Washington more afraid of us."']
@@ -94,7 +94,7 @@ def build(c) -> None:
             if step > 1 and pt.get("barred_by"):
                 avail.append(f"NOT = {{ has_idea = {pt['barred_by']} }}")
             if step == 4:
-                avail.append("is_in_faction = no")
+                avail += ["is_in_faction = no", f"NOT = {{ has_country_flag = {p}_front_left }}"]
             # Weight only for a reason: the AI takes any decision weighted above zero.
             weight = (f"base = 0 modifier = {{ add = 4 has_country_flag = dsa_agenda_patron }} "
                       f"modifier = {{ add = 2 NOT = {{ has_government = democratic }} {shares(tag)} }} ")

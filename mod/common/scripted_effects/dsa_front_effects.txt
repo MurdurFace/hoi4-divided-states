@@ -4,21 +4,21 @@ dsa_front_ring_1 = {
 	set_variable = { global.dsa_front_ring = 1 }
 	log = "DSA-LOG [GetDateText] front: ring 1 is asked"
 	every_country = { limit = { dsa_front_can_be_asked = yes OR = { event_target:dsa_front_victim = { is_neighbor_of = PREV } is_in_faction_with = event_target:dsa_front_victim } } set_country_flag = dsa_front_next }
-	every_country = { limit = { has_country_flag = dsa_front_next } clr_country_flag = dsa_front_next set_country_flag = dsa_front_asked set_country_flag = { flag = dsa_front_asked_again value = 1 days = 30 } if = { limit = { is_in_faction_with = event_target:dsa_front_invader } country_event = { id = dsa_front.3 days = 1 } } else = { country_event = { id = dsa_front.2 days = 1 random_days = 3 } } }
+	every_country = { limit = { has_country_flag = dsa_front_next } clr_country_flag = dsa_front_next set_country_flag = dsa_front_asked set_country_flag = { flag = dsa_front_asked_again value = 1 days = 30 } if = { limit = { dsa_front_is_host = yes is_in_faction_with = event_target:dsa_front_invader } country_event = { id = dsa_guest.7 days = 1 } } else_if = { limit = { is_in_faction_with = event_target:dsa_front_invader } country_event = { id = dsa_front.3 days = 1 } } else = { country_event = { id = dsa_front.2 days = 1 random_days = 3 } } }
 }
 
 dsa_front_ring_2 = {
 	set_variable = { global.dsa_front_ring = 2 }
 	log = "DSA-LOG [GetDateText] front: ring 2 is asked"
 	every_country = { limit = { dsa_front_can_be_asked = yes any_neighbor_country = { has_country_flag = dsa_front_asked } } set_country_flag = dsa_front_next }
-	every_country = { limit = { has_country_flag = dsa_front_next } clr_country_flag = dsa_front_next set_country_flag = dsa_front_asked set_country_flag = { flag = dsa_front_asked_again value = 1 days = 30 } if = { limit = { is_in_faction_with = event_target:dsa_front_invader } country_event = { id = dsa_front.3 days = 1 } } else = { country_event = { id = dsa_front.2 days = 1 random_days = 3 } } }
+	every_country = { limit = { has_country_flag = dsa_front_next } clr_country_flag = dsa_front_next set_country_flag = dsa_front_asked set_country_flag = { flag = dsa_front_asked_again value = 1 days = 30 } if = { limit = { dsa_front_is_host = yes is_in_faction_with = event_target:dsa_front_invader } country_event = { id = dsa_guest.7 days = 1 } } else_if = { limit = { is_in_faction_with = event_target:dsa_front_invader } country_event = { id = dsa_front.3 days = 1 } } else = { country_event = { id = dsa_front.2 days = 1 random_days = 3 } } }
 }
 
 dsa_front_ring_3 = {
 	set_variable = { global.dsa_front_ring = 3 }
 	log = "DSA-LOG [GetDateText] front: ring 3 is asked"
 	every_country = { limit = { dsa_front_can_be_asked = yes always = yes } set_country_flag = dsa_front_next }
-	every_country = { limit = { has_country_flag = dsa_front_next } clr_country_flag = dsa_front_next set_country_flag = dsa_front_asked set_country_flag = { flag = dsa_front_asked_again value = 1 days = 30 } if = { limit = { is_in_faction_with = event_target:dsa_front_invader } country_event = { id = dsa_front.3 days = 1 } } else = { country_event = { id = dsa_front.2 days = 1 random_days = 3 } } }
+	every_country = { limit = { has_country_flag = dsa_front_next } clr_country_flag = dsa_front_next set_country_flag = dsa_front_asked set_country_flag = { flag = dsa_front_asked_again value = 1 days = 30 } if = { limit = { dsa_front_is_host = yes is_in_faction_with = event_target:dsa_front_invader } country_event = { id = dsa_guest.7 days = 1 } } else_if = { limit = { is_in_faction_with = event_target:dsa_front_invader } country_event = { id = dsa_front.3 days = 1 } } else = { country_event = { id = dsa_front.2 days = 1 random_days = 3 } } }
 }
 
 dsa_front_truce = {
@@ -26,8 +26,8 @@ dsa_front_truce = {
 		limit = { dsa_front_agreed = yes }
 		if = { limit = { has_war_with = ROOT } ROOT = { white_peace = PREV } }
 		ROOT = { set_truce = { target = PREV days = 365 } }
-		if = { limit = { NOT = { gives_military_access_to = ROOT } } diplomatic_relation = { country = ROOT relation = military_access active = yes } }
-		if = { limit = { ROOT = { NOT = { gives_military_access_to = PREV } } } ROOT = { diplomatic_relation = { country = PREV relation = military_access active = yes } } }
+		if = { limit = { NOT = { has_military_access_to = ROOT } } diplomatic_relation = { country = ROOT relation = military_access active = yes } }
+		if = { limit = { ROOT = { NOT = { has_military_access_to = PREV } } } ROOT = { diplomatic_relation = { country = PREV relation = military_access active = yes } } }
 	}
 	every_country = { limit = { dsa_front_agreed = yes } country_event = { id = dsa_truce.3 } }
 	event_target:dsa_front_victim = { if = { limit = { exists = yes has_capitulated = no NOT = { has_country_flag = dsa_front_called } NOT = { has_country_flag = dsa_front_told } } set_country_flag = dsa_front_told country_event = { id = dsa_front.11 days = 1 } } }
@@ -52,10 +52,10 @@ dsa_front_join = {
 
 dsa_front_send_force = {
 	random_state = {
-		limit = { dsa_front_mainland = yes controller = { dsa_front_agreed = yes NOT = { has_war_with = ROOT } } any_neighbor_state = { dsa_front_taken = yes } }
+		limit = { dsa_front_mainland = yes controller = { dsa_front_agreed = yes NOT = { has_war_with = ROOT } PREV = { is_fully_controlled_by = PREV } } any_neighbor_state = { dsa_front_taken = yes } }
 		save_event_target_as = dsa_front_station
 	}
-	if = { limit = { NOT = { has_event_target = dsa_front_station } event_target:dsa_front_victim = { dsa_front_agreed = yes } } event_target:dsa_front_victim = { random_controlled_state = { save_event_target_as = dsa_front_station } } }
+	if = { limit = { NOT = { has_event_target = dsa_front_station } event_target:dsa_front_victim = { dsa_front_agreed = yes } } event_target:dsa_front_victim = { random_controlled_state = { limit = { dsa_front_mainland = yes is_fully_controlled_by = PREV } save_event_target_as = dsa_front_station } } }
 	if = { limit = { has_event_target = dsa_front_station num_divisions > 4 NOT = { has_template = "Expeditionary Division" } } division_template = { name = "Expeditionary Division" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } infantry = { x = 2 y = 2 } } } }
 	if = { limit = { has_event_target = dsa_front_station num_divisions > 24 } random_country_division = { destroy_unit = yes } random_country_division = { destroy_unit = yes } random_country_division = { destroy_unit = yes } random_country_division = { destroy_unit = yes } random_country_division = { destroy_unit = yes } random_country_division = { destroy_unit = yes } event_target:dsa_front_station = { create_unit = { division = "name = \"Expeditionary Division\" division_template = \"Expeditionary Division\" start_experience_factor = 0.2" owner = ROOT count = 6 } } log = "DSA-LOG [GetDateText] front: [ROOT.GetTag] sends 6 divisions" }
 	else_if = { limit = { has_event_target = dsa_front_station num_divisions > 11 } random_country_division = { destroy_unit = yes } random_country_division = { destroy_unit = yes } random_country_division = { destroy_unit = yes } random_country_division = { destroy_unit = yes } event_target:dsa_front_station = { create_unit = { division = "name = \"Expeditionary Division\" division_template = \"Expeditionary Division\" start_experience_factor = 0.2" owner = ROOT count = 4 } } log = "DSA-LOG [GetDateText] front: [ROOT.GetTag] sends 4 divisions" }
@@ -75,7 +75,7 @@ dsa_front_find_leader = {
 dsa_front_clean_up = {
 	every_country = {
 		limit = { OR = { dsa_front_in_it = yes has_country_flag = dsa_front_guard } }
-		every_other_country = { limit = { OR = { dsa_front_in_it = yes has_country_flag = dsa_front_guard } NOT = { is_in_faction_with = PREV } gives_military_access_to = PREV NOT = { has_war_together_with = PREV } } diplomatic_relation = { country = PREV relation = military_access active = no } }
+		every_other_country = { limit = { OR = { dsa_front_in_it = yes has_country_flag = dsa_front_guard } NOT = { is_in_faction_with = PREV } has_military_access_to = PREV NOT = { has_war_together_with = PREV } } diplomatic_relation = { country = PREV relation = military_access active = no } }
 	}
 	every_country = { clr_country_flag = dsa_front_called clr_country_flag = dsa_front_told clr_country_flag = dsa_front_asked clr_country_flag = dsa_front_member clr_country_flag = dsa_front_guard clr_country_flag = dsa_front_friend }
 	clr_global_flag = dsa_front_on clr_global_flag = dsa_front_spread
@@ -87,20 +87,68 @@ dsa_front_make_peace = {
 	every_enemy_country = { limit = { dsa_front_other_side = yes } ROOT = { white_peace = PREV } }
 }
 
+dsa_front_mark = {
+	every_state = {
+		limit = { dsa_front_mainland = yes NOT = { has_state_flag = dsa_front_annexed } owner = { dsa_front_american = yes NOT = { dsa_front_other_side = yes } OR = { dsa_front_agreed = yes tag = event_target:dsa_front_victim } any_enemy_country = { dsa_front_other_side = yes } } }
+		set_state_flag = dsa_front_fought owner = { set_variable = { PREV.dsa_front_owner = THIS.id } }
+	}
+	every_state = {
+		limit = { has_state_flag = dsa_front_fought NOT = { has_state_flag = dsa_front_annexed } owner = { dsa_front_other_side = yes } var:dsa_front_owner = { exists = no } }
+		set_state_flag = dsa_front_annexed var:dsa_front_owner = { save_global_event_target_as = dsa_front_lost } log = "DSA-LOG [GetDateText] front: [THIS.GetName] of [dsa_front_lost.GetTag] was annexed by [THIS.owner.GetTag]"
+	}
+}
+
+dsa_front_give_back = {
+	clr_state_flag = dsa_front_annexed clr_state_flag = dsa_front_fought
+	var:dsa_front_owner = {
+		if = { limit = { exists = no } set_country_flag = dsa_front_reborn }
+		PREV = { log = "DSA-LOG [GetDateText] front: [THIS.GetName] goes back from [THIS.owner.GetTag]" }
+		transfer_state = PREV
+	}
+}
+
+dsa_front_set_up = {
+	every_country = {
+		limit = { has_country_flag = dsa_front_reborn exists = yes }
+		clr_country_flag = dsa_front_reborn
+		set_stability = 0.5 set_war_support = 0.6
+		every_other_country = { limit = { OR = { dsa_front_agreed = yes dsa_front_is_host = yes any_owned_state = { is_core_of = PREV.PREV } } } set_truce = { target = PREV days = 365 } }
+		division_template = { name = "Returned Volunteers" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 2 y = 0 } infantry = { x = 2 y = 1 } infantry = { x = 2 y = 2 } } }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = THIS }
+		random_owned_controlled_state = { limit = { is_capital = yes } create_unit = { division = "name = \"Returned Volunteers\" division_template = \"Returned Volunteers\" start_experience_factor = 0.2" owner = PREV count = 3 } }
+		save_global_event_target_as = dsa_front_lost log = "DSA-LOG [GetDateText] front: [THIS.GetTag] is a country again" dsa_hl_restored = yes
+	}
+}
+
+dsa_front_restore = {
+	dsa_front_mark = yes
+	every_state = { limit = { has_state_flag = dsa_front_annexed owner = { dsa_front_american = yes OR = { is_ai = yes dsa_front_is_host = yes dsa_front_other_side = yes } } } dsa_front_give_back = yes }
+	dsa_front_set_up = yes
+	every_country = { limit = { is_ai = no any_owned_state = { has_state_flag = dsa_front_annexed } } country_event = { id = dsa_front.12 } }
+}
+
 dsa_front_alarm = {
 	set_global_flag = dsa_front_on
-	clear_global_event_target = dsa_front_leader
+	clear_global_event_target = dsa_front_leader clear_global_event_target = dsa_front_host
 	set_variable = { global.dsa_front_weeks = 0 } set_variable = { global.dsa_front_ring = 0 } set_variable = { global.dsa_front_clear = 0 }
+	every_state = { limit = { dsa_front_mainland = yes } clr_state_flag = dsa_front_fought clr_state_flag = dsa_front_annexed }
 	every_state = { limit = { dsa_front_mainland = yes owner = { dsa_front_overseas = yes } } set_state_flag = dsa_front_before }
 	controller = {
 		save_global_event_target_as = dsa_front_invader
 		if = { limit = { is_subject = yes } OVERLORD = { save_global_event_target_as = dsa_front_invader } }
+		if = { limit = { dsa_front_american = yes } var:dsa_guest_from = { save_global_event_target_as = dsa_front_invader } }
 	}
-	owner = { save_global_event_target_as = dsa_front_victim log = "DSA-LOG [GetDateText] front: alarm, [dsa_front_invader.GetTag] holds American ground, taken from [THIS.GetTag]" country_event = { id = dsa_front.1 days = 5 } }
+	owner = { save_global_event_target_as = dsa_front_victim log = "DSA-LOG [GetDateText] front: alarm, [dsa_front_invader.GetTag] holds American ground, taken from [THIS.GetTag]" country_event = { id = dsa_front.1 days = 5 }
+	}
+	if = { limit = { controller = { has_country_flag = dsa_guest_host } } controller = { save_global_event_target_as = dsa_front_host } }
+	else = { random_neighbor_state = { limit = { controller = { has_country_flag = dsa_guest_host is_in_faction_with = event_target:dsa_front_invader has_war_with = event_target:dsa_front_victim } } controller = { save_global_event_target_as = dsa_front_host } } }
+	if = { limit = { has_event_target = dsa_front_host } event_target:dsa_front_host = { log = "DSA-LOG [GetDateText] front: [THIS.GetTag] is the host" } }
+	dsa_front_mark = yes
 }
 
 dsa_front_weekly = {
 	add_to_variable = { global.dsa_front_weeks = 1 }
+	dsa_front_mark = yes
 	every_state = {
 		limit = { dsa_front_mainland = yes controller = { dsa_front_in_it = yes PREV = { owner = { dsa_front_american = yes NOT = { tag = PREV.PREV } NOT = { has_war_with = PREV.PREV } } } } }
 		owner = { PREV = { set_state_controller_to = PREV } } log = "DSA-LOG [GetDateText] front: [THIS.GetName] is given back to its owner"
@@ -120,17 +168,17 @@ dsa_front_weekly = {
 	}
 	every_country = {
 		limit = { dsa_front_can_be_asked = yes is_in_faction_with = event_target:dsa_front_invader any_enemy_country = { dsa_front_in_it = yes } }
-		set_country_flag = dsa_front_asked country_event = { id = dsa_front.3 days = 1 }
+		set_country_flag = dsa_front_asked if = { limit = { dsa_front_is_host = yes } country_event = { id = dsa_guest.7 days = 1 } } else = { country_event = { id = dsa_front.3 days = 1 } }
 	}
 	if = {
 		limit = { check_variable = { global.dsa_front_clear > 1 } }
 		if = { limit = { any_state = { dsa_front_ceded = yes } } log = "DSA-LOG [GetDateText] front: ended by a treaty that gave ground away"
-			every_country = { limit = { dsa_front_agreed = yes } country_event = { id = dsa_front.9 } } set_global_flag = { flag = dsa_front_quiet value = 1 days = 120 } }
+			every_country = { limit = { dsa_front_agreed = yes } country_event = { id = dsa_front.9 } } set_global_flag = { flag = dsa_front_quiet value = 1 days = 120 } dsa_front_restore = yes }
 		else_if = { limit = { any_country = { has_country_flag = dsa_front_member } } log = "DSA-LOG [GetDateText] front: won"
 			if = { limit = { has_event_target = dsa_front_leader } event_target:dsa_front_leader = { set_country_flag = dsa_front_led } }
 			every_country = { limit = { dsa_front_in_it = yes } country_event = { id = dsa_front.7 } }
 			if = { limit = { has_event_target = dsa_front_leader event_target:dsa_front_leader = { is_faction_leader = yes } } every_country = { limit = { has_country_flag = dsa_front_member is_in_faction = no } country_event = { id = dsa_front.10 days = 14 } } }
-			set_global_flag = { flag = dsa_front_quiet value = 1 days = 120 } }
+			set_global_flag = { flag = dsa_front_quiet value = 1 days = 120 } dsa_front_restore = yes }
 		else = { log = "DSA-LOG [GetDateText] front: over before anyone came" }
 		dsa_front_clean_up = yes
 	}

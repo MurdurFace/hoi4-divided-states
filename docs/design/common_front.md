@@ -1,6 +1,6 @@
 # Foreign armies in North America (1.8)
 
-Status: **the landing is built for 1.8 (section 11), the guest is not. Discussed and tested on 28 December 2026 (section 9).** Everything here is **invented**. It adds the outside world to
+Status: **both stories are built for 1.8: the landing (section 11) and the guest (section 12). Discussed and tested on 28 December 2026 (section 9).** Everything here is **invented**. It adds the outside world to
 the long game, whose first design (`docs/design/long_game.md` on the branch `dev/long-game`) is almost wholly about who inherits the Union.
 Names of decisions and events are working titles.
 
@@ -194,8 +194,8 @@ the same day as other pieces of 1.8.
 
 One front at a time. Ground lost to another power during a front, or in the 120 days after it, raises its own alarm later.
 
-**Not built from the sections above:** a country that was annexed is not set up again by the front, the lasting cause over ground given by treaty (the
-front ends with an event), and everything about guests (section 3).
+**Not built from the sections above:** the lasting cause over ground given by treaty (the
+front ends with an event).
 
 **A rule that had to give way.** In the first staged game that ran to the end, the war was over in July although Germany still held the coast. The rule that
 ends a war between states after 180 quiet days had found one between Virginia and Ohio, which was in the Axis, and took both alliances out. It
@@ -225,3 +225,66 @@ In run 1.8c the alarm sounded over Nicaragua, which held ground of Cedillo's Mex
 test for an overseas country had taken them for one from the start. It now leaves out both American continents.
 
 Not seen yet: a front with a player in it.
+
+## 12. The guest, as built
+
+The numbers are in `data/front.toml` under `[guests]`, and `tools/guests.py` writes the script.
+
+| Part | How it works |
+| --- | --- |
+| Asking | *Ask Our Allies for Divisions* under Foreign Patrons: 50 political power, once a year, for a state in an alliance with an overseas country that has more than 30 divisions. The alliance's leader is asked first. An AI state asks when it is at war with a neighbor or under pressure from one |
+| Sending | An AI country sends 3, 6 or 10 divisions out of its own army, which land after 30 days. A player who is asked moves their own |
+| The news | Two divisions of an overseas ally in one region make a country a host, whether it asked for them or not. Its neighbors hear of it once a year and can demand that they leave, protest or let it be |
+| The demand | One neighbor speaks for all. The host sends them home, which its ally resents, or refuses. After a refusal an AI is half as likely again to join a front against the guests |
+| The alarm | Guests stand in a region that the host or their own country has taken from an American neighbor. The invader is the country they came from. Ground the host took counts as the invader's until it is free |
+| Who is the host | Only a country beside that ground. A state elsewhere in the same alliance gets the ordinary choice of section 11 |
+| The host's choice | Send them home and make peace, or stand by them. It cannot stay neutral |
+| *Send the Foreign Troops Home* | A decision for as long as there are guests. In peace the troops leave and none come for a year. Against a front the host also leaves its alliance, and all its wars end in a white peace. An AI does it once it has lost 15% |
+| Siding with the host | A country in no alliance that is asked to join the front can join the host's alliance. An AI does so only if it has the host's kind of government |
+
+**Leaving lasts a year.** A country that left the invader's alliance over a front, as host or as ally, cannot go back to it or be asked back for 365 days.
+
+**What the staged games showed** (save of January 1941, North Carolina put into the Axis, AI only):
+
+- With ten German divisions and an army of 26, North Carolina took months to cross a border. In the third game its guests entered South Carolina in October. South
+  Carolina called, North Carolina sent them home the next day, the front formed against the Germans left behind and had won by 24 November.
+- Without a stronger army North Carolina was overrun by Georgia before its guests arrived.
+- North Carolina left the Axis and joined it again a day later, by ordinary diplomacy. Hence the year.
+- Out of the Axis, it was still at war with Canada, Britain's allies and South Carolina, because it had made peace with the front only. Now all of its wars end.
+- It was named as the host when Germany took ground in Indiana. Hence the rule that a host lies beside the ground.
+- Made to refuse and then to lose two regions, it sent the guests home the next day and had no war with an American country left except with Ohio and Michigan, which
+  had stayed in the Axis when North Carolina joined the front itself three weeks later. It is now asked no sooner than 120 days after.
+- Germany sends divisions to Cedillo's Mexico by itself. Texas heard of it and demanded that they leave, and Cedillo refused.
+
+**The full game** (1.8d, historical AI, AI only, 1936 to 1945): no crash, 28 states left, 2.4 wars a year.
+
+- Five alarms: Italy in Tennessee (August 1940, North Carolina's guests), Germany in Texas (January 1942, Mexico's guests), Britain in Jefferson (February 1944),
+  South Africa on Washington's ground (July 1944, Virginia's guests) and the Belgian Congo in Quebec (January 1945, Ontario's guests). Four were won and the fifth had
+  only begun. North Carolina asked Germany for divisions, and Nevada and Virginia asked Britain. Demands to leave were agreed to once and otherwise refused.
+- **Texas was lost.** Mexico stood by its guests and annexed Texas on 21 April 1942, before the second ring had fought its way there. Another 20 or so countries joined after
+  that. The front counted as won in March 1943, and Mexico still had Texas in 1945: ground that an American host annexes is neither taken nor given away in the front's
+  eyes, and a host that was not overrun is spared at the peace. Section 13 is the answer to it.
+- **Passage was open one way only.** `X = { diplomatic_relation = { country = Y relation = military_access } }` lets X into Y, and the check read it the other way round, so
+  the second half of each pair was never set. Now both are. In a staged front all 42 pairs of its members were open for six weeks. Two members then became Member States of the
+  Union, which ends a country's own treaties, and lost their passage through three others.
+- **Washington lost six divisions** that were set up in a region held only in part. The place now has to be held in full.
+- 33 headlines against a target of 24, ten of them about a state entering the World War. One game, left as it is.
+
+## 13. The return of annexed countries, as built
+
+- Every week the front notes whose land each region of its members and of the country invaded is. If one of them is gone and an ally of the invader owns its land, those regions
+  are marked. A marked region counts as taken for as long as that ally holds it and is at war with a member, so the front goes on.
+- When the front has won, the host, the invader's other allies and every AI country hand the marked regions back, and a country without land exists again. It keeps its government,
+  its leader, its technology and its focus tree, and gets three divisions, 3,000 rifles, and a year's truce with the members and with the host.
+- A player who holds marked regions chooses. Keeping them costs the good opinion of the countries that fought beside them.
+- A country does not come back if the front falls apart after two years, if it was annexed while there was no front, or where an overseas power owns its land by treaty.
+
+**What the games showed** (28 December 2026):
+
+- North Carolina annexed South Carolina in two staged games. When it backed out three days later, South Carolina was back on the day of the victory, 12 days after it had
+  gone. When it fought on, the front went on with it and South Carolina came back in May. It had three divisions at first and still three at the end of June.
+- The choice and the headline were looked at on screen, playing Georgia.
+- The full game 1.8e (historical AI) met every balance target (31 states left, 3.1 wars a year, 20 headlines) with nothing new in the error log. It had no alarm, so it says nothing about a front.
+- In a staged war Mexico, already with Texas and 50 divisions, attacked Louisiana beside German guests. 43 countries joined, and 16 months later the front had not won. Their armies
+  did arrive: 13 divisions of Washington's stood in West Texas, others in Baja California and Louisiana. Arizona was annexed on the way without any staging and was marked. The game
+  ended before that front did. Open passage does not make a front too strong.

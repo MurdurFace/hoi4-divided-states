@@ -905,6 +905,8 @@ class Content:
         leagues.build(self)
         import front
         front.build(self)
+        import guests
+        guests.build(self)
         import peace
         peace.build(self)
         import spared

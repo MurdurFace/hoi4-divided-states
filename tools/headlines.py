@@ -154,6 +154,7 @@ def build(c) -> None:
         "expulsion": ("the country that has sent its own people away", f"\t\t{save('expulsion')} {fire('expulsion')}"),
         "landing": ("the country invaded, as it calls for help (tools/front.py)",
                     f"\t\tif = {{ limit = {{ NOT = {{ has_global_flag = {p}_hl_landing_told }} }} set_global_flag = {p}_hl_landing_told {fire('landing')} }}"),
+        "restored": ("the country set up again by a common front (tools/front.py)", f"\t\t{save('restored')} {fire('restored')}"),
         "columbia": ("Columbia", f"\t\t{save('columbia')} {fire('columbia')}"),
         "giant": ("the giant", f"\t\tif = {{ limit = {{ {fresh}NOT = {{ has_country_flag = {p}_hl_giant_told }} }} "
                                f"set_country_flag = {p}_hl_giant_told {save('giant')} {fire('giant')} }}"),

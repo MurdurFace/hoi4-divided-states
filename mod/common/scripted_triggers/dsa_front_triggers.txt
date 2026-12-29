@@ -26,6 +26,11 @@ dsa_front_other_side = {
 	OR = { tag = event_target:dsa_front_invader is_in_faction_with = event_target:dsa_front_invader is_subject_of = event_target:dsa_front_invader }
 }
 
+dsa_front_is_host = {
+	has_event_target = dsa_front_host
+	tag = event_target:dsa_front_host
+}
+
 # Ground that became foreign property since the alarm.
 dsa_front_ceded = {
 	dsa_front_mainland = yes
@@ -38,6 +43,8 @@ dsa_front_taken = {
 	OR = {
 		AND = { dsa_front_held = yes controller = { dsa_front_other_side = yes } }
 		AND = { dsa_front_ceded = yes controller = { dsa_front_overseas = yes any_enemy_country = { has_country_flag = dsa_front_member } } }
+		AND = { dsa_front_mainland = yes controller = { dsa_front_is_host = yes dsa_front_other_side = yes PREV = { owner = { dsa_front_american = yes has_war_with = PREV.PREV } } } }
+		AND = { has_state_flag = dsa_front_annexed controller = { dsa_front_other_side = yes any_enemy_country = { has_country_flag = dsa_front_member } } }
 	}
 }
 

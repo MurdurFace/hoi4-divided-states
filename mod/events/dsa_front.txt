@@ -5,8 +5,9 @@ add_namespace = dsa_front
 country_event = {
 	id = dsa_front.1
 	title = dsa_front.1.t
-	desc = { text = dsa_front.1.d trigger = { event_target:dsa_front_invader = { is_in_faction = yes } } }
-	desc = { text = dsa_front.1.e trigger = { NOT = { event_target:dsa_front_invader = { is_in_faction = yes } } } }
+	desc = { text = dsa_front.1.h trigger = { has_event_target = dsa_front_host } }
+	desc = { text = dsa_front.1.d trigger = { NOT = { has_event_target = dsa_front_host } event_target:dsa_front_invader = { is_in_faction = yes } } }
+	desc = { text = dsa_front.1.e trigger = { NOT = { has_event_target = dsa_front_host } NOT = { event_target:dsa_front_invader = { is_in_faction = yes } } } }
 	picture = GFX_report_event_ast_troops_landing
 	is_triggered_only = yes
 	trigger = { has_global_flag = dsa_front_on any_state = { dsa_front_taken = yes } }
@@ -28,15 +29,16 @@ country_event = {
 country_event = {
 	id = dsa_front.2
 	title = dsa_front.2.t
-	desc = { text = dsa_front.2.d trigger = { event_target:dsa_front_invader = { is_in_faction = yes } } }
-	desc = { text = dsa_front.2.e trigger = { NOT = { event_target:dsa_front_invader = { is_in_faction = yes } } } }
+	desc = { text = dsa_front.2.h trigger = { has_event_target = dsa_front_host } }
+	desc = { text = dsa_front.2.d trigger = { NOT = { has_event_target = dsa_front_host } event_target:dsa_front_invader = { is_in_faction = yes } } }
+	desc = { text = dsa_front.2.e trigger = { NOT = { has_event_target = dsa_front_host } NOT = { event_target:dsa_front_invader = { is_in_faction = yes } } } }
 	picture = GFX_report_event_generic_conference
 	is_triggered_only = yes
 	trigger = { has_global_flag = dsa_front_on }
 	option = {
 		name = dsa_front.2.a
 		trigger = { NOT = { is_in_faction_with = event_target:dsa_front_invader } }
-		ai_chance = { base = 25 modifier = { factor = 4 dsa_front_near = yes } modifier = { factor = 1.5 has_global_flag = dsa_front_spread } modifier = { factor = 3 has_war_with = event_target:dsa_front_invader } modifier = { factor = 0.4 has_war = yes } modifier = { factor = 0.4 event_target:dsa_front_invader = { has_government = fascism } has_government = fascism } modifier = { factor = 0.4 event_target:dsa_front_invader = { has_government = communism } has_government = communism } modifier = { factor = 1.5 has_opinion = { target = event_target:dsa_front_victim value > 25 } } modifier = { factor = 0.6 has_opinion = { target = event_target:dsa_front_victim value < -25 } } modifier = { factor = 0.4 event_target:dsa_front_victim = { has_offensive_war_with = event_target:dsa_front_invader } } }
+		ai_chance = { base = 25 modifier = { factor = 4 dsa_front_near = yes } modifier = { factor = 1.5 has_global_flag = dsa_front_spread } modifier = { factor = 3 has_war_with = event_target:dsa_front_invader } modifier = { factor = 0.4 has_war = yes } modifier = { factor = 0.4 event_target:dsa_front_invader = { has_government = fascism } has_government = fascism } modifier = { factor = 0.4 event_target:dsa_front_invader = { has_government = communism } has_government = communism } modifier = { factor = 1.5 has_opinion = { target = event_target:dsa_front_victim value > 25 } } modifier = { factor = 0.6 has_opinion = { target = event_target:dsa_front_victim value < -25 } } modifier = { factor = 0.4 OR = { event_target:dsa_front_victim = { has_offensive_war_with = event_target:dsa_front_invader } AND = { has_event_target = dsa_front_host event_target:dsa_front_victim = { has_offensive_war_with = event_target:dsa_front_host } } } } modifier = { factor = 1.5 has_event_target = dsa_front_host event_target:dsa_front_host = { has_country_flag = dsa_guest_refused } } }
 		custom_effect_tooltip = dsa_front.2.a.tt
 		hidden_effect = { dsa_front_join = yes event_target:dsa_front_victim = { add_opinion_modifier = { target = ROOT modifier = dsa_front_came } } }
 	}
@@ -60,6 +62,13 @@ country_event = {
 		custom_effect_tooltip = dsa_front.2.f.tt
 		hidden_effect = { log = "DSA-LOG [GetDateText] front: [ROOT.GetTag] stays out" event_target:dsa_front_victim = { add_opinion_modifier = { target = ROOT modifier = dsa_front_stood_aside } } }
 	}
+	option = {
+		name = dsa_front.2.g
+		trigger = { has_event_target = dsa_front_host is_in_faction = no event_target:dsa_front_host = { exists = yes is_in_faction_with = event_target:dsa_front_invader } NOT = { has_war_with = event_target:dsa_front_host } }
+		ai_chance = { base = 10 modifier = { factor = 0 NOT = { OR = { AND = { has_government = democratic event_target:dsa_front_host = { has_government = democratic } } AND = { has_government = neutrality event_target:dsa_front_host = { has_government = neutrality } } AND = { has_government = fascism event_target:dsa_front_host = { has_government = fascism } } AND = { has_government = communism event_target:dsa_front_host = { has_government = communism } } } } } modifier = { factor = 2 has_opinion = { target = event_target:dsa_front_host value > 25 } } }
+		custom_effect_tooltip = dsa_front.2.g.tt
+		hidden_effect = { random_country = { limit = { is_faction_leader = yes OR = { tag = event_target:dsa_front_host is_in_faction_with = event_target:dsa_front_host } } add_to_faction = ROOT } log = "DSA-LOG [GetDateText] front: [ROOT.GetTag] takes the host's side" }
+	}
 }
 
 country_event = {
@@ -74,14 +83,14 @@ country_event = {
 		trigger = { is_faction_leader = no }
 		ai_chance = { base = 25 modifier = { factor = 2 dsa_front_near = yes } modifier = { factor = 0.4 event_target:dsa_front_invader = { has_government = fascism } has_government = fascism } modifier = { factor = 0.4 event_target:dsa_front_invader = { has_government = communism } has_government = communism } modifier = { factor = 2 surrender_progress > 0.2 } }
 		custom_effect_tooltip = dsa_front.3.a.tt
-		hidden_effect = { log = "DSA-LOG [GetDateText] front: [ROOT.GetTag] breaks with the invader and joins" if = { limit = { is_in_faction = yes } leave_faction = yes } dsa_front_make_peace = yes dsa_front_join = yes }
+		hidden_effect = { log = "DSA-LOG [GetDateText] front: [ROOT.GetTag] breaks with the invader and joins" dsa_front_mark = yes if = { limit = { is_in_faction = yes } leave_faction = yes } set_country_flag = { flag = dsa_front_left value = 1 days = 365 } dsa_front_make_peace = yes dsa_front_join = yes }
 	}
 	option = {
 		name = dsa_front.3.b
 		trigger = { is_faction_leader = no }
 		ai_chance = { base = 35 modifier = { factor = 0.4 event_target:dsa_front_invader = { has_government = fascism } has_government = fascism } modifier = { factor = 0.4 event_target:dsa_front_invader = { has_government = communism } has_government = communism } modifier = { factor = 2 surrender_progress > 0.2 } }
 		custom_effect_tooltip = dsa_front.3.b.tt
-		hidden_effect = { log = "DSA-LOG [GetDateText] front: [ROOT.GetTag] breaks with the invader" if = { limit = { is_in_faction = yes } leave_faction = yes } set_country_flag = dsa_front_guard dsa_front_truce = yes }
+		hidden_effect = { log = "DSA-LOG [GetDateText] front: [ROOT.GetTag] breaks with the invader" dsa_front_mark = yes if = { limit = { is_in_faction = yes } leave_faction = yes } set_country_flag = { flag = dsa_front_left value = 1 days = 365 } set_country_flag = dsa_front_guard dsa_front_truce = yes }
 	}
 	option = {
 		name = dsa_front.3.c
@@ -239,5 +248,26 @@ country_event = {
 		ai_chance = { base = 10 }
 		custom_effect_tooltip = dsa_front.11.b.tt
 		hidden_effect = { log = "DSA-LOG [GetDateText] front: [ROOT.GetTag] refuses the truce" }
+	}
+}
+
+country_event = {
+	id = dsa_front.12
+	title = dsa_front.12.t
+	desc = dsa_front.12.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = { any_owned_state = { has_state_flag = dsa_front_annexed } }
+	option = {
+		name = dsa_front.12.a
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = dsa_front.12.a.tt
+		hidden_effect = { every_owned_state = { limit = { has_state_flag = dsa_front_annexed } dsa_front_give_back = yes } dsa_front_set_up = yes }
+	}
+	option = {
+		name = dsa_front.12.b
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = dsa_front.12.b.tt
+		hidden_effect = { every_owned_state = { limit = { has_state_flag = dsa_front_annexed } clr_state_flag = dsa_front_annexed } log = "DSA-LOG [GetDateText] front: [ROOT.GetTag] keeps the ground" every_other_country = { limit = { has_war_together_with = ROOT dsa_front_american = yes } add_opinion_modifier = { target = ROOT modifier = dsa_front_kept } } }
 	}
 }
