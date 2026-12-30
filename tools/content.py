@@ -890,6 +890,8 @@ class Content:
         foreign.build(self)
         import truces
         truces.build(self)
+        import spies
+        spies.build(self)
         self.feet = {}               # the buttons of the panel Affairs of State, by the modules that own them (tools/own_feet.py)
         import militia
         militia.build(self)
