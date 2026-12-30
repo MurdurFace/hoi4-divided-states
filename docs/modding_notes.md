@@ -158,6 +158,13 @@ temporary one).
 **A shared focus with its own `allow_branch` shows even when the focus above it is hidden.** It is then drawn at its raw
 position, over whatever is there. Exclude the country on every such focus below the hidden one.
 
+**A country tag that is also a word breaks saves.** Tested in 1.20.2.1. An infiltration leaves an operation token on its target, and the save writes
+the target's tag through a table of words that ignores case and keeps the first spelling. `MIN` came out as `min` (a word of the engine) and
+`MAS` as `mas` (an idea of the base game's France). Loading that save blanks the target, the next save writes `={ token_army }`, and loading
+that one loses every country after it and crashes the game within a day. Avoid three-letter tags that are words anywhere in the game. To look
+for the damage, search a save for `^\s+=\{`. To repair it, delete those lines,
+and any that begin with the lower-case tag: script cannot clear a blank target (`remove_operation_token` found nothing under any scope we tried). Our way round it is [spies.py](../tools/spies.py).
+
 ## 4. Civil wars and new countries
 
 **The rebels take the name and party of their new ideology.** Seen: planters who rose under neutrality fought as our kingdom, led by its royalists.

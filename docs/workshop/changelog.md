@@ -2,6 +2,14 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 1.7.3 - a fix for broken saves
+
+Your saved games from 1.7.2 will load.
+
+- Fixed saved games that crash the game when you load them. It could happen with La Resistance, after a country's spies had infiltrated Massachusetts or Minnesota and the game had been saved and loaded twice.
+- An infiltration of Massachusetts or Minnesota now gives a single gain of intelligence. Before, it was an entry that stayed for good, and that entry is what broke the save. Every other country works as before.
+- The update stops new damage. A save that already has it, or already holds such an infiltration, needs one edit before you load it: open the file in a text editor and delete each line that starts with ={ token, mas={ token or min={ token (after the spaces). Keep a copy of the file.
+
 ## 1.7.2 - leagues, explained
 
 Your saved games from 1.7.1 will load.
