@@ -1,6 +1,7 @@
 # Testing 1.8, the long game
 
-What the release does and why is in [design/long_game.md](design/long_game.md). Nothing in it has run in the game yet.
+What the release does and why is in [design/long_game.md](design/long_game.md). Seven observer games have run to February 1955. The four scenes below are the part
+that needs a player.
 
 ## Run 1: observer, 1936 to January 1955, about an hour and forty minutes
 
@@ -22,12 +23,41 @@ offered and taken, and a Continental Congress.
 
 If the contest is too quiet, lower `rival_strength` in `data/long_game.toml`. If it eats the map, lower `enter_base`.
 
-## Run 2: a player's look, from an autosave of run 1
+## Run 2: four scenes for a player, about ten minutes each
 
-Load an autosave from 1946 or later and take over a state that has grown (`tag GRG`, or whichever has).
+Each scene starts from its own save, made from observer game 1.8j. Load it with Divided States 1.8 enabled, stay paused, and read first. Tick
+what works, and take a screenshot of anything that reads oddly or does nothing.
 
-1. Open the decisions. *The Question of the Union* should be there, with *Claim the Succession* open to a state that has gained three regions.
-2. Claim it, then ask two states for recognition. Each should answer within a few days.
-3. Read a requirement that is not met. It should be in plain words.
-4. Look at *Public Programs* for the public works and, from 1946, the program for the year, and *Win Over a Region* on a region taken from somebody.
-5. Take over a state on the shared tree (`tag KNS`) and find the branch from *What Is the State For?*. Its columns should not overlap.
+### Scene 1. Georgia, January 1946: the claim
+
+Georgia claimed the succession the day before.
+
+- [ ] Open the decisions. *The Question of the Union* is there, and every requirement that is not met reads in plain words.
+- [ ] Ask Alabama and Tennessee for recognition. Both answer within a few days.
+- [ ] After a refusal, the decision to ask that state again is gone. It stays away for three years.
+- [ ] In *Public Programs*, start a program for the year. No second one can be started beside it.
+
+### Scene 2. Georgia, January 1946: a landing
+
+Japan is ashore at Savannah.
+
+- [ ] *Foreign Army on Our Ground* appears within a week. Call on the neighbors.
+- [ ] Within two weeks some of them join, send rifles or stay out, and there is peace with those that join.
+- [ ] If a member has the larger army, it may ask for the command. Answer it.
+- [ ] Retake Savannah. About two weeks later *Invader Is Gone* appears, with the choice to go home or fight on.
+
+### Scene 3. Georgia, January 1946: guests
+
+Georgia has joined the Soviet Union's alliance.
+
+- [ ] Take *Ask Our Allies for Divisions*. Moscow answers in a few days. If it agrees, the divisions land after thirty days.
+- [ ] A neighbor may demand that they leave. Refuse once, and look at the answer.
+- [ ] Take *Send the Foreign Troops Home*. The Soviet divisions leave Georgia.
+
+### Scene 4. State of Washington, January 1948: the Congress
+
+The State of Washington holds a claim, and the democratic states back it.
+
+- [ ] *Call the Continental Congress* can be taken, and the numbers in its description make sense.
+- [ ] After it is called, the states that back us answer one by one, and the rival claimants acknowledge us or stand apart.
+- [ ] A state that accepts becomes part of our country, with its regions and its army.
