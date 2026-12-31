@@ -1,9 +1,9 @@
-"""Leagues a player founds (docs/roadmap.md, "Leagues the player founds").
+"""Leagues a player founds (docs/history/roadmap_to_1_7.md, "Leagues the player founds").
 
 The game's own Create Faction does the work: the player opens it on the state's own political screen, names the league there and invites any country. A
 button in the panel Affairs of State (tools/own_feet.py) gives the permission, to every state. Once a player leads a league with no charter, whoever made it and however, an event
 offers one, and with a charter it can do what the regional leagues do: invite free neighbors and propose one nation. There is no limit
-on how many leagues there are, how small they are or whom they bring into a war (decided by the user on 26 December 2026).
+on how many leagues there are, how small they are or whom they bring into a war (decided on 26 December 2026).
 AI states keep the regional leagues.
 """
 from __future__ import annotations

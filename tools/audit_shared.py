@@ -1,4 +1,4 @@
-"""Audit of the shared-tree standard (docs/roadmap.md, "The shared-tree standard").
+"""Audit of the shared-tree standard (docs/standards.md, section 14).
 
 A state on the shared tree is finished when it has, from its dossier: two to four starting spirits with ways out; its
 agenda, disputes and movements; real leaders for each ideology it can reach, advisors and generals; and three to six

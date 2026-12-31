@@ -1,6 +1,6 @@
 # Washington's focus tree and nation
 
-Status: **first version built (0.8), untested in game.** Outline approved by the user on 21 December 2026. The tree for the Federal District (FED), in data/focus/FED.toml, with spirits in
+Status: **released.** First version built (0.8). Outline approved on 21 December 2026. The tree for the Federal District (FED), in data/focus/FED.toml, with spirits in
 data/ideas/FED.toml, events in data/events/FED.toml, characters in data/characters/FED.toml and its mechanics
 (Federal Pay, federal claims, the autonomy ladder, military rule) in data/washington.toml, built by tools/washington.py.
 Sources: the D.C. dossier [docs/research/us/FED.md](../research/us/FED.md), cited as [FED n] for its numbered sources and

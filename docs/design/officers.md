@@ -82,7 +82,7 @@ W. Griesinger (Essex Scottish). Dear keeps the `winter_specialist` trait the pla
 - Manitoba's district commander was an airman, Air Commodore J. L. Gordon. He is not added as a general.
 - John Downes, born in Massachusetts, commanded at Great Lakes in Illinois in 1935.
 
-## Decided by the user
+## Decided
 
 - Alaska keeps Taylor, Leehey and Houser, though their ranks and 1936 posts are not legible in the scan.
 - Rodney (Delaware) and Fassett (New Hampshire) were on the retired list. They stay, as men who came out of retirement.

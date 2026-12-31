@@ -111,12 +111,12 @@ often, and a federation on a road seldom enters another. 25 states were left in 
 
 ## 7. Portrayal
 
-- A new Union is not a Confederacy. The Southern road that [lore.md](lore.md) allows is a separate piece of work and stays out of this.
+- A new Union is not a Confederacy. The Southern road that [lore.md](../lore.md) allows is a separate piece of work and stays out of this.
 - The terms of rejoining are never a way for a state to keep segregation or forced work by treaty: *Our own courts* covers emergency
   rule and nothing else.
 - Washington is weak, not gone. Its answers come from a caretaker government with little money and a Congress short of a quorum.
 
-## 8. Choices for the user
+## 8. Design choices
 
 1. **How is each road played?** (a) **Recommended: decisions and events.** Quick to build, and it works for every league leader, with or
    without a tree of its own. (b) A focus branch of four or five for each road. Prettier, but three branches must fit into some thirty

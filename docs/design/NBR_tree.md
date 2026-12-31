@@ -1,6 +1,6 @@
 # The New Brunswick focus tree
 
-Status: **built on 23 December 2026, not yet run in the game.** Source: [the dossier](../research/ca/new_brunswick.md), cited as [NBR n] by its
+Status: **released in 1.2.** Built on 23 December 2026. Source: [the dossier](../research/ca/new_brunswick.md), cited as [NBR n] by its
 numbered sources or by section. What every province shares is in [canada_shared.md](canada_shared.md).
 
 | File | Holds |

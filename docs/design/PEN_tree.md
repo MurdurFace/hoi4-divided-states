@@ -1,6 +1,6 @@
 # The Pennsylvania focus tree
 
-Status: **design written 21 December 2026; first version built (0.10), untested in game.** The fifth state tree
+Status: **released.** First version built (0.10). The fifth state tree
 after Texas ([TEX_tree.md](TEX_tree.md)), Louisiana ([LOU_tree.md](LOU_tree.md)), Georgia ([GRG_tree.md](GRG_tree.md))
 and Ohio ([OHI_tree.md](OHI_tree.md)), in data/focus/PEN.toml, with spirits in data/ideas/PEN.toml, events in
 data/events/PEN.toml and characters in data/characters/PEN.toml. Sources: the Pennsylvania dossier
@@ -309,8 +309,7 @@ Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 49 colum
 
 ## 8. Decided
 
-Decided by the building session on 21 December 2026, as the Ohio and Georgia sessions decided theirs, and open to the
-user's review:
+Decided on 21 December 2026:
 
 1. **Butler is a flavour branch, not a fifth path.** The four ideology paths stay the standards' four; Butler's three
    outcomes feed the democratic, non-aligned and fascist politics through one event.

@@ -1,6 +1,6 @@
 # The Georgia focus tree
 
-Status: **design written 21 December 2026; first version built, untested in game.** The third state tree, after Texas
+Status: **released.** The third state tree, after Texas
 ([TEX_tree.md](TEX_tree.md)) and Louisiana ([LOU_tree.md](LOU_tree.md)), built in data/focus/GRG.toml, with spirits in
 data/ideas/GRG.toml, events in data/events/GRG.toml and characters in data/characters/GRG.toml. Sources: the Georgia
 dossier [docs/research/us/GRG.md](../research/us/GRG.md), cited below as [GRG n] for its numbered sources and "GRG

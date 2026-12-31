@@ -1,6 +1,6 @@
 # The Washington state focus tree
 
-Status: **first version built (0.10), untested in game.** A state tree on the roadmap's "After 1.0" list, built in
+Status: **released.** First version built (0.10). A state tree on the roadmap's "After 1.0" list, built in
 data/focus/WSH.toml, with spirits in data/ideas/WSH.toml, events in data/events/WSH.toml and characters in
 data/characters/WSH.toml. This is the State of Washington (WSH); the federal capital is FED, with its own tree
 ([FED_tree.md](FED_tree.md)). Sources: the Washington dossier [docs/research/us/WSH.md](../research/us/WSH.md), cited
@@ -313,7 +313,7 @@ own; The Fleet in the Sound hangs from The State Navy and Across the Water from 
 
 ## 9. Decided
 
-Decided by the building session on 22 December 2026 and open to the user's review:
+Decided on 22 December 2026:
 
 1. **No Grand Coulee construction mechanic.** The dossier's one proposed mechanic is written as a chain of focuses
    with dates that follow the real stages (WSH section 10).

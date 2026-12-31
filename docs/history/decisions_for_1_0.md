@@ -1,7 +1,7 @@
 # Decisions for 1.0
 
-Status: **decided by the user on 22 December 2026**: 1a, 2a, 3a, 4 closed, and 5a after 1.0, as recommended below.
-The answers are recorded in [standards.md](standards.md) section 13. This document keeps the options and the reasons.
+Status: **decided on 22 December 2026**: 1a, 2a, 3a, 4 closed, and 5a after 1.0, as recommended below.
+The answers are recorded in [standards.md](../standards.md) section 13. This document keeps the options and the reasons.
 The points at the end are still open.
 
 Checked against `dev/0.10.0` on 22 December 2026.
@@ -119,7 +119,7 @@ players already know it, its default ("historical" on) leaves today's behaviour 
 interface work. It should not delay 1.0, because it adds a second set of balance runs; schedule it with the first
 release after 1.0.
 
-## Other open points the user may want to settle with these
+## Other open points
 
 Not in standards section 13, but left open by the design notes and the roadmap:
 

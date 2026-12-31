@@ -1,4 +1,4 @@
-"""Historical or random AI (docs/decisions_for_1_0.md, question 5, option 5a).
+"""Historical or random AI (docs/history/decisions_for_1_0.md, question 5, option 5a).
 
 There is no rule of our own: the base game's "historical AI focuses" setting is read with is_historical_focus_on. With
 it on, the default, nothing here changes anything. With it off:
@@ -107,7 +107,7 @@ def build(c) -> None:
            f"\ttrigger = {{ is_ai = yes is_historical_focus_on = no NOT = {{ tag = FED }} }}\n\timmediate = {{\n{text}\n\t}}\n}}\n")
     # The game gives every event scheduled from on_startup the same random state in every new game, whatever its seed, and `seed = random` in a
     # random_list goes by the country and the date alone. A plain roll from a daily, weekly or monthly pulse does differ from game to game
-    # (measured in docs/testing_1_4.md). So the rolls of the first day wait for Canada's first daily pulse.
+    # (measured in docs/testing/testing_1_4.md). So the rolls of the first day wait for Canada's first daily pulse.
     ask = "\n".join(f"\t\t\t\tif = {{ limit = {{ country_exists = {t} }} {t} = {{ country_event = {{ id = {ns}.1 }} }} }}" for t in tags)
     c.emit(f"common/on_actions/{ns}.txt", head + "on_actions = {\n\ton_daily_CAN = {\n\t\teffect = {\n\t\t\tif = {\n"
            f"\t\t\t\tlimit = {{ date > 1936.1.1 NOT = {{ has_global_flag = {p}_dice_rolled }} }}\n\t\t\t\tset_global_flag = {p}_dice_rolled\n"

@@ -1,6 +1,6 @@
 # Movements, regions and blocs
 
-Status: **design draft for review.** This document asks what real political actors would do once the federal
+Status: **released**, and extended since. This document asks what real political actors would do once the federal
 government is gone, and turns the answer into blocs (in-game factions) and cross-state movements.
 It then sets out how each state's focus tree draws on them (section 8).
 
@@ -133,7 +133,7 @@ These states should get the strongest diplomatic and defensive tools in their tr
    state gets an event; a human player always decides for their own state.
 2. **A bloc charter.** On founding, the leader picks two or three articles (customs union, joint Guard command,
    shared currency, mutual defence, a common foreign policy). Each article gives members a benefit and costs
-   them some freedom of action. Members can leave, at a price. **Decided and built in 0.9** (untested in game):
+   them some freedom of action. Members can leave, at a price. **Decided and built in 0.9**:
    see [Bloc charters](#bloc-charters-09) below, which settles the open questions.
 3. **Movement strength.** Each state has a value from 0 to 100 for each relevant movement, seeded from its
    dossier. Movements spread to neighbours over time and through focuses (Long's clubs, Coughlin's broadcasts)
@@ -146,7 +146,7 @@ These states should get the strongest diplomatic and defensive tools in their tr
 
 ### Bloc charters (0.9)
 
-Built in 0.9 (untested in game) from [data/charters.toml](../../data/charters.toml) by `tools/charters.py`, with the
+Built in 0.9 from [data/charters.toml](../../data/charters.toml) by `tools/charters.py`, with the
 spirits in `data/ideas/charters.toml`.
 
 **How it works.** Convening a regional bloc (`dsa_convene_home_bloc`) now creates the faction and opens a charter

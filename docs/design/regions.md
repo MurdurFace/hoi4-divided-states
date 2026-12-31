@@ -632,7 +632,7 @@ Proposed in the research pass ([NDK] and [SDK] section 12), from the sources:
 River and was moved west so the capital heads a region. The Black Hills are claimed by both Absaroka and the Lakota
 (section 8). Vermont, Rhode Island, the Federal District and the overseas territories stay as they are.
 
-### Built (21 December 2026, untested in game)
+### Built (21 December 2026)
 
 The regions above are states 1115 to 1218 in `data/splits.toml`, 104 new states on top of the 23 stake regions;
 each nation's capital stays in the region that keeps the parent state's ID. Provinces were assigned to the region
@@ -686,7 +686,7 @@ city is a victory point if the region had none. Where the build differs from the
 Where a dispute runs both ways each side presses for the other's region. `data/disputes.toml`'s `stake` becomes a
 pair, one region per party, for those six.
 
-**Built (21 December 2026, untested in game).** The stake regions are states 1092 to 1114 in `data/splits.toml`; the
+**Built (21 December 2026).** The stake regions are states 1092 to 1114 in `data/splits.toml`; the
 rest of each parent stays one state until the large-state regions are built. Each was placed from the province map
 against 1930 county lines (a latitude and longitude fit on the base game's cities and the straight state borders) and
 checked on a rendered map. `data/disputes.toml` takes a pair of stakes, `{ TAG = state, TAG = state }`, for the
@@ -826,7 +826,7 @@ they leave for the design, none decided:
   since New York tried to take control of the Six Nations in 1930 and Canada had replaced the Grand River council
   in 1924 [NYK] section 13. The territories are too small for a region.
 
-### Built (0.9, untested in game)
+### Built (0.9)
 
 **The Navajo nation (DIN)** is a nation at start, tier 5, with no home bloc and the agenda to survive
 ([data/nations.toml](../../data/nations.toml), [data/blocs.toml](../../data/blocs.toml)).

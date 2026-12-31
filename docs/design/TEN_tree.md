@@ -1,6 +1,6 @@
 # The Tennessee focus tree
 
-Status: **design written 22 December 2026; first version built, untested in game.** Built in data/focus/TEN.toml, with
+Status: **released.** Built in data/focus/TEN.toml, with
 spirits in data/ideas/TEN.toml, events in data/events/TEN.toml, two characters appended to data/characters/TEN.toml and
 new ways out of the starting spirits in data/ideas/start_TEN.toml. Sources: the Tennessee dossier
 [docs/research/us/TEN.md](../research/us/TEN.md), cited below as [TEN n] for its numbered sources and "TEN section n" for

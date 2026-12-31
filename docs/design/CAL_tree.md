@@ -1,6 +1,6 @@
 # The California focus tree
 
-Status: **first version built (1.0), untested in game.** One of the last two unique trees, in data/focus/CAL.toml,
+Status: **released.** First version built (1.0). One of the last two unique trees, in data/focus/CAL.toml,
 with spirits in data/ideas/CAL.toml, events in data/events/CAL.toml and characters in data/characters/CAL.toml.
 Sources: the California dossier [docs/research/us/CAL.md](../research/us/CAL.md), cited below as [CAL n] for its
 numbered sources and "CAL section n" for its sections. Rules: [standards.md](../standards.md), [lore.md](../lore.md).
@@ -332,7 +332,7 @@ Pacific (124 to 130), and the agendas moved right by 68 (133 to 151).
 
 ## 9. Decided
 
-Decided by the building session on 22 December 2026, open to the user's review:
+Decided on 22 December 2026:
 
 1. **Merriam, Warren and Olson share the democratic path**, with the 1938 election as its final choice; Olson's win
    is the historical choice and the AI's default.

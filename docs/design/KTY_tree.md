@@ -1,6 +1,6 @@
 # The Kentucky focus tree
 
-Status: **first version built (0.10), untested in game.** Built after Texas, Louisiana, Georgia, Ohio, Pennsylvania,
+Status: **released.** First version built (0.10). Built after Texas, Louisiana, Georgia, Ohio, Pennsylvania,
 New York, Illinois and Michigan, in data/focus/KTY.toml, with spirits in data/ideas/KTY.toml, events in
 data/events/KTY.toml and characters in data/characters/KTY.toml. Sources: the Kentucky dossier
 [docs/research/us/KTY.md](../research/us/KTY.md), cited below as [KTY n] for its numbered sources and "KTY section n" for

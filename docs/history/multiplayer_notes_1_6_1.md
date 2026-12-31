@@ -38,7 +38,7 @@ Collected while playing. Nothing here is decided yet.
 
 ## The save of 22 September 1938
 
-A copy of the save and the logs is in `~/.cache/divided-states/mp-1.6.1/`.
+A copy of the save and the logs is kept outside the repository.
 
 - Ten players: Georgia, North Carolina, Wisconsin, California, Washington, New York, Texas, Pennsylvania, Missouri, Louisiana.
 - No new kind of error from the mod in the log, only the known harmless lines and `dsa_NCA.txt:512` (`promote_character`, like line 656).

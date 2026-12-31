@@ -1,7 +1,7 @@
 # A company name for every slot
 
 The names the proposal in [state_companies.md](../../design/state_companies.md) would use: eight fields for 67 countries, 536 slots. The order of choice
-was set by the user: the base game's companies go to their natural state, then the real firms from the research, then a firm from later (or earlier)
+is fixed: the base game's companies go to their natural state, then the real firms from the research, then a firm from later (or earlier)
 history, then an invented name that suits the place.
 
 | Kind | Slots | How to read it |

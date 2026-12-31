@@ -1,6 +1,6 @@
 # The Florida focus tree
 
-Status: **first version built for 1.6, untested in game.** The tree is in data/focus/FLA.toml, its spirits in
+Status: **released.** First version built for 1.6. The tree is in data/focus/FLA.toml, its spirits in
 data/ideas/FLA.toml, its events in data/events/FLA.toml. Source: the Florida dossier
 [docs/research/us/FLA.md](../research/us/FLA.md), cited as [FLA n] for its numbered sources and "FLA section n" for its
 sections. Rules: [standards.md](../standards.md), [lore.md](../lore.md). Where Florida stands among the states of 1.6:
@@ -14,7 +14,7 @@ headquarters whose division is abroad, three cities that dislike each other and 
 who pays for the state, which city gets the money, whether Pensacola is a school or an air force, whether a murder in
 Tampa is followed to the end, and whether Florida looks north through Georgia or south to Havana.
 
-The dossier suggested a shared tree with two custom branches. The user's plan for 1.6 asked for a full tree, and the
+The dossier suggested a shared tree with two custom branches. The plan for 1.6 asked for a full tree, and the
 dossier's five proposed branches were enough to build one. Two of its ideas are left out: the north and peninsula
 meter, which became the Three Cities choice, and any claim on Cuba or the Bahamas, which has no real claimant.
 

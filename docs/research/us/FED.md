@@ -66,7 +66,7 @@ King, Arnold (advisor icon), Marshall (advisor icon), Pelley and Browder [G1], w
 - **Non-aligned, alternative: General Douglas MacArthur** (born 26 January 1880; died 5 April 1964). Chief of Staff
   to 1 October 1935; he sailed for Manila in October 1935 and was appointed Military Advisor to the Commonwealth of
   the Philippines on 21 December 1935 [10][11]. Commanded the troops that cleared the Bonus Army in July 1932 [19].
-  Absent at the start; the user decided he is recalled by event. Base game portrait [G1].
+  Absent at the start; he is recalled by event. Base game portrait [G1].
 - **Fascist: Major General George Van Horn Moseley** (born 28 September 1874; died Atlanta, 7 November 1960).
   Commanded the Fourth Corps Area at Atlanta from 1934; the Third Army from 1 October 1936 to 30 September 1938;
   retired October 1938. Deputy Chief of Staff under MacArthur earlier. After retiring he was courted by George
@@ -206,7 +206,7 @@ new nation, fits it better than any regional list.
 ## 6. Timeline, 1936 to 1948
 | Date | Event | Use |
 | --- | --- | --- |
-| 8 Feb 1936 | Curtis dies in Washington [1] | The succession crisis (fixed date, decided by the user) |
+| 8 Feb 1936 | Curtis dies in Washington [1] | The succession crisis (fixed date) |
 | 1 May 1936 | Embick made major general; Deputy Chief of Staff later in the year [12] | Army staff event |
 | 4 Jun 1936 | Speaker Byrns dies in Washington [38] | The rump Congress loses its presiding officer |
 | 12 Jun 1936 | King leaves the Bureau of Aeronautics [28] | Navy advisor change |
@@ -248,7 +248,7 @@ new nation, fits it better than any regional list.
 Superseded by [docs/design/FED.md](../../design/FED.md) and [docs/design/FED_tree.md](../../design/FED_tree.md). What this
 dossier changes in them:
 1. **The constitutional succession follows the 1886 Act.** The Secretary of State, Stimson, becomes Acting President;
-   the Speaker had no place in the line [47]. Decided by the user on 21 December 2026.
+   the Speaker had no place in the line [47]. Decided on 21 December 2026.
 2. **The Directorate's general is Moseley,** with Waters as the veterans' alternative; the Commune is a collective
    council, with Ford, Levin and Pace as its people.
 3. **The gold is a federal property claim,** not something Washington holds [59].

@@ -1,6 +1,6 @@
 # The Montana focus tree
 
-Status: **first version built (0.10), untested in game.** Built after Minnesota's ([MIN_tree.md](MIN_tree.md)), in
+Status: **released.** First version built (0.10). Built after Minnesota's ([MIN_tree.md](MIN_tree.md)), in
 data/focus/MTA.toml, with spirits in data/ideas/MTA.toml, events in data/events/MTA.toml and characters in
 data/characters/MTA.toml. Sources: the Montana dossier [docs/research/us/MTA.md](../research/us/MTA.md), cited below as
 [MTA n] for its numbered sources and "MTA section n" for its sections. Rules: [standards.md](../standards.md),
@@ -263,7 +263,7 @@ Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 43 colum
 
 ## 9. Decided
 
-Decided by the building session on 22 December 2026 and open to the user's review:
+Decided on 22 December 2026:
 
 1. **No Company favour bar.** The dossier's one mechanic becomes the three-way Company question and its follow-ups;
    the standards allow at most one mechanic and prefer the shared library.

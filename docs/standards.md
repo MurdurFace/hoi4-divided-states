@@ -1,6 +1,6 @@
 # Nation standards
 
-Status: **draft for review.** These rules apply to every nation in the mod: the shared focus tree, each unique
+Status: **in force.** These rules apply to every nation in the mod: the shared focus tree, each unique
 tree, and Washington. A nation is not finished until it passes the checklist in section 12.
 
 Related documents: [lore.md](lore.md) (the shared story and portrayal rules), [conventions.md](conventions.md)
@@ -212,8 +212,8 @@ Washington. `tools/check.py` looks for the plain cases.
 
 ## 13. Settled questions
 
-Decided by the user on 22 December 2026. The options and reasons are in
-[decisions_for_1_0.md](decisions_for_1_0.md).
+Decided on 22 December 2026. The options and reasons are in
+[decisions_for_1_0.md](history/decisions_for_1_0.md).
 
 1. **States keep the real inequality of 1936**, balanced by catch-up and niches. A flatter start is looked at again
    only if the 1.0 balance runs miss the survival target for tiers 4 and 5 (section 3).
@@ -223,3 +223,10 @@ Decided by the user on 22 December 2026. The options and reasons are in
 4. **The shared tree came first** (0.2), then Texas's (0.7) and the other unique trees. Closed.
 5. **A choice of historical or random AI waits until after 1.0.** It will use the base game's "historical focuses"
    setting, not a rule of the mod's own.
+
+## 14. The shared-tree standard
+
+Eighteen states have no tree of their own. Such a state is finished when it has, from its dossier: two to four starting spirits with
+ways out; its agenda, disputes and movements; real leaders for each ideology it can reach, advisors and generals; three to six
+historical events; and no errors in an observer run. The full checklist in section 12 stays the bar for unique trees.
+`tools/audit_shared.py` measures this, and `tools/check.py` refuses a state that falls short of the hard requirements.

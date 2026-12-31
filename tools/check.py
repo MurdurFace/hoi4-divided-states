@@ -232,7 +232,7 @@ def check_portraits() -> None:
 
 
 def check_shared_standard() -> None:
-    """The shared-tree standard's hard requirements (docs/roadmap.md), from tools/audit_shared.py: every state on the
+    """The shared-tree standard's hard requirements (docs/standards.md, section 14), from tools/audit_shared.py: every state on the
     shared tree keeps its dossier, two to four starting spirits, an agenda, three to six dated historical events, and
     a real leader or a recorded reason for each party."""
     from audit_shared import hard_problems

@@ -1,6 +1,6 @@
 # Hawaii: land, famine and a lost kingdom
 
-Status: **the plan for release 1.5, as of 22 December 2026; nothing here is built.** Most of its ideas came from
+Status: **the original plan for release 1.5, of 22 December 2026.** What was built is in [HAW_tree.md](HAW_tree.md). Most of its ideas came from
 **TheMetalWaffle**, a player who lives in Hawaii: the famine, Oahu against the outer islands, the garrison's short
 window, the interests modelled on Bulgaria, the Crown's two roads, the confederation, the lessons of the pā, and land as
 the theme. "The same player" below is TheMetalWaffle. Facts are from [docs/research/us/HAW.md](../research/us/HAW.md),

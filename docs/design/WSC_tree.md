@@ -1,6 +1,6 @@
 # The Wisconsin focus tree
 
-Status: **first version built (0.10), untested in game.** In data/focus/WSC.toml, with spirits in data/ideas/WSC.toml,
+Status: **released.** First version built (0.10). In data/focus/WSC.toml, with spirits in data/ideas/WSC.toml,
 events in data/events/WSC.toml and characters in data/characters/WSC.toml. Sources: the Wisconsin dossier
 [docs/research/us/WSC.md](../research/us/WSC.md), cited below as [WSC n] for its numbered sources and "WSC section n"
 for its sections. Rules: [standards.md](../standards.md), [lore.md](../lore.md), [blocs.md](blocs.md). Models:

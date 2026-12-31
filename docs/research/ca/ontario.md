@@ -41,8 +41,8 @@ That is the interest of playing it. The other provinces must decide whether they
 - **Capital:** Toronto. Victory points for Hamilton, London, Windsor and Sudbury must be added.
 - **Head of government:** Mitchell Hepburn, Liberal, sworn in on 10 July 1934 [1]. Next election due by 1939 at the latest if a five-year limit applied **(unverified)**; it was held on 6 October 1937 [1].
 - **Lieutenant governor:** Dr Herbert Bruce, a Conservative appointee whom Hepburn wanted out of his official house, Chorley Park [1].
-- **Legislature:** 90 seats. At the election of 19 June 1934 the Liberals and their Progressive and farmer allies took 70 [1]. Wikipedia separates the parties: 64 Liberals, 17 Conservatives, one Co-operative Commonwealth Federation (CCF) member, and a handful of allies [2](W).
-- **Leader of the Opposition:** George S. Henry, premier until 1934. He gave up the Conservative leadership in 1936 [2](W). One list has him leading the opposition in the House until December 1938 [46](W); the article on Henry says only until 1936 [2](W).
+- **Legislature:** 90 seats. At the election of 19 June 1934 the Liberals and their Progressive and farmer allies took 70 [1]. Wikipedia separates the parties: 64 Liberals, 17 Conservatives, one Co-operative Commonwealth Federation (CCF) member, and a handful of allies [2] (W).
+- **Leader of the Opposition:** George S. Henry, premier until 1934. He gave up the Conservative leadership in 1936 [2] (W). One list has him leading the opposition in the House until December 1938 [46] (W); the article on Henry says only until 1936 [2] (W).
 - **Peoples, 1931 census "racial origin":** British 2,539,771 (74 per cent), French 299,732 (8.7), German 174,006, Jewish 62,383, Italian 50,536, Polish 42,384, "Indian" 30,368, Finnish 27,137, Ukrainian 24,426, "Negro" 6,886, Chinese 6,919 [6]. These are the census's words. Germans had settled Waterloo County for generations, and half its people were of German origin [6].
 - **French by mother tongue:** 236,386, about 63,000 fewer than those of French origin [5]. That gap is what the school quarrel was about (inference).
 
@@ -51,11 +51,11 @@ That is the interest of playing it. The other provinces must decide whether they
 ### Country leaders
 
 - **Democratic: Mitchell Hepburn** (1896 to 1953), Liberal, premier. Bank clerk, then farmer near St. Thomas. He voted for the United Farmers of Ontario in 1919 and was secretary of his local. Federal MP from 1926, provincial leader from December 1930. In a 1932 speech he said "I swing well to the left" [1]. By 1937 he was the enemy of industrial unions. He was both men, and the tree should let him be either.
-- **Democratic, alternatives:** Harry Nixon, his deputy and a farmers' man, premier in real life in 1943 [1]. George Drew (1894 to 1973), Conservative, whom Hepburn fired from the Securities Commission in 1934 and who became premier in August 1943 [1][3](W).
-- **Democratic, left: Sam Lawrence** (1879 to 1959), Hamilton stonemason and the CCF's only member of the legislature [2](W). **Agnes Macphail** (1890 to 1954), farmers' MP for a Grey County seat, was the better known [4](W). John Mitchell of Hamilton was CCF provincial president from 1934 (search result) **(unverified)**.
-- **Non-aligned: Hepburn again, or George McCullagh** (1905 to 1952). McCullagh was a mining broker who bought the *Globe* and the *Mail and Empire* and merged them in November 1936. In 1937 he pushed Hepburn towards a secret offer of coalition with the Conservatives. In 1939 he founded the Leadership League, which wanted parties set aside for efficient government [1][36](W). The *Toronto Star* called it fascist (W) [36]. He was not a fascist by any membership or programme I found. He fits a "business government" and nothing darker.
-- **Fascist: no one of stature.** The real Ontario movement was tiny. Chuck Crate was a high-school student in Toronto when he joined the Canadian Union of Fascists. He soon led it. In 1936 the *Globe* reported 8,000 claimed members nationally and 30 in Toronto [38](W). John Ross Taylor (born 1913) led a small rival group in 1937 [38](W). Recommendation: use an unnamed "Corporate State Committee" as leader, with Crate as an advisor at most. **Alt-history.**
-- **Communist: J. B. Salsberg** (1902 to 1998), Toronto hatters' unionist and Southern Ontario organiser of the Workers Unity League from 1932, later an alderman and a member of the legislature [39](W). He resigned from the party after a visit to Moscow in 1956 [39](W). On 1 January 1936 he stood for city council in Ward 4 and lost, with 2,343 votes [33](W). **Tim Buck** also lived in Toronto and won 20,873 votes for the city's Board of Control on 1 January 1936, the game's first day [33](W). Buck is a base-game character and better left to Ottawa or a united party.
+- **Democratic, alternatives:** Harry Nixon, his deputy and a farmers' man, premier in real life in 1943 [1]. George Drew (1894 to 1973), Conservative, whom Hepburn fired from the Securities Commission in 1934 and who became premier in August 1943 [1][3] (W).
+- **Democratic, left: Sam Lawrence** (1879 to 1959), Hamilton stonemason and the CCF's only member of the legislature [2] (W). **Agnes Macphail** (1890 to 1954), farmers' MP for a Grey County seat, was the better known [4] (W). John Mitchell of Hamilton was CCF provincial president from 1934 (search result) **(unverified)**.
+- **Non-aligned: Hepburn again, or George McCullagh** (1905 to 1952). McCullagh was a mining broker who bought the *Globe* and the *Mail and Empire* and merged them in November 1936. In 1937 he pushed Hepburn towards a secret offer of coalition with the Conservatives. In 1939 he founded the Leadership League, which wanted parties set aside for efficient government [1][36] (W). The *Toronto Star* called it fascist (W) [36]. He was not a fascist by any membership or programme I found. He fits a "business government" and nothing darker.
+- **Fascist: no one of stature.** The real Ontario movement was tiny. Chuck Crate was a high-school student in Toronto when he joined the Canadian Union of Fascists. He soon led it. In 1936 the *Globe* reported 8,000 claimed members nationally and 30 in Toronto [38] (W). John Ross Taylor (born 1913) led a small rival group in 1937 [38] (W). Recommendation: use an unnamed "Corporate State Committee" as leader, with Crate as an advisor at most. **Alt-history.**
+- **Communist: J. B. Salsberg** (1902 to 1998), Toronto hatters' unionist and Southern Ontario organiser of the Workers Unity League from 1932, later an alderman and a member of the legislature [39] (W). He resigned from the party after a visit to Moscow in 1956 [39] (W). On 1 January 1936 he stood for city council in Ward 4 and lost, with 2,343 votes [33] (W). **Tim Buck** also lived in Toronto and won 20,873 votes for the city's Board of Control on 1 January 1936, the game's first day [33] (W). Buck is a base-game character and better left to Ottawa or a united party.
 
 ### Party names
 
@@ -71,21 +71,21 @@ That is the interest of playing it. The other provinces must decide whether they
 ### Political advisors
 
 1. **Harry Nixon**, provincial secretary, second man in the cabinet [1].
-2. **Arthur Roebuck**, attorney general, and labour minister until 1935. He wrote the bill that broke the Hydro contracts [1]. He had once edited newspapers in New Liskeard and Cobalt, so he knew the north [4](W).
+2. **Arthur Roebuck**, attorney general, and labour minister until 1935. He wrote the bill that broke the Hydro contracts [1]. He had once edited newspapers in New Liskeard and Cobalt, so he knew the north [4] (W).
 3. **David Croll** (1900 to 1991), born in Moscow, mayor of Windsor from 1931 to 1934, minister of welfare and municipal affairs, and the first Jewish cabinet minister in Ontario [1][29].
-4. **Peter Heenan** (1875 to 1948), minister of lands and forests, a locomotive engineer from Kenora [4](W). In 1922 he told Toronto that the north was serious about secession [31].
-5. **Paul Leduc** (1889 to 1971), minister of mines, a Franco-Ontarian from Ottawa [4](W).
+4. **Peter Heenan** (1875 to 1948), minister of lands and forests, a locomotive engineer from Kenora [4] (W). In 1922 he told Toronto that the north was serious about secession [31].
+5. **Paul Leduc** (1889 to 1971), minister of mines, a Franco-Ontarian from Ottawa [4] (W).
 6. **George McCullagh**, publisher, as above.
-7. **R. S. McLaughlin** (1871 to 1972), president of General Motors of Canada at Oshawa [4](W).
-8. **Tom McQuesten**, highways minister, of Hamilton [4](W).
+7. **R. S. McLaughlin** (1871 to 1972), president of General Motors of Canada at Oshawa [4] (W).
+8. **Tom McQuesten**, highways minister, of Hamilton [4] (W).
 
 ### Officers
 
 - **Brigadier W. H. P. Elkins**, artilleryman. Commandant of the Royal Military College in 1930 and commander of Military District 2, Toronto, from 1 February 1935 to October 1938 [42]. Best choice for army chief.
 - **Lieutenant-Colonel George Drew**, militia artillery officer (W) [3]. Also a political leader, so use him once.
-- **Major F. F. Worthington** (1889 to 1967), an early champion of tanks and later the first senior officer of the Canadian Armoured Corps. He trained at Camp Borden in 1930 as a captain. In 1936, by then a major, he went to England as an instructor at the tank school at Bovington. He came back in 1938 to command the school at Borden [43](W). The month he left was not found, so he may be abroad for most of 1936. High command: armour.
+- **Major F. F. Worthington** (1889 to 1967), an early champion of tanks and later the first senior officer of the Canadian Armoured Corps. He trained at Camp Borden in 1930 as a captain. In 1936, by then a major, he went to England as an instructor at the tank school at Bovington. He came back in 1938 to command the school at Borden [43] (W). The month he left was not found, so he may be abroad for most of 1936. High command: armour.
 - **C. S. L. Hertzberg**, Toronto engineer and militia officer, a major-general in the next war [42]. High command: engineers.
-- **Lieutenant-Colonel G. G. Chrysler**, commanding the Governor General's Foot Guards in Ottawa, 1934 to 1938 [43](W). He belongs to Ottawa's tag.
+- **Lieutenant-Colonel G. G. Chrysler**, commanding the Governor General's Foot Guards in Ottawa, 1934 to 1938 [43] (W). He belongs to Ottawa's tag.
 - The commanders of the districts at London and Kingston in January 1936 were **not found**.
 
 ### Navy, air and theorists
@@ -155,7 +155,7 @@ In February 1935 the British House of Commons heard that defaulting Ontario muni
 
 ### Transport
 
-The Canadian Pacific and Canadian National main lines both cross the north. The province owned the Temiskaming and Northern Ontario Railway, which reached James Bay at Moosonee in 1932 [4](W). The border crossings are the Ambassador Bridge and the tunnel at Windsor, and bridges at Niagara [CAN 3]. Ontario would hold the prairie grain road to the sea (inference).
+The Canadian Pacific and Canadian National main lines both cross the north. The province owned the Temiskaming and Northern Ontario Railway, which reached James Bay at Moosonee in 1932 [4] (W). The border crossings are the Ambassador Bridge and the tunnel at Windsor, and bridges at Niagara [CAN 3]. Ontario would hold the prairie grain road to the sea (inference).
 
 ### Suggested game values
 
@@ -180,7 +180,7 @@ Half of Canada's manufacturing should mean about half of its factories. The game
   - *Horse and armour:* 1st Hussars (London), Governor General's Horse Guards (Toronto), 4th Princess Louise Dragoon Guards (Ottawa). Tank battalions on paper: the Essex Regiment (Windsor) and the Ontario Regiment (Oshawa).
   - *Machine gun:* Toronto Scottish, Queen's York Rangers, Canadian Fusiliers (London), Princess of Wales' Own (Kingston), Cameron Highlanders of Ottawa, Sault Ste. Marie and Sudbury Regiment.
   - *Rifle:* 48th Highlanders (Toronto), Essex Scottish (Windsor), Hastings and Prince Edward, Highland Light Infantry of Canada (Galt), Scots Fusiliers (Kitchener), Stormont, Dundas and Glengarry Highlanders (Cornwall), Governor General's Foot Guards (Ottawa).
-  - *North:* Lake Superior Regiment (Port Arthur) and Algonquin Regiment [43](W).
+  - *North:* Lake Superior Regiment (Port Arthur) and Algonquin Regiment [43] (W).
 - **Police:** the Ontario Provincial Police, answerable to the attorney general. Ontario did not depend on the Mounties for ordinary policing, which most provinces did [CAN 4].
 - **"Hepburn's Hussars":** several hundred special constables sworn in by the provincial police in April 1937. Students were among them **(unverified)**. Strikers had a ruder name for them, "Sons of Mitches". They were never used in a fight [1].
 
@@ -188,7 +188,7 @@ Half of Canada's manufacturing should mean about half of its factories. The game
 
 **Hepburn and King.** Hepburn campaigned hard for King in October 1935. He then asked for a cabinet seat for his friend Arthur Slaght. King ignored him. At the Dominion-Provincial conference in Ottawa in December 1935 Ontario clashed with the federal government over debt, relief, mining taxes and succession duties [1]. In early November he had told the press that he meant to retire after the next session of the legislature, blaming "fatigue and worry". A long holiday in Florida followed, he came back in late January, and no more was heard of it [1]. *Time* later wrote that he left suddenly and never formally gave up the premiership [48]. So the richest province begins the game with its premier tired, ill and talking of retirement, but still in office. The day he left Ontario was not found. That he was in Florida on 1 January itself is a strong inference, not a recorded fact.
 
-**Organised labour.** The Workers Unity League led a furniture strike at Stratford in 1933. The Conservative government sent soldiers with machine-gun carriers. It ended peacefully [37](W). In the bush camps of the north-west, two Finnish union men, Viljo Rosvall and Janne Voutilainen, disappeared in late 1929 and were found dead in 1930. The inquest said drowning. Many Finns said murder [37](W). In 1931 eight Communist leaders were tried in Toronto under Section 98 [CAN 5].
+**Organised labour.** The Workers Unity League led a furniture strike at Stratford in 1933. The Conservative government sent soldiers with machine-gun carriers. It ended peacefully [37] (W). In the bush camps of the north-west, two Finnish union men, Viljo Rosvall and Janne Voutilainen, disappeared in late 1929 and were found dead in 1930. The inquest said drowning. Many Finns said murder [37] (W). In 1931 eight Communist leaders were tried in Toronto under Section 98 [CAN 5].
 
 **The Orange Order.** At its peak around 1920 it had about 100,000 members in Canada. It ran Toronto's patronage: city hall, police, fire brigade and public works. It fought Catholic and French schools [34].
 
@@ -196,10 +196,10 @@ Half of Canada's manufacturing should mean about half of its factories. The game
 
 **Movements on the ground.**
 
-- *CCF:* one seat, about 7 per cent of the vote in 1934 [2](W). The United Farmers left it just before that election in a row over suspected Communist influence [2](W). A reorganisation that year is **(unverified)**.
-- *United Farmers of Ontario:* governed from 1919 to 1923; by 1936 mostly absorbed by the Liberals. Farquhar Oliver still sat under its name [2](W).
+- *CCF:* one seat, about 7 per cent of the vote in 1934 [2] (W). The United Farmers left it just before that election in a row over suspected Communist influence [2] (W). A reorganisation that year is **(unverified)**.
+- *United Farmers of Ontario:* governed from 1919 to 1923; by 1936 mostly absorbed by the Liberals. Farquhar Oliver still sat under its name [2] (W).
 - *Communists:* strongest among Jewish garment workers in Toronto, and among Finns and Ukrainians in the north (inference from [31][37][39]).
-- *Fascists:* see section 2. The largest event was a rally at Massey Hall on 4 July 1938, with about 2,500 people [38](W).
+- *Fascists:* see section 2. The largest event was a rally at Massey Hall on 4 July 1938, with about 2,500 people [38] (W).
 - *Social Credit* and the *Union Nationale:* no Ontario strength found.
 - *Order of Jacques Cartier:* a secret society founded in 1926 beside Ottawa to advance French Canadians in the federal service. It had 59 cells across Canada in 1934 [28].
 
@@ -210,7 +210,7 @@ Half of Canada's manufacturing should mean about half of its factories. The game
 | Dec 1930 | Hepburn becomes Liberal leader; Henry becomes premier [1][2] |
 | Oct 1931 to Dec 1934 | The four Border Cities at Windsor default one after another (search result) [49]; see the Windsor section |
 | 16 Aug 1933 | Riot at Christie Pits, Toronto [35] |
-| 28 May 1934 | Dionne quintuplets born near Callander; the province takes them as wards in 1935 [1][25](W) |
+| 28 May 1934 | Dionne quintuplets born near Callander; the province takes them as wards in 1935 [1][25] (W) |
 | 19 Jun 1934 | Hepburn wins [1] |
 | Apr 1935 | Power Commission Act [1] |
 | 1 Jul 1935 | The Border Cities become one Windsor [50] |
@@ -228,7 +228,7 @@ Half of Canada's manufacturing should mean about half of its factories. The game
 | 21 Oct 1942 | Hepburn resigns [1] |
 | 4 Aug 1943 | Drew 38 seats, CCF 34, Liberals 15 [1] |
 | 4 Jun 1945 | Conservatives 66; the CCF falls to 8 [1] |
-| 12 Sep 1945 | Ford strike at Windsor, 99 days; it produces the Rand Formula on union dues [30](W) |
+| 12 Sep 1945 | Ford strike at Windsor, 99 days; it produces the Rand Formula on union dues [30] (W) |
 
 Two of these are gifts to a designer. In 1943 the socialists came within four seats of first place. In 1940 a Liberal legislature censured a Liberal prime minister in wartime.
 
@@ -240,8 +240,8 @@ Hepburn's real fear lay further north. On 18 April he said the CIO would never g
 
 ## 7. Identity
 
-- **Flag:** none of its own until 1965. People flew the Union Jack or the Canadian Red Ensign [4](W). For the game: a Red Ensign with Ontario's shield of 1868. Mark it **Alt-history**, though it closely resembles the flag adopted in 1965.
-- **Motto:** *Ut incepit fidelis sic permanet*, "Loyal she began, loyal she remains" [4](W). It is the best possible title for a path that returns to Confederation, and an irony for one that does not.
+- **Flag:** none of its own until 1965. People flew the Union Jack or the Canadian Red Ensign [4] (W). For the game: a Red Ensign with Ontario's shield of 1868. Mark it **Alt-history**, though it closely resembles the flag adopted in 1965.
+- **Motto:** *Ut incepit fidelis sic permanet*, "Loyal she began, loyal she remains" [4] (W). It is the best possible title for a path that returns to Confederation, and an irony for one that does not.
 - **Flower:** the white trillium, adopted in 1937 [1].
 - **Names:** "Old Ontario" for the south, "New Ontario" for the north. The second was the government's own phrase [31].
 - **Precedent for leaving Canada:** none found. The separatist movements found in Ontario wanted a new province inside Canada or, at Kenora, union with Manitoba [31].
@@ -259,10 +259,10 @@ Hepburn's real fear lay further north. On 18 April he said the CIO would never g
 
 ## 9. Sensitive history
 
-- **First Nations.** The 1931 census counted 30,368 [6]. Treaty 9, first signed in 1905, was extended to the far north until July 1930 [22](W). The Williams Treaties of 1923 took the lands of seven Anishinaabe nations in the south [23](W). In 1924 Ottawa deposed the hereditary council of the Six Nations of the Grand River without consulting it and held an election in which few voted. Its speaker, the Cayuga chief Deskaheh (Levi General), had taken the case to the League of Nations [24]. Six Nations people did not regard themselves as subjects of Ontario or Canada, and were not of one mind about Deskaheh [24].
+- **First Nations.** The 1931 census counted 30,368 [6]. Treaty 9, first signed in 1905, was extended to the far north until July 1930 [22] (W). The Williams Treaties of 1923 took the lands of seven Anishinaabe nations in the south [23] (W). In 1924 Ottawa deposed the hereditary council of the Six Nations of the Grand River without consulting it and held an election in which few voted. Its speaker, the Cayuga chief Deskaheh (Levi General), had taken the case to the League of Nations [24]. Six Nations people did not regard themselves as subjects of Ontario or Canada, and were not of one mind about Deskaheh [24].
 - **Flooding.** The Ogoki works raised Lake Nipigon and washed out homes and graves at Whitesand First Nation. Dams at Long Lake eroded the land of Long Lake 58 [26]. A focus that "adds water to the lakes" must carry this cost.
 - **Residential schools** operated in Ontario, among them at Brantford and in the far north **(unverified; not researched)**. They need proper sources before any mention in the game.
-- **Antisemitism.** Swastika clubs harassed Jewish bathers in Toronto's Beaches in the summer of 1933. The Christie Pits riot followed on 16 August [35](W).
+- **Antisemitism.** Swastika clubs harassed Jewish bathers in Toronto's Beaches in the summer of 1933. The Christie Pits riot followed on 16 August [35] (W).
 - **Black Ontarians.** The census counted 6,886, of whom 1,601 lived in Essex County [6]. Segregated schools were lawful, and the last closed only in 1965. Theatres and restaurants in the south-west kept a colour bar (search results) **(unverified)**.
 - **French Ontarians.** Regulation 17 is within living memory for every adult.
 - **Finns and Ukrainians.** Deportation of foreign-born radicals was a live threat **(unverified for Ontario cases)**.
@@ -323,7 +323,7 @@ Democratic: Province of Ontario; independent, Dominion of Ontario. Non-aligned: 
 7. *Across the River*: an alliance with labour in Michigan.
 8. *A People's Hydro for Canada*: a new Confederation on social terms, or a separate one.
 
-**D. The fascist path should be short and bleak.** There was no mass movement. It can only come through collapse: a failed coalition, bankrupt towns and a police force used once too often. Its programme can be taken from the real party's: abolish provincial governments and parties, and push married women out of industry [38](W). It should show the Beaches and Christie Pits, who fought back, and falling output.
+**D. The fascist path should be short and bleak.** There was no mass movement. It can only come through collapse: a failed coalition, bankrupt towns and a police force used once too often. Its programme can be taken from the real party's: abolish provincial governments and parties, and push married women out of industry [38] (W). It should show the Beaches and Christie Pits, who fought back, and falling output.
 
 ### Events
 
@@ -352,9 +352,9 @@ So canada.md's "(unverified)" can be removed for the talk of separation. The lim
 
 **Who might lead.**
 
-- *Democratic:* **Peter Heenan**. He was a northerner, a railwayman, a former federal labour minister, and had said the words in public in 1922 [4](W)[31]. In 1936 he sat in Hepburn's cabinet, so he must break with him first.
-- *Non-aligned:* a **mine managers' committee**. Harry Oakes of Lake Shore had left Canada by the mid-1930s [4](W) and should not be used. J. P. Bickell of McIntyre lived in Toronto [4](W).
-- *Communist:* a **council of bush workers and miners**. The Finnish Labour Temple at Port Arthur is a real base for it [37](W). No single person was confirmed.
+- *Democratic:* **Peter Heenan**. He was a northerner, a railwayman, a former federal labour minister, and had said the words in public in 1922 [4] (W)[31]. In 1936 he sat in Hepburn's cabinet, so he must break with him first.
+- *Non-aligned:* a **mine managers' committee**. Harry Oakes of Lake Shore had left Canada by the mid-1930s [4] (W) and should not be used. J. P. Bickell of McIntyre lived in Toronto [4] (W).
+- *Communist:* a **council of bush workers and miners**. The Finnish Labour Temple at Port Arthur is a real base for it [37] (W). No single person was confirmed.
 - *Fascist:* none found. Do not invent one.
 
 **What it wants.** Mining taxes kept in the north, roads, a university and hospitals. Path one: a tenth province in a restored Confederation. Path two: independence on gold, dominated by the companies. Path three: the miners' republic, which must beat the companies first. Kenora may leave for Manitoba by event.
@@ -363,20 +363,20 @@ So canada.md's "(unverified)" can be removed for the talk of separation. The lim
 
 **Names.** "New Ontario" is the government's name and wrong for a separatist. **Huronia** is real but obscure, and borrows the name of the Huron-Wendat, whose country lay in the south. **Aurora** dates from 1950 and meant only the north-west. Use "Northern Ontario", with Huronia as a focus title. Tag `NOT`.
 
-**What would be offensive or silly.** The land belonged, and belongs, to Anishinaabe, Cree and other nations. None of the movements spoke for them, and the last Treaty 9 signings were in 1930 [22](W). Do not show the far north as empty: 3,303 of the 3,973 people counted in Patricia were First Nations [6]. Do not play the Finns as comic revolutionaries. Do not say who killed Rosvall and Voutilainen, because it was never proved.
+**What would be offensive or silly.** The land belonged, and belongs, to Anishinaabe, Cree and other nations. None of the movements spoke for them, and the last Treaty 9 signings were in 1930 [22] (W). Do not show the far north as empty: 3,303 of the 3,973 people counted in Patricia were First Nations [6]. Do not play the Finns as comic revolutionaries. Do not say who killed Rosvall and Voutilainen, because it was never proved.
 
 ## Free city: Toronto
 
-**Does it hold up? Only as an invention.** I found no movement in the 1930s to separate Toronto from Ontario. The idea of a "Province of Toronto" belongs to the late twentieth century [44](W). Toronto had no reason to leave Ontario, because it ran Ontario. The free city works only if **Ontario turns on Toronto**: a farmers' or workers' government that taxes the banks, seizes Hydro's surplus and cancels the bonds.
+**Does it hold up? Only as an invention.** I found no movement in the 1930s to separate Toronto from Ontario. The idea of a "Province of Toronto" belongs to the late twentieth century [44] (W). Toronto had no reason to leave Ontario, because it ran Ontario. The free city works only if **Ontario turns on Toronto**: a farmers' or workers' government that taxes the banks, seizes Hydro's surplus and cancels the bonds.
 
 **What is real.** Toronto was the provincial capital, a financial centre second to Montreal (inference from [CAN]), and the market for northern mining shares. The city made over a quarter of Ontario's goods and employed 86,226 factory workers [10]. Greater Toronto had 808,864 people in 1931 [5]. York County, which contains it, had 46,845 people of Jewish origin, three-quarters of the province's total [6].
 
-The city's politics are better than any invention. On **1 January 1936**, the day the game opens, Toronto voted. The sitting mayor, James Simpson, was a CCF socialist, a trade unionist and also an Orangeman, whose hostility to Catholics had cost him support. He came third with 32,636 votes. Harry Hunt had 43,036. Sam McBride won with 48,723. On the same ballot the Communist leader Tim Buck took 20,873 votes for the Board of Control [33](W). The counts come from the *Toronto Star* of 2 January and may differ a little from the final ones [33](W). The day McBride was sworn in was not found, so on the morning of 1 January he is a candidate, not the mayor. "Tory Toronto" was a city where a socialist, a Communist and the Orange lodge all drew crowds.
+The city's politics are better than any invention. On **1 January 1936**, the day the game opens, Toronto voted. The sitting mayor, James Simpson, was a CCF socialist, a trade unionist and also an Orangeman, whose hostility to Catholics had cost him support. He came third with 32,636 votes. Harry Hunt had 43,036. Sam McBride won with 48,723. On the same ballot the Communist leader Tim Buck took 20,873 votes for the Board of Control [33] (W). The counts come from the *Toronto Star* of 2 January and may differ a little from the final ones [33] (W). The day McBride was sworn in was not found, so on the morning of 1 January he is a candidate, not the mayor. "Tory Toronto" was a city where a socialist, a Communist and the Orange lodge all drew crowds.
 
 **Who might lead.**
 
-- *Democratic:* **Sam McBride** (1866 to 1936), lumber merchant, Orangeman and former mayor. He died in office on 14 November 1936 [33](W), so an heir is needed. His real successor was **William Robbins**, a labour Conservative and Orangeman [33](W).
-- *Democratic, left:* **James Simpson** (died 1938) [33](W).
+- *Democratic:* **Sam McBride** (1866 to 1936), lumber merchant, Orangeman and former mayor. He died in office on 14 November 1936 [33] (W), so an heir is needed. His real successor was **William Robbins**, a labour Conservative and Orangeman [33] (W).
+- *Democratic, left:* **James Simpson** (died 1938) [33] (W).
 - *Non-aligned:* **George McCullagh**, for a "Bay Street" regime.
 - *Communist:* **J. B. Salsberg**.
 - *Fascist:* no one. Use the committee from section 2, and treat it as a puppet or a last resort.
@@ -397,7 +397,7 @@ The city's politics are better than any invention. On **1 January 1936**, the da
 
 The first mayor of the merged city was **George Bennett** (died 1948). He was born in Derbyshire, had been a travelling preacher, and led the street railwaymen's union for eleven years. The city's own history calls him a staunch socialist [29].
 
-Windsor's factories made $104.9 million of goods in 1935, almost all of it tied to cars, and employed 15,227 people [10]. Greater Windsor had 110,385 people in 1931 [5]. Essex County was one-fifth French by origin [6]; the French settlement there dates from 1749, before the British came [30](W). It was also an end point of the Underground Railroad [30](W). In 1945 the Ford strike there changed Canadian labour law [30](W).
+Windsor's factories made $104.9 million of goods in 1935, almost all of it tied to cars, and employed 15,227 people [10]. Greater Windsor had 110,385 people in 1931 [5]. Essex County was one-fifth French by origin [6]; the French settlement there dates from 1749, before the British came [30] (W). It was also an end point of the Underground Railroad [30] (W). In 1945 the Ford strike there changed Canadian labour law [30] (W).
 
 **Why it leaves. Alt-history.** The province takes the city's treasury, Ottawa cannot pay relief, and Detroit's car firms now sit in a foreign country called Michigan. The bridge and the tunnel are worth more than the city's debts. Windsor declares itself an open city: no tariff on parts either way.
 
@@ -413,17 +413,17 @@ Windsor's factories made $104.9 million of goods in 1935, almost all of it tied 
 
 **Map.** Province 9667, to be confirmed. It touches Michigan by strait. Whoever holds it holds the crossings, so it is a natural prize in dispute 8.18.
 
-**What would be offensive or silly.** Treating Windsor as an American city by mistake. Its border was a living memory of 1812 and 1838 [30](W), and its regiments were proud of it. Rum-running should not be its whole character.
+**What would be offensive or silly.** Treating Windsor as an American city by mistake. Its border was a living memory of 1812 and 1838 [30] (W), and its regiments were proud of it. Rum-running should not be its whole character.
 
 ## What a rump Ottawa would really have
 
-**Short answer: a great deal of authority and almost no ground.** Ottawa was not Washington. There was no federal district in law. The city was an ordinary Ontario municipality, with the provincial government above it. The Federal District Commission of 1927 was a parks body, and it did not begin to buy the Gatineau land across the river until 1937 [4](W). If Ontario leaves, **Ontario has the better legal claim to the streets around Parliament**. That is the strongest scene available between the two tags.
+**Short answer: a great deal of authority and almost no ground.** Ottawa was not Washington. There was no federal district in law. The city was an ordinary Ontario municipality, with the provincial government above it. The Federal District Commission of 1927 was a parks body, and it did not begin to buy the Gatineau land across the river until 1937 [4] (W). If Ontario leaves, **Ontario has the better legal claim to the streets around Parliament**. That is the strongest scene available between the two tags.
 
 **What it would hold:**
 
 - *Government:* Parliament, the Supreme Court, the departments, the headquarters of the Mounted Police, the army and the air force. The Bank of Canada's rooms were rented until its own building opened in 1938 (search result) [51]. There were fewer than 50,000 civil servants in all Canada before 1940 (search result) **(unverified)**. Ottawa's share was not found.
-- *Money:* the new **Bank of Canada**, opened on 11 March 1935. On 31 December 1935, the day before the game begins, it reported **$180.5 million in gold coin and bullion**, and $99.7 million of notes in circulation. It was still owned by private shareholders, 11,021 of them [16]. The figure is at the market price. The Bank began in March with $106.6 million at the old legal price of $20.67 an ounce, $69.5 million from the government and $37.1 million from the chartered banks. About $73.5 million of the total was the gain from revaluing it, and that gain did not belong to the Bank [16]. So the gold backed the whole country's money and had in part come from banks with head offices in Montreal and Toronto (inference). Whether all of it lay in Ottawa is not confirmed. The Royal Canadian Mint refined northern gold there [4](W).
-- *Soldiers:* the Foot Guards, the 4th Princess Louise Dragoon Guards and the Cameron Highlanders, all militia [41], and Rockcliffe airfield [4](W). The regulars at Kingston, Petawawa, Borden and Trenton were on Ontario's ground.
+- *Money:* the new **Bank of Canada**, opened on 11 March 1935. On 31 December 1935, the day before the game begins, it reported **$180.5 million in gold coin and bullion**, and $99.7 million of notes in circulation. It was still owned by private shareholders, 11,021 of them [16]. The figure is at the market price. The Bank began in March with $106.6 million at the old legal price of $20.67 an ounce, $69.5 million from the government and $37.1 million from the chartered banks. About $73.5 million of the total was the gain from revaluing it, and that gain did not belong to the Bank [16]. So the gold backed the whole country's money and had in part come from banks with head offices in Montreal and Toronto (inference). Whether all of it lay in Ottawa is not confirmed. The Royal Canadian Mint refined northern gold there [4] (W).
+- *Soldiers:* the Foot Guards, the 4th Princess Louise Dragoon Guards and the Cameron Highlanders, all militia [41], and Rockcliffe airfield [4] (W). The regulars at Kingston, Petawawa, Borden and Trenton were on Ontario's ground.
 - *People:* 126,872 in the city at the 1931 census [6] and 135,300 by the city's own estimate for 1934 [13]. Carleton County had 170,040 in 1931, **with the city included**, and 28 per cent of them were of French origin [6]. Do not add the two. Greater Ottawa, with Hull on the Quebec side, had 175,988 [5].
 - *Factories:* $23.4 million of output and 6,633 workers [10]. That is 1.6 per cent of the province. Paper, printing and lumber, not arms (inference).
 
@@ -435,7 +435,7 @@ Windsor's factories made $104.9 million of goods in 1935, almost all of it tied 
 2. Give it a **gold reserve** spirit: strong at first, and spent by propping up provinces. This is the true difference from the mod's Washington, which has no such cushion in this story (inference).
 3. Give it the **civil service** spirit: political power and no manpower.
 4. Make its survival depend on Ontario's quarterly choice.
-5. The mayor from January 1936 was **J. E. Stanley Lewis** [4](W), elected on 2 December 1935 [52](W). A city that finds itself a country in all but name can have a mayor's event.
+5. The mayor from January 1936 was **J. E. Stanley Lewis** [4] (W), elected on 2 December 1935 [52] (W). A city that finds itself a country in all but name can have a mayor's event.
 6. Hull is Quebec's. A bridge event writes itself.
 7. Keep the Crown with Ottawa. The governor general lives there. Hepburn can close his own lieutenant governor's house, but not that one.
 
@@ -544,7 +544,7 @@ A second reader checked the claims that matter most to the game on 22 December 2
 **Confirmed.**
 
 - Hepburn's oath of office on 10 July 1934, the 70 seats of 90, the retirement statement of November 1935, the return in late January, the school bill of 9 April 1936 and the events at Oshawa [1].
-- The Toronto results of 1 January 1936, from one source [33](W).
+- The Toronto results of 1 January 1936, from one source [33] (W).
 - The Bank's gold figure, notes and shareholders [16]. The income tax share [15]. The debt figures for 1935 and 1936 [14].
 - Carleton County, Essex County and York County in the census [6]. The city estimates for 1934 [13]. Toronto's factory output, and the provincial totals [10].
 - Northern separatism, the name Huronia, Heenan's words in 1922 and the editorial of 2 September 1936 [31].

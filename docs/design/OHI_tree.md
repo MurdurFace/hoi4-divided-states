@@ -1,6 +1,6 @@
 # The Ohio focus tree
 
-Status: **first version built (0.9), untested in game.** The fourth state tree after Texas ([TEX_tree.md](TEX_tree.md)),
+Status: **released.** First version built (0.9). The fourth state tree after Texas ([TEX_tree.md](TEX_tree.md)),
 Louisiana ([LOU_tree.md](LOU_tree.md)) and Washington ([FED_tree.md](FED_tree.md)), in data/focus/OHI.toml, with
 spirits in data/ideas/OHI.toml, events in data/events/OHI.toml and characters in data/characters/OHI.toml. Sources:
 the Ohio dossier [docs/research/us/OHI.md](../research/us/OHI.md), cited below as [OHI n] for its numbered sources and
@@ -296,8 +296,7 @@ Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 43 colum
 
 ## 9. Decided
 
-Decided by the building session on 21 December 2026, as the user's sessions for Louisiana and Washington decided
-theirs, and open to the user's review:
+Decided on 21 December 2026:
 
 1. **The proclamation is a focus.** The decision went because Ohio is the only nation that could take it.
 2. **Coxey leads the non-aligned path** as an 81-year-old figurehead; Donahey is its advisor. Davey cannot lead two

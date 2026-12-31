@@ -1,6 +1,6 @@
 # Shared lore: how the Union ended
 
-Status: **draft for review.** Every dossier's design section must fit this account.
+Status: **in force.** Every dossier's design section must fit this account.
 Real history is marked **Real**. Everything else is invented for the mod.
 The real events below are from general knowledge and still need source links before this is final.
 

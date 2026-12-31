@@ -1,6 +1,6 @@
 # Shared-tree standard: audit
 
-The standard is in [roadmap.md](roadmap.md), "The shared-tree standard". This file records where the forty states
+The standard is in [standards.md](../standards.md), section 14. This file records where the forty states
 then on the shared tree stood on 22 December 2026 and what is left. Fourteen of them (Alabama, Indiana, Kentucky,
 Massachusetts, Minnesota, Missouri, Montana, New Jersey, Oklahoma, Tennessee, Utah, Washington, West Virginia and
 Wisconsin) got their own trees the same day and have left the tool's list, so 26 remain. The rows below for those

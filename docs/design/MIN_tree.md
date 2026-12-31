@@ -1,6 +1,6 @@
 # The Minnesota focus tree
 
-Status: **first version built (0.10), untested in game.** A state tree after Texas, Louisiana, Georgia, Ohio, Illinois,
+Status: **released.** First version built (0.10). A state tree after Texas, Louisiana, Georgia, Ohio, Illinois,
 Michigan, New York and Pennsylvania, in data/focus/MIN.toml, with spirits in data/ideas/MIN.toml, events in
 data/events/MIN.toml and characters in data/characters/MIN.toml. Sources: the Minnesota dossier
 [docs/research/us/MIN.md](../research/us/MIN.md), cited below as [MIN n] for its numbered sources and "MIN section n" for
@@ -303,7 +303,7 @@ Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 54 colum
 
 ## 9. Decided
 
-Decided by the building session on 22 December 2026 and open to the user's review:
+Decided on 22 December 2026:
 
 1. **Olson dies by event, on his real date.** The history library left his death out because a history event should not
    kill a leader; in the tree it is the starting crisis, and the standards' first ten focuses answer it.

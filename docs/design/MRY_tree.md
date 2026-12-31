@@ -1,6 +1,6 @@
 # The Maryland focus tree
 
-Status: **first version built for 1.6, untested in game.** The tree is in data/focus/MRY.toml, its spirits in
+Status: **released.** First version built for 1.6. The tree is in data/focus/MRY.toml, its spirits in
 data/ideas/MRY.toml and its events in data/events/MRY.toml. Source: the Maryland dossier
 [docs/research/us/MRY.md](../research/us/MRY.md), cited as [MRY n] for its numbered sources and "MRY section n" for its
 sections. Rules: [standards.md](../standards.md), [lore.md](../lore.md). Where Maryland stands among the states of 1.6:

@@ -1,6 +1,6 @@
 # What every Canadian province shares
 
-Status: **built on `dev/1.2` on 23 December 2026, not yet run in the game.** The plan is [canada.md](canada.md). This page is for whoever writes a
+Status: **released in 1.2.** The plan is [canada.md](canada.md). This page is for whoever writes a
 province: what already exists, and where the province's own content goes.
 
 ## What exists

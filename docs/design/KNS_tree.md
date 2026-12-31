@@ -1,6 +1,6 @@
 # The Kansas focus tree
 
-Status: **first version built for 1.6, untested in game.** The tree is in data/focus/KNS.toml, its spirits in
+Status: **released.** First version built for 1.6. The tree is in data/focus/KNS.toml, its spirits in
 data/ideas/KNS.toml, its events in data/events/KNS.toml. Source: the Kansas dossier
 [docs/research/us/KNS.md](../research/us/KNS.md), cited as [KNS n] for its numbered sources and "KNS section n" for its
 sections. Rules: [standards.md](../standards.md), [lore.md](../lore.md). Where Kansas stands among the states of 1.6:

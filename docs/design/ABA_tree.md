@@ -1,6 +1,6 @@
 # The Alberta focus tree
 
-Status: **first version built, untested in game.** Files: [focuses](../../data/focus/ABA.toml), [spirits](../../data/ideas/ABA.toml),
+Status: **released.** Files: [focuses](../../data/focus/ABA.toml), [spirits](../../data/ideas/ABA.toml),
 [people](../../data/characters/ABA.toml), [events](../../data/events/ABA.toml) and [the rule](../../data/world/ABA.toml). Source: the
 Alberta dossier, [docs/research/ca/alberta.md](../research/ca/alberta.md), cited as "section n" or [n] for its numbered sources.
 Rules: [standards.md](../standards.md), [canada_shared.md](canada_shared.md). The Prairie Union is described in

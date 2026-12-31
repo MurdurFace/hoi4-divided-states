@@ -1,6 +1,6 @@
 # The Michigan focus tree
 
-Status: **first version built (0.11), untested in game.** The sixth state tree after Texas ([TEX_tree.md](TEX_tree.md)),
+Status: **released.** First version built (0.11). The sixth state tree after Texas ([TEX_tree.md](TEX_tree.md)),
 Louisiana ([LOU_tree.md](LOU_tree.md)), Washington ([FED_tree.md](FED_tree.md)), Georgia ([GRG_tree.md](GRG_tree.md))
 and Ohio ([OHI_tree.md](OHI_tree.md)), in data/focus/MCH.toml, with spirits in data/ideas/MCH.toml, events in
 data/events/MCH.toml and characters in data/characters/MCH.toml. Sources: the Michigan dossier
@@ -334,8 +334,7 @@ Illinois's existing state (`country_exists = ILL`, `ILL = { is_faction_leader = 
 
 ## 9. Decided
 
-Decided by the building session on 21 December 2026, as the sessions for Georgia and Ohio decided theirs, and open to
-the user's review:
+Decided on 21 December 2026:
 
 1. **Murphy is the democratic path**, Fitzgerald the path-free branch. Fitzgerald is the governor at start, as the
    lore requires; Murphy is the dossier's democratic challenger and the governor of Flint.

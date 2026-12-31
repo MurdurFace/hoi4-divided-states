@@ -45,7 +45,7 @@ movement at 15 or more:
   boycott wins opinion in Britain and France and loses it in Germany. The Veterans' Leagues and the Far Right cost stability.
   A game as Connecticut showed why: the movements it could court all gave the same thing.
 
-**Movements for rights** have a Crack Down button of their own (added 27 December 2026, not yet tried in the game). From 1.0.1 until then they had
+**Movements for rights** have a Crack Down button of their own (added 27 December 2026). From 1.0.1 until then they had
 none: the ordinary crackdown was cheaper than suppressing their demand. That left even a fascist government waiting for the demand
 before it could act, which players found odd. The button now does exactly what suppressing the demand does, at the same price: strength
 falls by 15, stability by 8%, and the movement's suppression spirit runs for 730 days, during which neither can be repeated. It is open from a strength of
@@ -57,7 +57,7 @@ ideology only while it is below 40.
 
 ## Movements and Political Actions
 
-Status: **built on 27 December 2026, not yet tried in the game**; whether it ships in 1.7 or 1.7.1 is open. Code:
+Status: **released in 1.7.** Code:
 [tools/movements.py](../../tools/movements.py) (`BANS`, `CENSORSHIP`), numbers in `[settings]` of
 [movements.toml](../../data/movements.toml).
 
@@ -148,7 +148,7 @@ cited, so each must be sourced before it is written.
 
 ### Civil Rights, as built in 1.0.1
 
-Status: **built, untested in game.** Data in [data/rights.toml](../../data/rights.toml), code in `tools/rights.py`, which the
+Status: **released.** Data in [data/rights.toml](../../data/rights.toml), code in `tools/rights.py`, which the
 five movements of 1.1 can share.
 
 - **Strengths.** Twenty more states have a starting strength of their own; New York and Illinois were at the default of 6
@@ -163,7 +163,7 @@ five movements of 1.1 can share.
 
 ### The movements of 1.1, as built
 
-Status: **built, untested in game.** Research in [docs/research/movements/](../research/movements/black_self_determination.md), data in
+Status: **released.** Research in [docs/research/movements/](../research/movements/black_self_determination.md), data in
 `data/rights.toml` and `data/ideas/rights.toml`. They follow the rules of Civil Rights above, with these differences.
 
 | Movement | Asks for | Events | Strongest in |
@@ -197,7 +197,7 @@ Movements as a route into a bloc, movement leaders as advisors and the six seces
 
 ## The left's road to power: general strikes and councils (0.9)
 
-Status: **built in 0.9, untested in game.** Data: [data/strikes.toml](../../data/strikes.toml). Code:
+Status: **released.** Data: [data/strikes.toml](../../data/strikes.toml). Code:
 [tools/strikes.py](../../tools/strikes.py). Spirits: [data/ideas/strikes.toml](../../data/ideas/strikes.toml).
 
 The far right takes power the way the dossiers record it planning to: shirts, legions and Guardsmen at the
@@ -302,7 +302,7 @@ now draws on movement strength, below). The strike is the route for a state whos
 
 ## Movements in politics (0.9)
 
-Status: **built in 0.9, untested in game.** Code: [tools/movements.py](../../tools/movements.py); data in
+Status: **released.** Code: [tools/movements.py](../../tools/movements.py); data in
 [data/movements.toml](../../data/movements.toml) (`[[leader]]` and `[pulls.*]`).
 
 ### The shared tree's political paths
@@ -373,7 +373,7 @@ Each month, in a state other than the leader:
 
 ## Secession movements (0.9)
 
-Status: **built in 0.9, untested in game** (designed for 0.7, moved to 0.8 and then to 0.9). Data:
+Status: **released** (designed for 0.7, moved to 0.8 and then to 0.9). Data:
 [data/movements.toml](../../data/movements.toml) (the movements, `kind = "secession"`) and
 [data/secessions.toml](../../data/secessions.toml) (the rules and the new nations). Code:
 [tools/secessions.py](../../tools/secessions.py). The design below is kept as it was agreed; where the build differs,
@@ -659,7 +659,7 @@ addition, a cause that wakes a sleeping movement: see [breakaways_1_7.md](breaka
 
 ### Built (0.9)
 
-Untested in game. Everything below is in the generated mod; the observer runs are still to come.
+Everything below is in the generated mod.
 
 **What exists.** The six movements, each with a strength in its hosts only (Absaroka in Wyoming 25 and South Dakota
 10, Jefferson in Oregon 15 and California 12, Sequoyah 20, the Range 15, Egypt 15, the Free City 25); the monthly rules

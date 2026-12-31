@@ -1,7 +1,7 @@
 # Testing 1.6, the other half of the map
 
 Full runs to January 1945, scored as in [testing_1_5.md](testing_1_5.md). Arizona's tree was also run alone, on its own branch, before
-the merge ([design/ARZ_tree.md](design/ARZ_tree.md)).
+the merge ([design/ARZ_tree.md](../design/ARZ_tree.md)).
 
 | Games | Reached | Result |
 | --- | --- | --- |

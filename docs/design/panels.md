@@ -55,4 +55,4 @@ A person's waiting time is kept in a flag and a day (`<decision>_rest`, `<decisi
 
 `tools/press_buttons.py` writes a probe into a copy of the mod: each month every country with a panel presses its open
 buttons at random. It reports a button that opened, a closed button that gives no reason, and a panel with more rows than room. The results for
-1.7.1 are in [../testing_1_7.md](../testing_1_7.md).
+1.7.1 are in [testing_1_7.md](../testing/testing_1_7.md).

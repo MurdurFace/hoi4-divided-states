@@ -1,6 +1,6 @@
 # The Manitoba focus tree, and the Prairie Union
 
-Status: **first version built, untested in game.** Files: [focuses](../../data/focus/MNB.toml), [spirits](../../data/ideas/MNB.toml),
+Status: **released.** Files: [focuses](../../data/focus/MNB.toml), [spirits](../../data/ideas/MNB.toml),
 [people](../../data/characters/MNB.toml), [events](../../data/events/MNB.toml) and [the rule](../../data/world/MNB.toml). The Prairie Union:
 [decisions](../../data/world/prairies.toml), [events](../../data/events/prairies.toml), [spirits](../../data/ideas/prairies.toml). Source:
 the Manitoba dossier, [docs/research/ca/manitoba.md](../research/ca/manitoba.md), cited as "section n" or [n]. Rules:

@@ -266,7 +266,7 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
     left = len(set(HOME) - set(dead))
     add("Fifteen to thirty-two states left in 1945", "most", from_start and r.reached(late), 15 <= left <= 32, f"{left}")
     tag, share = r.largest(D(1945, 1, 31))
-    limit = 1 / 3 if tag == "FED" else 0.25   # Washington may come back as a rival (docs/testing_1_4.md)
+    limit = 1 / 3 if tag == "FED" else 0.25   # Washington may come back as a rival (docs/testing/testing_1_4.md)
     add("No state holds a quarter of the lower 48 by 1945, or Washington a third", "most", from_start and r.reached(late), share <= limit,
         f"{tag} {share:.0%}")
     risings = [w for _, w in wars if w.endswith("rising")]
@@ -280,7 +280,7 @@ def judge(r: Run) -> list[tuple[str, str, bool | None, str]]:
     slow = sorted(t for t, k in last.items() if k < middle * 0.6)
     add("No state's AI is stuck in its focus tree", "all", bool(last) and r.reached(D(1938, 1, 1)), not slow,
         f"median {middle:.0f} focuses; behind: " + (", ".join(f"{t} {last[t]}" for t in slow) or "none"))
-    # The Canadian provinces (docs/testing_1_2.md). A run from before 1.2 has none.
+    # The Canadian provinces (docs/testing/testing_1_2.md). A run from before 1.2 has none.
     provinces = [x for x in r.powers if x["tag"] in PROVINCES]
     done = {how: [f"{m[1]} {d}" for d, x in r.log for m in [re.match(rf"confederation (\w+) {how}", x)] if m and d < D(1941, 1, 1)]
             for how in ("wary", "left", "signed", "returned")}

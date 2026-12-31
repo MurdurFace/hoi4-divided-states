@@ -1,6 +1,6 @@
 # The Alabama focus tree
 
-Status: **design written 22 December 2026; first version built, untested in game.** Built in data/focus/ALA.toml, with
+Status: **released.** Built in data/focus/ALA.toml, with
 spirits in data/ideas/ALA.toml, events in data/events/ALA.toml and a fourth starting spirit in
 data/ideas/start_ALA.toml. Sources: the Alabama dossier [docs/research/us/ALA.md](../research/us/ALA.md), cited below as
 [ALA n] for its numbered sources and "ALA section n" for its sections. Rules: [standards.md](../standards.md),

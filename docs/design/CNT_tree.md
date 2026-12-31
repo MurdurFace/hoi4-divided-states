@@ -1,6 +1,6 @@
 # The Connecticut focus tree
 
-Status: **first version built for 1.6, untested in game.** The tree is in data/focus/CNT.toml, its spirits in
+Status: **released.** First version built for 1.6. The tree is in data/focus/CNT.toml, its spirits in
 data/ideas/CNT.toml, its events in data/events/CNT.toml. Source: the New England dossier
 [docs/research/us/NWE.md](../research/us/NWE.md), cited as [NWE n] for its numbered sources and "NWE section n" for its
 sections. Rules: [standards.md](../standards.md), [lore.md](../lore.md). Where Connecticut stands among the states of

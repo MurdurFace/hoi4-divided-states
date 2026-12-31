@@ -1,6 +1,6 @@
 # The Illinois focus tree
 
-Status: **first version built (0.11), untested in game.** The fifth state tree after Texas ([TEX_tree.md](TEX_tree.md)),
+Status: **released.** First version built (0.11). The fifth state tree after Texas ([TEX_tree.md](TEX_tree.md)),
 Louisiana ([LOU_tree.md](LOU_tree.md)), Georgia ([GRG_tree.md](GRG_tree.md)) and Ohio ([OHI_tree.md](OHI_tree.md)), in
 data/focus/ILL.toml, with spirits in data/ideas/ILL.toml, events in data/events/ILL.toml and characters in
 data/characters/ILL.toml. Sources: the Illinois dossier [docs/research/us/ILL.md](../research/us/ILL.md), cited below as
@@ -324,7 +324,7 @@ him; Illinois's event 2 sets that flag. A shared check is a follow-up for the me
 
 ## 9. Decided
 
-Decided by the building session on 21 December 2026 and open to the user's review:
+Decided on 21 December 2026:
 
 1. **Kelly, not Cermak.** The lore uses real 1936 office-holders; Kelly is mayor (ILL section 10, consequence 1).
 2. **Marshall stays by default** if the player pays for it, and the AI keeps him six times in ten, as in the history

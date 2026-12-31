@@ -48,7 +48,7 @@ Group, Higgins's boats, and the league built by consent.
 The root replaces The Union Is Gone. Four mutually exclusive paths follow, each of six or more focuses, ending in
 a change of government (or, for Long's own path, a new constitution) and a spirit. They call the shared movement
 effects as the shared paths do. Long himself is the non-aligned leader; how he leaves power on the other three
-paths was decided by the user (section 8): the takeover removes him.
+paths is settled in section 8: the takeover removes him.
 
 | Focus | Effect | Source |
 | --- | --- | --- |
@@ -261,7 +261,7 @@ Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 48 colum
 
 ## 8. Decided
 
-The user approved this design on 21 December 2026, with these choices:
+Approved on 21 December 2026, with these choices:
 
 1. **How Long leaves power on the other paths: the takeover removes him.** Each takeover focus says how he goes:
    on Home Rule the legislature and the courts strip his boards and he retires to Winnfield; on the Christian

@@ -1,6 +1,6 @@
 # The Ontario focus tree
 
-Status: **first version built on 23 December 2026, untested in game.** The tree is in [data/focus/ONT.toml](../../data/focus/ONT.toml),
+Status: **released.** First version built on 23 December 2026. The tree is in [data/focus/ONT.toml](../../data/focus/ONT.toml),
 its rule in [data/world/ONT.toml](../../data/world/ONT.toml), and its spirits, people and events in `data/ideas`, `data/characters` and `data/events`
 under the same name. Source: the dossier [ontario.md](../research/ca/ontario.md), cited as [n] for its numbered sources and "section n" for its sections. Rules:
 [standards.md](../standards.md), [canada_shared.md](canada_shared.md).

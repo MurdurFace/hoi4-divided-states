@@ -1,6 +1,6 @@
 # Canada: playable provinces, breakaways and free cities
 
-Status: **agreed on 22 December 2026 for 1.2, and revised the same day after the research; the ten provinces, their trees and their rules are built, and only the bare start has been run in the game.** Each tree has a page here, such as [ONT_tree.md](ONT_tree.md). Section 7 has the
+Status: **agreed on 22 December 2026 for 1.2, and revised the same day after the research; the ten provinces, their trees and their rules were released in 1.2.** Each tree has a page here, such as [ONT_tree.md](ONT_tree.md). Section 7 has the
 choices, all settled. Each province has a dossier in [docs/research/ca](../research/ca/), written by one researcher
 and checked by another. Its last section lists what is still open. The country as a whole is in [CAN.md](../research/foreign/CAN.md), and the
 regions are in [canada_map.md](canada_map.md).
@@ -106,8 +106,8 @@ No movement for any of these was found. Each is an emergency that somebody else 
    were subjects of Ottawa, and Ottawa of Britain, before the repair ran, and Ontario inherited the St Lawrence and Chicago quarrels. The fallback is not needed.
 2. **Research** (done on 22 December 2026) a dossier for each province, to the standard of the American ones, with a section for each breakaway and
    city inside it. The present dossier was written for border disputes. Each opens with a page in plain language: what
-   the place was in 1936, what people there argued about, and what an outsider gets wrong. The user wants to learn
-   Canada from this work, so that page is written to be read on its own.
+   the place was in 1936, what people there argued about, and what an outsider gets wrong. That page is written to
+   be read on its own.
 3. **1.2: the provinces.** All ten playable, each with its own focus tree, spirits, leaders, events and disputes.
 4. **1.2 updates: the breakaways and the free cities,** each with its own tree, added a few at a time. A breakaway's or
    a city's tree can be smaller than a province's, since it starts later in the game.
@@ -126,7 +126,7 @@ Settled on 22 December 2026.
 | --- | --- | --- | --- |
 | K1 | How does Canada start? | (a) whole, and breaks up by event; (b) provinces as subjects of Ottawa; (c) provinces fully independent | **(b)**: with (a) nobody can choose a province in the lobby, and (c) skips the best part of the story |
 | K2 | When? | (a) after the Pacific release, as 1.2; (b) after the long game | **(a)** |
-| K3 | Who gets a focus tree? | (a) four provinces first; (b) every province, breakaway and free city | **(b)**, the user's choice |
+| K3 | Who gets a focus tree? | (a) four provinces first; (b) every province, breakaway and free city | **(b)** |
 
 Settled the same day, after the research:
 

@@ -1,6 +1,6 @@
 # The shared focus tree
 
-Status: **first version built, untested in game.** Source: [data/focus/shared.toml](../../data/focus/shared.toml),
+Status: **released.** Source: [data/focus/shared.toml](../../data/focus/shared.toml),
 spirits in [data/ideas/shared.toml](../../data/ideas/shared.toml), bloc events in
 [data/events/blocs.toml](../../data/events/blocs.toml). Rules: [standards.md](../standards.md).
 
