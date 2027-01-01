@@ -245,6 +245,9 @@ Two more full games with the fixes and historical AI off (`wm9`, `wm10`) reached
 - New York kept its four states in both. In `wm10` it was at war with the Axis from June 1942 and again from June 1944.
 - **None of these wars could be traced to a moved goal.** They came through alliances, the common front and Mexico's own attack. The log does not record a moved goal, so this rests on the order of the declarations.
 - Germany owned 269 states at the end of `wm10` and none at the end of `wm9`, where it was beaten. With the mod it is now over 100 in 5 of 8 free games, against 0 of 5 without (about 1 in 23 by chance). Cause still not proven.
+- **Eight free games of each kind now** (`wb6`, `wb9` and `wb10` added without the mod, no crash). Germany's states in February 1945, smallest first: 0, 38, 62, 120, 120, 164, 227, 269 with 1.8
+  and 4, 5, 20, 24, 34, 35, 46, 147 without. Over 100 in 5 of 8 against 1 of 8 (about 1 in 17 by chance). Without the mod Germany can grow as large too: `wb6` had 215 in 1942. So it is a lean towards a larger Germany, not proof.
+- **Japan and the naval treaties: settled, not ours.** Japan had left them by January 1941 in all 22 full games, 11 with the mod and 11 without. The difference in the first sweep was only one of timing.
 - The common front put California at war with Washington and New York in June 1941 (`wm10`): Sweden, in Washington's alliance, held Mexican ground, so Washington was the host. This follows the rule in
   `docs/design/common_front.md`, sections 3 and 9, and the front was won in November. Not a fault, but odd to read when the invaded country is itself in the Axis.
 
