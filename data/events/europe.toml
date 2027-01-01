@@ -7,6 +7,47 @@
 
 namespace = "dsa_europe"
 
+# Focuses of the base game still give war goals on the United States, which has no land and cannot be fought. The goal goes to
+# whoever holds California (for the countries of the Pacific) or New York; the trigger is in data/world/europe.toml.
+[[on_action]]
+hook = "on_weekly"
+effect = """
+if = {
+	limit = { has_wargoal_against = USA NOT = { country_exists = USA } NOT = { dsa_front_american = yes } }
+	remove_wargoal = { type = all target = USA }
+	dsa_find_voices = yes
+	if = {
+		limit = { OR = { original_tag = JAP original_tag = CHI original_tag = PRC original_tag = SIA original_tag = AST original_tag = NZL original_tag = CHL original_tag = SOV } }
+		if = {
+			limit = { dsa_pacific_speaks = yes event_target:dsa_pacific_voice = { dsa_may_get_the_usa_goal = yes } }
+			event_target:dsa_pacific_voice = { save_event_target_as = dsa_war_aim }
+			create_wargoal = { type = annex_everything target = event_target:dsa_pacific_voice }
+			country_event = { id = dsa_europe.39 hours = 1 }
+		}
+		else_if = {
+			limit = { dsa_atlantic_speaks = yes event_target:dsa_atlantic_voice = { dsa_may_get_the_usa_goal = yes } }
+			event_target:dsa_atlantic_voice = { save_event_target_as = dsa_war_aim }
+			create_wargoal = { type = annex_everything target = event_target:dsa_atlantic_voice }
+			country_event = { id = dsa_europe.39 hours = 1 }
+		}
+	}
+	else = {
+		if = {
+			limit = { dsa_atlantic_speaks = yes event_target:dsa_atlantic_voice = { dsa_may_get_the_usa_goal = yes } }
+			event_target:dsa_atlantic_voice = { save_event_target_as = dsa_war_aim }
+			create_wargoal = { type = annex_everything target = event_target:dsa_atlantic_voice }
+			country_event = { id = dsa_europe.39 hours = 1 }
+		}
+		else_if = {
+			limit = { dsa_pacific_speaks = yes event_target:dsa_pacific_voice = { dsa_may_get_the_usa_goal = yes } }
+			event_target:dsa_pacific_voice = { save_event_target_as = dsa_war_aim }
+			create_wargoal = { type = annex_everything target = event_target:dsa_pacific_voice }
+			country_event = { id = dsa_europe.39 hours = 1 }
+		}
+	}
+}
+"""
+
 # ============================================================== Britain ====
 
 [[event]]
@@ -972,4 +1013,16 @@ ai_chance = 35
 effect = """
 add_political_power = 40
 add_stability = -0.03
+"""
+
+[[event]]
+n = 39
+title = "Return to Sender"
+desc = "Minute by the foreign ministry: The declaration against the United States cannot be delivered. It is addressed to a government that no longer exists. The building in Washington has other tenants, and the doorman would not sign for it.\\n\\nMinute by the general staff: The ships need a harbor to sail for, and the largest on that coast now belongs to [dsa_war_aim.GetNameDef]. We have changed the address."
+picture = "GFX_report_event_generic_read_write"
+
+[[event.option]]
+name = "Send it again."
+effect = """
+custom_effect_tooltip = dsa_tt_war_aim
 """

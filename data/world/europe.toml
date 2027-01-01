@@ -2,6 +2,9 @@
 # which explains the format. Events are in data/events/europe.toml and spirits in data/ideas/europe.toml.
 # The AI takes any decision weighted above zero, so each `ai` starts from 0 or carries a reason.
 
+[loc]
+dsa_tt_war_aim = "The war goal on the §HUnited States§! is now a war goal on §H[dsa_war_aim.GetNameDef]§!."
+
 # ------------------------------------------------------------------------- opening ----
 
 [[startup]]
@@ -10,6 +13,17 @@ if = { limit = { country_exists = ENG } ENG = { country_event = { id = dsa_europ
 if = { limit = { country_exists = FRA } FRA = { country_event = { id = dsa_europe.10 days = 8 } } }
 if = { limit = { country_exists = GER } GER = { country_event = { id = dsa_europe.20 days = 9 } } }
 if = { limit = { country_exists = SOV } SOV = { country_event = { id = dsa_europe.30 days = 10 } } }
+"""
+
+# Scope: a state nation that could take over a war goal on the United States. ROOT: the country that holds the goal.
+[[trigger]]
+id = "dsa_may_get_the_usa_goal"
+body = """
+NOT = { tag = ROOT }
+NOT = { is_subject_of = ROOT }
+NOT = { is_in_faction_with = ROOT }
+NOT = { has_war_with = ROOT }
+ROOT = { NOT = { has_wargoal_against = PREV } }
 """
 
 # ------------------------------------------------------------------------- shared effects ----
