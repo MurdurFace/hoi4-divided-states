@@ -9,9 +9,9 @@ read this page before opening a pull request.
   `error.log` (in `Documents/Paradox Interactive/Hearts of Iron IV/logs/`).
 - **Correct the research.** The dossiers in `docs/research/` are drafts; claims marked **(unverified)** need a
   source. A correction with a link to a reliable source is one of the most useful contributions there is.
-- **Write a state's tree.** Twenty-three states still use the shared tree. The plan for them is in the
-  roadmap ([docs/roadmap.md](docs/roadmap.md), "After 1.0", release 1.6). Open an issue first to say which
-  state you are taking on, so two people don't write the same one.
+- **Write a state's tree.** Eighteen states still use the shared tree, with a branch for their region
+  ([docs/design/regional_branches.md](docs/design/regional_branches.md)). Nebraska is the next candidate. Open an issue
+  first to say which state you are taking on, so two people don't write the same one.
 - **Improve the tools.** The generator and checks in `tools/`.
 
 ## How the repository works

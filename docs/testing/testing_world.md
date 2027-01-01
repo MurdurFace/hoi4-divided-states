@@ -145,7 +145,7 @@ the four saves for `testing_1_8.md` come first. A game needs about 9 GB free. Ea
 
 ### Step 1, 31 December 2026
 
-Every focus has a verdict, in [world_audit.md](research/foreign/world_audit.md), with the decisions, the events and a proposed fix for each fault. The list can be made
+Every focus has a verdict, in [world_audit.md](../research/foreign/world_audit.md), with the decisions, the events and a proposed fix for each fault. The list can be made
 again with `python tools/audit_world.py`. Worst first:
 
 1. **China** loses its American missions, and most of its navy branch unless Japan helps.

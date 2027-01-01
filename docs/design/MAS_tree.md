@@ -1,6 +1,6 @@
 # The Massachusetts focus tree (New England)
 
-Status: **first version built (0.10), untested in game.** The roadmap's "New England" tree, in data/focus/MAS.toml,
+Status: **released.** First version built (0.10). The roadmap's "New England" tree, in data/focus/MAS.toml,
 with spirits in data/ideas/MAS.toml, events in data/events/MAS.toml and characters in data/characters/MAS.toml.
 Sources: the New England dossier [docs/research/us/NWE.md](../research/us/NWE.md), cited below as [NWE n] for its
 numbered sources and "NWE section n" for its sections. Rules: [standards.md](../standards.md), [lore.md](../lore.md).
@@ -26,7 +26,7 @@ six. This tree is the first.
 - **The partners stay on the shared tree.** Each of the other five already has its own starting spirits, characters
   and historical events from the 0.9 passes, and a shared tree that can join its home bloc. A set of shared New
   England focuses for the five would have to go into data/focus/shared.toml, which every other state reads and
-  another session is editing tonight; and the dossier's Council of Governors would be a second mechanic spread over
+  was being edited at the same time; and the dossier's Council of Governors would be a second mechanic spread over
   six nations, against standards section 9 (at most one per nation). Instead the partners take part through choices
   Massachusetts offers them by event, which their players always decide: the federal union, the Portsmouth
   arbitration and the Governors' Conference. Partner content of their own is an open question (section 10).
@@ -269,7 +269,7 @@ Old Colony, 1176 Central and Western Massachusetts.
 
 ## 9. Decided
 
-Decided by the building session on 22 December 2026, open to the user's review:
+Decided on 22 December 2026:
 
 1. **The New England tree is Massachusetts's** (section 0), with the partners on the shared tree and offered choices
    by event.

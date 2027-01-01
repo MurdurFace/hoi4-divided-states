@@ -28,7 +28,6 @@ There are two systems, and a player sees one or the other.
   scripts test for the expansion before touching them. That the old slots then disappear is known behaviour, not something the files read here spell out.
 - **Expansion checks inside each system** are few: helicopter firms want *Götterdämmerung* and armoured car firms want *La Résistance*. Some of Canada's
   firms want *Together for Victory*, which now comes with the base game.
-- **This machine's copy** has no *Arms Against Tyranny* folder installed. If that is how the mod is played here, the first column is the one that matters.
 
 ### What our countries have today
 
@@ -79,7 +78,7 @@ Scotia. Handley Page was a British firm with no home here, so Quebec is a judgem
 
 ### Step one: names
 
-Every company slot gets a name that belongs to its country, chosen in this order (decided by the user):
+Every company slot gets a name that belongs to its country, chosen in this order:
 
 1. **The base game's companies** go to their natural state or province, with the modest buff of section 5.
 2. **The real firms found in the research,** for the other slots.
@@ -118,7 +117,7 @@ exception: Homestake is in the Black Hills, which can leave with Absaroka. If th
 **What it makes.** 50 of the 63 fit a company or concern the game already has. The other 13 make field gear, food, boots or
 streetcars. Those would be an extra industrial concern, or a materiel company with a support equipment trait.
 
-Then one event arrives, named for the firm and the town. This is the user's idea in one moment: the shop that made school buses is now turning
+Then one event arrives, named for the firm and the town. The whole release in one moment: the shop that made school buses is now turning
 out ambulances, and somebody has to decide what it is.
 
 | Choice | Gives | Costs |
@@ -165,7 +164,7 @@ AI answers for itself.
 - **Step two** gives every country one more company and at most one more factory. That factory comes out of the budget for focus rewards in standards section
   3 (6 to 10 a game by tier), so it should be counted there. The 1.2.1 public works decisions already let small countries build one, so the two together
   need watching in an observer run.
-- **The base game's companies get a modest buff** (decided by the user). See below.
+- **The base game's companies get a modest buff**. See below.
 - **Political power** is the real price without the expansion: 150 a firm, the same as an adviser. Small states will hire one or two, so the home firm
   should be the one worth hiring.
 - **Speed of growth.** The first size costs 700 funds, more after that. A production line earns a tenth of its daily output, so five factories at half
@@ -220,7 +219,7 @@ whether the game's growth signal fires for a firm the AI runs.
   use the names of the country they left.
 - **Firms founded later** (Ingalls at Pascagoula, 1938, for example). Not at the start. A state's own focus can bring them.
 
-## 8. Choices for the user
+## 8. Design choices
 
 Choices 3, 5 and 6 were never answered. The build follows the recommendation in each, and they can still be changed.
 

@@ -70,7 +70,7 @@ The scorer cannot see these. The first run is the first time most of this is on 
 - **Growth.** In the 0.9e run states with their own tree had 3.2 factories from focuses by October 1943 and the others
   7.1. Their AI now leans towards industry. The strongest states should not fall behind Wyoming.
 
-- **Federations** ([design/federation.md](design/federation.md)). From 1940, the first league to become one nation: its new
+- **Federations** ([design/federation.md](../design/federation.md)). From 1940, the first league to become one nation: its new
   name and flag, the member's land and troops, and what its neighbours do next.
 
 ### A game played to win
@@ -97,7 +97,7 @@ between states about 1941; Washington's tree.
 
 ## Part 4: decisions
 
-Settled on 22 December 2026 and recorded in [standards.md](standards.md) section 13. Nothing is left to decide here.
+Settled on 22 December 2026 and recorded in [standards.md](../standards.md) section 13. Nothing is left to decide here.
 
 ## When it is done
 

@@ -1,6 +1,6 @@
 # Inherited federal installations
 
-Status: **first version built (0.10), untested in game.** A shared mechanic from the table in
+Status: **released.** First version built (0.10). A shared mechanic from the table in
 [standards.md](../standards.md) section 9, built by tools/installations.py from data/installations.toml. Used by every
 nation that holds one, on the shared tree or its own; Pennsylvania's tree is the first to build on it
 ([PEN_tree.md](PEN_tree.md) section 2.9).

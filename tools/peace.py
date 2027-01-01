@@ -1,8 +1,7 @@
-"""Peace conferences led by the players (docs/roadmap.md, "Player-led peace conferences").
+"""Peace conferences led by the players (docs/history/roadmap_to_1_7.md, "Player-led peace conferences").
 
 Where a player is among the winners, the players divide the spoils: their demands cost next to nothing and AI winners ask for nothing.
-A war that only AI countries won keeps the game's own rules, also when the loser is a player. Always on, for the whole world (decided by
-the user on 26 December 2026). Written from the game's documentation in common/peace_conference. Both files only add entries, so the
+A war that only AI countries won keeps the game's own rules, also when the loser is a player. Always on, for the whole world (decided on 26 December 2026). Written from the game's documentation in common/peace_conference. Both files only add entries, so the
 game's own files and other mods' stay as they are.
 """
 from __future__ import annotations

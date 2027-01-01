@@ -1,7 +1,7 @@
 # The Virginia focus tree
 
-Status: **first version built (1.0), untested in game.** The last of the ten state trees before 1.0
-([roadmap.md](../roadmap.md)), in data/focus/VIR.toml, with spirits in data/ideas/VIR.toml, events in
+Status: **released.** First version built (1.0). The last of the ten state trees before 1.0
+([the plan](../history/roadmap_to_1_7.md)), in data/focus/VIR.toml, with spirits in data/ideas/VIR.toml, events in
 data/events/VIR.toml and characters in data/characters/VIR.toml. Sources: the Virginia dossier
 [docs/research/us/VIR.md](../research/us/VIR.md), cited below as [VIR n] for its numbered sources and "VIR section n"
 for its sections. Rules: [standards.md](../standards.md), [lore.md](../lore.md), [blocs.md](blocs.md),
@@ -330,7 +330,7 @@ Michigan's offers do. Patrol the Beds and Remember 1863 send the player to the D
 
 ## 9. Decided
 
-Decided by the building session on 22 December 2026 and open to the user's review:
+Decided on 22 December 2026:
 
 1. **Byrd leads the Organization's end state** (the dossier's proposal), and arrives with the path's first focus
    rather than sitting in the advisor list from the start, as Illinois's Stelle does.

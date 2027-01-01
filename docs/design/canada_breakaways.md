@@ -1,6 +1,6 @@
 # The Canadian breakaways and free cities
 
-Status: **built on 23 December 2026 on `claude/ca-breakaways-f3ae29`, checked by the tools, not yet run in the game.** The plan is
+Status: **released in 1.2.1.** Built on 23 December 2026. The plan is
 [canada.md](canada.md), sections 3, 4 and 7. Sources are the dossiers in [docs/research/ca/](../research/ca/); each tree names its own at the top of its
 file. Section 5 says what sets each of them off.
 
@@ -181,7 +181,7 @@ if the ground goes back.
 - *Remember the Purchases*, *Across the Inlet*, *The Ballot Goes by Canoe* and *Power on the Columbia*, by First Nations readers.
 - *The Eleventh of June* and the two unions, by a reader from Cape Breton.
 
-## 10. Choices for the user
+## 10. Design choices
 
 Settled on 23 December 2026: number 4 changed; the others stay as built until a run says otherwise.
 

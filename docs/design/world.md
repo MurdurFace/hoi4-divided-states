@@ -123,7 +123,7 @@ smaller than a state's focus tree.
 
 ## 6. Order and tests
 
-1. **1.0.1:** free the Philippines at the start (`tools/world.py`; built, not yet run in the game). The base game's `USA` also
+1. **1.0.1:** free the Philippines at the start (`tools/world.py`). The base game's `USA` also
    founds a faction with No Compromise, No Surrender, which is dismantled. Its start gives it no other colony and no
    guarantees. This is a repair, not part of the expansion.
 2. **1.1, the Pacific:** section 4's triggers, then Japan, the Philippines and China. The dossiers add this work:
@@ -147,7 +147,7 @@ Each stage gets its own observer runs. Proposed targets, to be settled before th
 | Japan has dealt with California, by treaty, threat or war, by 1942 | most |
 | A general war in Europe begins between 1938 and 1941 | most |
 | No foreign power holds a region of the lower 48 before 1940 | most |
-| The 1.0 targets in [testing_1_0.md](../testing_1_0.md) still hold | as there |
+| The 1.0 targets in [testing_1_0.md](../testing/testing_1_0.md) still hold | as there |
 
 The recorder keeps the states' data only. It needs a table for the great powers: wars, factions, capitulations and the
 Pacific fleets.
@@ -237,7 +237,7 @@ the Union in 1939 and held 12% of the lower 48. Six of 28 disputes were settled 
 
 ## 10. Europe and the Americas, as built for 1.4
 
-**Status: built and checked by the tools. No game has been run with it.**
+**Status: released in 1.4.** The runs are in [testing_1_4.md](../testing/testing_1_4.md).
 
 Data in `data/world/europe.toml` and `americas.toml`, with events and spirits of the same names in `data/events/` and
 `data/ideas/`. The dossiers are in `docs/research/foreign/`. The format is the Pacific's (section 9).

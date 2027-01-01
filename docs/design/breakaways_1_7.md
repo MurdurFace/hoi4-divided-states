@@ -1,6 +1,6 @@
 # New breakaways and federations that can split (1.7)
 
-Status: built for 1.7, checked by the tools, **not yet played**. Data: `data/movements.toml` (the movements),
+Status: **released in 1.7.** Data: `data/movements.toml` (the movements),
 `data/secessions.toml` (the countries), `data/events/state_breakaways.toml`, `data/focus/{SUP,FRK,LNC,CHC}.toml`,
 `data/ideas/{SUP,FRK,LNC,CHC}.toml`. Generators: `tools/secessions.py`, `tools/federation_split.py`.
 
@@ -124,7 +124,7 @@ of government it entered under.
 - Does a federation run by an AI keep most of its members to 1945?
 - Chicago: how much of Illinois is left to play after it goes?
 
-## 6. Choices for the user
+## 6. Design choices
 
 The recommended option is built.
 

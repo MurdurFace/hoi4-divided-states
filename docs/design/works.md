@@ -29,7 +29,7 @@ Seen in the game as Nevada, Georgia, Manitoba and Washington on 27 December 2026
 Eight states start with a military factory, and until 1.7 the others got one by focus, after half a year or more. Now a country without one may take over a
 plant, once: 35 political power, 3% stability and 60 days, for one military factory with its building slot and 500 rifles. The AI wants it early,
 and much less below 35% stability. Friends who play the mod had asked for a military factory in every state (note 29 in
-[multiplayer_notes_1_6_1.md](../multiplayer_notes_1_6_1.md)).
+[multiplayer_notes_1_6_1.md](../history/multiplayer_notes_1_6_1.md)).
 
 The power is taken from section 120 of the National Defense Act of 1916, which let the President take over a plant that refused a war order.
 Provinces use the War Measures Act of 1914.

@@ -1,6 +1,6 @@
 # The Missouri focus tree
 
-Status: **first version built (0.10), untested in game.** In data/focus/MSO.toml, with spirits in data/ideas/MSO.toml,
+Status: **released.** First version built (0.10). In data/focus/MSO.toml, with spirits in data/ideas/MSO.toml,
 events in data/events/MSO.toml and characters in data/characters/MSO.toml. Sources: the Missouri dossier
 [docs/research/us/MSO.md](../research/us/MSO.md), cited below as [MSO n] for its numbered sources and "MSO section n"
 for its sections. Rules: [standards.md](../standards.md), [lore.md](../lore.md), [blocs.md](blocs.md),

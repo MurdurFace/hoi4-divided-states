@@ -1,6 +1,6 @@
 # The West Virginia focus tree
 
-Status: **first version built (0.10), untested in game.** In data/focus/WVA.toml, with spirits in data/ideas/WVA.toml,
+Status: **released.** First version built (0.10). In data/focus/WVA.toml, with spirits in data/ideas/WVA.toml,
 events in data/events/WVA.toml and characters in data/characters/WVA.toml. Sources: the West Virginia dossier
 [docs/research/us/WVA.md](../research/us/WVA.md), cited below as [WVA n] for its numbered sources and "WVA section n"
 for its sections. Rules: [standards.md](../standards.md), [lore.md](../lore.md), [blocs.md](blocs.md). Built beside

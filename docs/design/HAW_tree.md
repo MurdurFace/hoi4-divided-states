@@ -1,7 +1,6 @@
 # The Hawaii focus tree
 
-Status: **first version built, untested in game.** Built for 1.5 from the plan in [hawaii.md](hawaii.md) (its newest version is on
-the branch `claude/hawaii-confederation`). Sources: [HAW.md](../research/us/HAW.md) and
+Status: **released.** Built for 1.5 from the plan in [hawaii.md](hawaii.md). Sources: [HAW.md](../research/us/HAW.md) and
 [HAW_land.md](../research/us/HAW_land.md), cited as [HAW n] and [land n]. Rules: [standards.md](../standards.md),
 [lore.md](../lore.md). Most of the ideas are TheMetalWaffle's.
 
@@ -84,12 +83,12 @@ patrol wing, Yarnell's exercise; the garrison's oath, marines, landing boats, th
 
 **The Pacific Confederation (8).** Only for the Crown, and only once the islands are fed. The Modern Kingdom writes: to Samoa, to
 London and Paris, to Wellington. Each decides for itself. Wellington can be asked once Britain is losing at home or New Zealand is
-already free; if it accepts, it leaves Britain, the Allies and their wars and joins as an equal ally (decided by the user on 24 December
+already free; if it accepts, it leaves Britain, the Allies and their wars and joins as an equal ally (decided on 24 December
 2026). Islands it holds may vote to become cores after three years. The Pa
 focuses need New Zealand in the confederation. The Unbound road gets war goals and no cores, and New Zealand then gets the
 Lessons of the Pa for itself.
 
-**The Pan-Pacific League (1).** The other four governments' way to a faction, asked for by the user on 24 December 2026. It follows
+**The Pan-Pacific League (1).** The other four governments' way to a faction, added on 24 December 2026. It follows
 A Consul from Everywhere, needs the islands fed and Hawaii free and in no faction, and founds the league. Samoa, Guam and the
 Philippines are invited when they are independent and unattached, and each decides (events 35 to 37). The league is invented. Its
 model is the [Pan-Pacific conferences](https://en.wikipedia.org/wiki/Pan-Pacific_Union) held in Honolulu from 1920 and the

@@ -1,6 +1,6 @@
 # The Oklahoma focus tree
 
-Status: **first version built (0.10), untested in game.** In data/focus/OKL.toml, with spirits in data/ideas/OKL.toml,
+Status: **released.** First version built (0.10). In data/focus/OKL.toml, with spirits in data/ideas/OKL.toml,
 events in data/events/OKL.toml and characters in data/characters/OKL.toml. Sources: the Oklahoma dossier
 [docs/research/us/OKL.md](../research/us/OKL.md), cited below as [OKL n] for its numbered sources and "OKL section n"
 for its sections. Rules: [standards.md](../standards.md), [lore.md](../lore.md), [blocs.md](blocs.md),

@@ -1,6 +1,6 @@
 # The North Carolina focus tree
 
-Status: **first version built on 22 December 2026, untested in game.** In data/focus/NCA.toml, with spirits in
+Status: **released.** First version built on 22 December 2026. In data/focus/NCA.toml, with spirits in
 data/ideas/NCA.toml and events in data/events/NCA.toml; the starting spirits, characters, machine and history events are
 in data/ideas/start_NCA.toml, data/characters/NCA.toml, data/machines.toml and data/history/NCA.toml. Sources: the
 dossier [docs/research/us/NCA.md](../research/us/NCA.md), cited as [NCA n] for its numbered sources. Rules:

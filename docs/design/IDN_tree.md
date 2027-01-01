@@ -1,6 +1,6 @@
 # The Indiana focus tree
 
-Status: **first version built (0.10), untested in game.** In data/focus/IDN.toml, with spirits in data/ideas/IDN.toml,
+Status: **released.** First version built (0.10). In data/focus/IDN.toml, with spirits in data/ideas/IDN.toml,
 events in data/events/IDN.toml and characters in data/characters/IDN.toml. Sources: the Indiana dossier
 [docs/research/us/IDN.md](../research/us/IDN.md), cited below as [IDN n] for its numbered sources and "IDN section n"
 for its sections. Rules: [standards.md](../standards.md), [lore.md](../lore.md), [blocs.md](blocs.md),

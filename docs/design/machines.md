@@ -1,6 +1,6 @@
 # Machine politics
 
-Status: **first version built (0.10), untested in game.** A shared mechanic from [standards.md](../standards.md)
+Status: **released.** First version built (0.10). A shared mechanic from [standards.md](../standards.md)
 section 9 ("a boss behind the governor"), built by tools/machines.py from data/machines.toml. New York's tree
 ([NYK_tree.md](NYK_tree.md)) is the first to lean on it, for Tammany Hall; every state with the `machine` trait in
 data/blocs.toml gains it through the shared tree.

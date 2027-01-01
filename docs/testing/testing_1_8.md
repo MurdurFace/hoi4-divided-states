@@ -1,6 +1,6 @@
 # Testing 1.8, the long game
 
-What the release does and why is in [design/long_game.md](design/long_game.md). Seven observer games have run to February 1955. The four scenes below are the part
+What the release does and why is in [design/long_game.md](../design/long_game.md). Seven observer games have run to February 1955. The four scenes below are the part
 that needs a player.
 
 ## Run 1: observer, 1936 to January 1955, about an hour and forty minutes

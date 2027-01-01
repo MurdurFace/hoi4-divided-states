@@ -1,6 +1,6 @@
 # Historical events: the shared library
 
-Status: built for 0.9 on `claude/dev-0-9-events-8a836f`, untested in game.
+Status: **released.** First version built for 0.9.
 
 The roadmap (0.9) and [standards.md](../standards.md) section 7 ask for three to six historical events per state,
 taken from each dossier's timeline, for every state and not only the ones with a unique tree. Texas, Louisiana and

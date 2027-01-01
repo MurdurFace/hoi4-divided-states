@@ -1,6 +1,6 @@
 # Quebec: the House of Ninety and the focus tree
 
-Status: **built on 23 December 2026 for 1.2, checked by the tools, not yet run in the game.** Sources: the dossier
+Status: **released in 1.2.** Built on 23 December 2026. Sources: the dossier
 [quebec.md](../research/ca/quebec.md), cited as [n] for its numbered sources and "section n" for its sections. Shared Canadian rules:
 [canada_shared.md](canada_shared.md). Rules: [standards.md](../standards.md), [lore.md](../lore.md).
 

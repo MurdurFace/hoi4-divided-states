@@ -1,6 +1,6 @@
 # The Utah focus tree
 
-Status: **first version built (0.10), untested in game.** A state tree on the roadmap's "After 1.0" list, built in
+Status: **released.** First version built (0.10). A state tree on the roadmap's "After 1.0" list, built in
 data/focus/UTA.toml, with spirits in data/ideas/UTA.toml, events in data/events/UTA.toml and characters in
 data/characters/UTA.toml. Sources: the Utah dossier [docs/research/us/UTA.md](../research/us/UTA.md), cited below as
 [UTA n] for its numbered sources and "UTA section n" for its sections. Rules: [standards.md](../standards.md),
@@ -300,7 +300,7 @@ Placed by `tools/focus_layout.py` ([focus_layout.md](focus_layout.md)): 47 colum
 
 ## 9. Decided
 
-Decided by the building session on 22 December 2026 and open to the user's review:
+Decided on 22 December 2026:
 
 1. **No Capitol and Temple bar.** The dossier proposes a balance-of-power mechanic (UTA section 10); the four paths,
    the editorial event and the relief choice carry the same contest without a new interface.

@@ -1,8 +1,8 @@
 # Testing 1.5, the islands and the north
 
 First short games, three side by side, that log Hawaii's food, interests and government every 60 days. Then full runs to January 1945,
-scored as in [testing_1_4.md](testing_1_4.md). What to look at is in [design/HAW_tree.md](design/HAW_tree.md) section 7 and
-[design/ALK_tree.md](design/ALK_tree.md) section 5.
+scored as in [testing_1_4.md](testing_1_4.md). What to look at is in [design/HAW_tree.md](../design/HAW_tree.md) section 7 and
+[design/ALK_tree.md](../design/ALK_tree.md) section 5.
 
 | Games | Reached | Result |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ scored as in [testing_1_4.md](testing_1_4.md). What to look at is in [design/HAW
 | Forced risings, one each by the garrison, the unions and the sugar companies | May 1937 | The capital moves to Hilo when the garrison rises, and the rebels hold the islands they should. The garrison took Kauai and Maui within weeks and then stuck; the amnesty ended it by December. The sugar companies' rebels were called the Kingdom of Hawaii under the Royalists: now the Republic of Hawaii under the Big Five, seen in a fourth game |
 | 1.5d, historical AI off | January 1945, complete | No errors of ours. Every target met but one: 42 states left. Columbus annexed Washington in February 1940, and not one state entered the Union after it: only Washington can offer admission. The unions governed Hawaii, which let the harbor in October 1937, fed itself by May 1938 and stayed independent |
 | 1.5e, historical AI on | January 1945, complete | No errors of ours. Three targets missed: 40 states left, 9 governments changed by force (1 to 8), and 6 of 26 disputes settled by agreement, just under a quarter. Washington restored the Union only in July 1943, so five states entered it. The Crown governed Hawaii, then the statehood supporters from January 1941, and Hawaii rejoined the Union in August 1943 |
-| Truce rules, fourteen short forced games | May 1936 | See [design/truces.md](design/truces.md). In the last two the AI refuses the calls, a forced breach is found and punished, a truce kept is rewarded, and the state answers calls again afterwards |
+| Truce rules, fourteen short forced games | May 1936 | See [design/truces.md](../design/truces.md). In the last two the AI refuses the calls, a forced breach is found and punished, a truce kept is rewarded, and the state answers calls again afterwards |
 | 1.5f, historical AI off | January 1945, complete | No errors of ours. Three targets missed: 36 states left, six provinces gone from Confederation (one to five) and one signed new terms (two). Germany went to war in December 1938 and the world war reached most of North America. Nineteen American states had broken truces by January 1941, four of them more than 400 political power in debt, and only two states entered a federation. Washington restored the Union in January 1939 |
 | 1.5g, historical AI on | January 1945, complete | No errors of ours. One target missed: 42 states left. Washington never proclaimed the Union and ended with 26 legitimacy. One truce was broken in America in nine years |
 | 1.5h, historical AI off | January 1945, complete | First with the truce rules. No errors of ours. One target missed: 37 states left. The states noted 1,746 truces, kept 1,380 and broke one, in 1938; 55 times a state refused its allies' calls. Washington turned communist in March 1936 and restored the Union in April 1940, but only two states would enter it. Nine federated |
@@ -121,7 +121,7 @@ On the rules of 1.5t, three games of four met every target (27, 27 and 28 states
 
 ## Alaska in four regions
 
-Before 1.5x the mainland was split and given its missing core ([design/ALK_tree.md](design/ALK_tree.md)). Alaska was independent in 1945 in both
+Before 1.5x the mainland was split and given its missing core ([design/ALK_tree.md](../design/ALK_tree.md)). Alaska was independent in 1945 in both
 games. It ended with 15 and 14 factories and dockyards (9 to 14 in three earlier games), 4 and 7
 divisions (3 before) and 2,300 and 3,700 men free (about 3,000 before), so the core has not made it strong. In 1.5y Japan held Attu from
 1941 at the latest and took nothing else. All 26 DLC combinations reached all 171 stages.

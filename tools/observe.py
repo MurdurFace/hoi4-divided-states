@@ -12,7 +12,7 @@ Writes to ~/.cache/divided-states/runs/<run name>/ (or --out):
   game.log, error.log   copies of the game's own logs, refreshed with each autosave (the game wipes its own at start)
 --game is the game's user folder, for a game started with a folder of its own (-userdir).
 --once reads the autosave that is there now and stops. Saves must be plain text (not Ironman). It only reads the
-game's files and never copies a save. Score the result with tools/score_run.py; docs/testing_1_0.md is the plan.
+game's files and never copies a save. Score the result with tools/score_run.py; docs/testing/testing_1_0.md is the plan.
 """
 import argparse
 import csv

@@ -194,7 +194,7 @@ the AI's willingness to join, and the strength of Maryland's and Virginia's clai
 
 ## 10. Decided questions
 
-Settled by the user on 21 December 2026, from the research in [docs/research/us/FED.md](../research/us/FED.md):
+Settled on 21 December 2026, from the research in [docs/research/us/FED.md](../research/us/FED.md):
 
 1. **Curtis dies on 8 February 1936, as in real history.** A dated event opens the succession crisis; the root focus,
    Curtis Takes the Oath, is 35 days and ends just before it. Every game starts the same way, which also suits

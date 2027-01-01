@@ -1,6 +1,6 @@
 # The long game (1.8)
 
-Status: **designed and built on 23 December 2026, merged into 1.8 on 28 December, five games to January 1955 since then** ([testing_1_8.md](../testing_1_8.md)). Data in
+Status: **designed and built on 23 December 2026, merged into 1.8 on 28 December, five games to January 1955 since then** ([testing_1_8.md](../testing/testing_1_8.md)). Data in
 [data/long_game.toml](../../data/long_game.toml), generator in `tools/long_game.py`, spirits in
 `data/ideas/long_game.toml`, focuses at the end of [data/focus/shared.toml](../../data/focus/shared.toml). Columbus's side is in
 `tools/columbus_union.py`. Everything here is **invented** unless marked **Real**.

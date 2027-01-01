@@ -1,6 +1,6 @@
 # Treaty and Title
 
-Status: **first version built, untested in game.** What First Nations, Métis and Inuit asked of the ten provinces, and what a province can
+Status: **released.** What First Nations, Métis and Inuit asked of the ten provinces, and what a province can
 answer. Built from [data/world/treaty_and_title.toml](../../data/world/treaty_and_title.toml) (the system), with
 [events](../../data/events/treaty_and_title.toml) and [spirits](../../data/ideas/treaty_and_title.toml) of the same name. Source: the
 dossier [first_nations_metis_inuit.md](../research/ca/first_nations_metis_inuit.md), cited by its own numbers as [n].

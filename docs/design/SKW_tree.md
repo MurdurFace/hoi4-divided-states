@@ -1,6 +1,6 @@
 # The Saskatchewan focus tree
 
-Status: **first version built, untested in game.** Files: [focuses](../../data/focus/SKW.toml), [spirits](../../data/ideas/SKW.toml),
+Status: **released.** Files: [focuses](../../data/focus/SKW.toml), [spirits](../../data/ideas/SKW.toml),
 [people](../../data/characters/SKW.toml), [events](../../data/events/SKW.toml) and [the rule](../../data/world/SKW.toml). Source: the
 Saskatchewan dossier, [docs/research/ca/saskatchewan.md](../research/ca/saskatchewan.md), cited as "section n" or [n]. Rules:
 [standards.md](../standards.md), [canada_shared.md](canada_shared.md). The Prairie Union is in [MNB_tree.md](MNB_tree.md).

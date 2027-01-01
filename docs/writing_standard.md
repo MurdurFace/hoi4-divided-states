@@ -4,7 +4,7 @@ How the mod's texts should sound. It adds to section 11 of [standards.md](standa
 [lore.md](lore.md) come before anything here. Written in December 2026 from papers of the period (section 9).
 
 Status: agreed on 25 December 2026, for all new texts from 1.6 on. The texts already in the mod have not been rewritten to it; the order
-of that work is in [roadmap.md](roadmap.md) under 1.6.
+of that work is in [roadmap_to_1_7.md](history/roadmap_to_1_7.md) under 1.6.
 
 ## 1. The idea
 

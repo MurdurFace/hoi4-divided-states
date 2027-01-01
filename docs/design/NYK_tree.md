@@ -1,6 +1,6 @@
 # The New York focus tree
 
-Status: **first version built (0.10), untested in game.** The sixth state tree after Texas, Louisiana, Washington,
+Status: **released.** First version built (0.10). The sixth state tree after Texas, Louisiana, Washington,
 Georgia and Ohio, in data/focus/NYK.toml, with spirits in data/ideas/NYK.toml, events in data/events/NYK.toml and
 characters in data/characters/NYK.toml. Sources: the New York dossier [docs/research/us/NYK.md](../research/us/NYK.md),
 cited below as [NYK n] for its numbered sources and "NYK section n" for its sections. Rules:
@@ -269,7 +269,7 @@ the Empire Guard (76 to 82), the kept foreign policy moved right by 36 (85 to 98
 
 ## 9. Decided
 
-Decided by the building session on 21 December 2026, open to the user's review:
+Decided on 21 December 2026:
 
 1. **Lehman and La Guardia share the democratic path** and the player chooses between them at its end; the dossier's
    "Lehman's Albany" and "La Guardia's fusion city" are both democratic, and the standards ask for one path per ideology.

@@ -1,6 +1,6 @@
 # The New Jersey focus tree
 
-Status: **first version built (0.10), untested in game.** In data/focus/NJE.toml, with spirits in data/ideas/NJE.toml,
+Status: **released.** First version built (0.10). In data/focus/NJE.toml, with spirits in data/ideas/NJE.toml,
 events in data/events/NJE.toml and characters in data/characters/NJE.toml. Sources: the New Jersey dossier
 [docs/research/us/NJE.md](../research/us/NJE.md), cited below as [NJE n] for its numbered sources and "NJE section n"
 for its sections. Rules: [standards.md](../standards.md), [lore.md](../lore.md). Shared mechanics it leans on: machine
@@ -236,7 +236,7 @@ the Raritan, 1216 Newark, the Hudson and North Jersey, 1111 South Jersey.
 
 ## 9. Decided
 
-Decided by the building session on 22 December 2026, open to the user's review:
+Decided on 22 December 2026:
 
 1. **Hoffman and Edison share the democratic path**: the dossier's reform route ends in the new constitution, and
    Edison, who campaigned for it, is its natural second governor.

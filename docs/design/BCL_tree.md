@@ -1,6 +1,6 @@
 # The British Columbia focus tree
 
-Status: **first version built, untested in game.** The tree is in [data/focus/BCL.toml](../../data/focus/BCL.toml), the customers
+Status: **released.** The tree is in [data/focus/BCL.toml](../../data/focus/BCL.toml), the customers
 and the quarrel with Alberta in [data/world/BCL.toml](../../data/world/BCL.toml), with spirits, people and events in the files of the
 same name under [ideas](../../data/ideas/BCL.toml), [characters](../../data/characters/BCL.toml) and
 [events](../../data/events/BCL.toml). Source: the dossier [british_columbia.md](../research/ca/british_columbia.md), cited here by its

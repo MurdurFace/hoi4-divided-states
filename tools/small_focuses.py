@@ -3,7 +3,7 @@
     python3 tools/small_focuses.py            # list them
     python3 tools/small_focuses.py --write    # write `cost = 5` into data/focus/*.toml
 
-Players have said twice that a focus of 70 days with a small reward is no fun (docs/multiplayer_notes_1_6_1.md, number 10).
+Players have said twice that a focus of 70 days with a small reward is no fun (docs/history/multiplayer_notes_1_6_1.md, number 10).
 A focus is small when everything it gives is in SMALL, it removes no spirit, and it is worth one point or less: one point is
 50 political power, 5% stability, 5% war support, 10% popularity or 25 experience. Costs and losses are not counted, and
 neither are opinions and movement strength. Anything not in SMALL (a spirit, a factory, an event, a flag) keeps its 70 days."""

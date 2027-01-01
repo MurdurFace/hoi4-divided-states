@@ -1,6 +1,6 @@
 # The Newfoundland focus tree
 
-Status: **built on 23 December 2026, not yet run in the game.** Source: [the dossier](../research/ca/newfoundland.md), cited as [NFL n] by its
+Status: **released in 1.2.** Built on 23 December 2026. Source: [the dossier](../research/ca/newfoundland.md), cited as [NFL n] by its
 numbered sources or by section.
 
 | File | Holds |

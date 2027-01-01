@@ -261,7 +261,7 @@ neighbour up.
 
 ## 8. Choices made
 
-Settled with the user on 21 December 2026, when the item was built for 0.8:
+Settled on 21 December 2026, when the item was built for 0.8:
 
 1. **Two Mexican water disputes on the Rio Grande** (the Lower Rio Grande with Texas, the Juárez water with New
    Mexico), since the lever runs opposite ways, and **the Colorado is California's alone**: Arizona already has Parker
@@ -288,7 +288,7 @@ Settled with the user on 21 December 2026, when the item was built for 0.8:
 Also decided in building, within the design: M8 and C8 wait for their new map states; C3 and C7 are built after all,
 as they cost only data.
 
-## 9. Built in 0.8 (untested in game)
+## 9. Built in 0.8
 
 - **Generator** (`tools/foreign.py`, from `data/foreign.toml`; `tools/disputes.py` is unchanged and only lends its
   spirits and a helper). The ladder, costs, dates and truce rules are those of `data/disputes.toml`. The foreign party

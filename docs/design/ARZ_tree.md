@@ -80,7 +80,7 @@ Angeles; 13 the map, sent to the neighbors; 14 Greater Arizona, sent to the neig
 sail again in the spring of 1936. The dated events of data/history/ARZ.toml stay; the compact of 1944 no longer comes to a
 government that has claimed the watershed.
 
-## 5. Choices for the user
+## 5. Open choices
 
 1. Is the claim on Sonora wanted? It is outside the seven regions, and Mexico is a much larger country.
 2. Should Greater Arizona need all seven regions, as now, or five of them?

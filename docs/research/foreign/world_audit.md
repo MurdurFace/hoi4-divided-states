@@ -1,6 +1,6 @@
 # The base game's content for other countries, read for the lost `USA`
 
-**Read on 31 December 2026 for step 1 of [testing_world.md](../../testing_world.md), from the base game's files. No game was run.** The list comes from
+**Read on 31 December 2026 for step 1 of [testing_world.md](../../testing/testing_world.md), from the base game's files. No game was run.** The list comes from
 `tools/audit_world.py`; the verdicts were made by reading the script. Nothing here is built.
 
 ## 1. In short
