@@ -7,8 +7,7 @@ releases up to 1.7 were planned and tested is kept in [history/roadmap_to_1_7.md
 
 | Release | Theme | What is in it |
 | --- | --- | --- |
-| **1.8** | The long game | Something to do after 1945: a contest over who is the Union's heir, the end of the war economy, late focuses and yearly programs. American states may rally against an overseas power that lands an army, or that a state brings in as its guest ([design/common_front.md](design/common_front.md)). In testing ([testing/testing_1_8.md](testing/testing_1_8.md), [testing/testing_world.md](testing/testing_world.md)) |
-| **After 1.8, not yet numbered** | Foreign focuses without America | Base game focuses of other countries that lead nowhere because America is gone, China, Britain and the Philippines first. Still to be planned. The list with a proposed fix for each is [research/foreign/world_audit.md](research/foreign/world_audit.md) |
+| **Next, not yet numbered** | Foreign focuses without America | Base game focuses of other countries that lead nowhere because America is gone, China, Britain and the Philippines first. Still to be planned. The list with a proposed fix for each is [research/foreign/world_audit.md](research/foreign/world_audit.md) |
 | **2.0** | The Caribbean | Puerto Rico, Cuba, Hispaniola and the Canal |
 
 **Base game updates come first.** Paradox has announced *The Giant Wakes*, an expansion for the first quarter of 2027 that reworks the United
@@ -30,6 +29,7 @@ careful review of its own before anyone writes it.
 
 | Release | Theme | Date |
 | --- | --- | --- |
+| 1.8 | The long game: the Union's heir, the years after the war, and a common front against overseas armies | 1 January 2027 |
 | 1.7 | New breakaways, federations that can split, leagues and peace conferences led by players | 27 December 2026 |
 | 1.6 | Focuses for the 23 states that had none, real officers and unit names | 26 December 2026 |
 | 1.5 | Alaska, Hawaii, Guam and Samoa | 25 December 2026 |
