@@ -31,6 +31,15 @@ dsa_front_is_host = {
 	tag = event_target:dsa_front_host
 }
 
+# State scope, only inside dsa_front_raise: the army came through a host, and the owner has foreign guests too. Neither side is the one invaded.
+dsa_front_both_hosts = {
+	owner = { has_country_flag = dsa_guest_host }
+	OR = {
+		controller = { has_country_flag = dsa_guest_host }
+		any_neighbor_state = { controller = { has_country_flag = dsa_guest_host has_war_with = event_target:dsa_front_owner is_in_faction_with = event_target:dsa_front_holder } }
+	}
+}
+
 # Ground that became foreign property since the alarm.
 dsa_front_ceded = {
 	dsa_front_mainland = yes

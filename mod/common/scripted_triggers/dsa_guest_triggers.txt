@@ -19,16 +19,17 @@ dsa_guest_can_send = {
 	num_divisions > 30
 }
 
-# At war with a front over its guests.
+# At war with a front over its guests. A front against someone else's army, with members we happen to be at war with, is not about them.
 dsa_guest_faces_front = {
 	has_global_flag = dsa_front_on
+	dsa_front_other_side = yes
 	any_enemy_country = { dsa_front_in_it = yes }
 }
 
-# State scope: the host is ROOT, the guests' own country the event target. American ground of an enemy with guests on it.
+# State scope: the host is ROOT, the guests' own country the event target. American ground of an enemy with guests on it. An enemy with guests of its own does not count.
 dsa_guest_crossed = {
 	dsa_front_mainland = yes
 	controller = { OR = { tag = ROOT tag = event_target:dsa_guest_patron } }
-	owner = { dsa_front_american = yes has_war_with = ROOT }
+	owner = { dsa_front_american = yes has_war_with = ROOT NOT = { has_country_flag = dsa_guest_host } }
 	event_target:dsa_guest_patron = { divisions_in_state = { state = PREV size > 0 } }
 }

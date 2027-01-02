@@ -237,9 +237,11 @@ The numbers are in `data/front.toml` under `[guests]`, and `tools/guests.py` wri
 | The news | Two divisions of an overseas ally in one region make a country a host, whether it asked for them or not. Its neighbors hear of it once a year and can demand that they leave, protest or let it be |
 | The demand | One neighbor speaks for all. The host sends them home, which its ally resents, or refuses. After a refusal an AI is half as likely again to join a front against the guests |
 | The alarm | Guests stand in a region that the host or their own country has taken from an American neighbor. The invader is the country they came from. Ground the host took counts as the invader's until it is free |
+| In peace | An AI keeps a twentieth of its army with a host that is not at war with another American country (`camp_share`). Without that they left within days |
+| Guests on both sides | An invaded country that has foreign guests of its own raises no alarm over a neighbor's. That is a war between two alliances. A landing from the sea still raises it |
 | Who is the host | Only a country beside that ground. A state elsewhere in the same alliance gets the ordinary choice of section 11 |
 | The host's choice | Send them home and make peace, or stand by them. It cannot stay neutral |
-| *Send the Foreign Troops Home* | A decision for as long as there are guests. In peace the troops leave and none come for a year. Against a front the host also leaves its alliance, and all its wars end in a white peace. An AI does it once it has lost 15% |
+| *Send the Foreign Troops Home* | A decision for as long as there are guests. In peace the troops leave and none come for a year. Against a front that fights its own alliance the host also leaves that alliance, and all its wars end in a white peace. An AI does it once it has lost 15% |
 | Siding with the host | A country in no alliance that is asked to join the front can join the host's alliance. An AI does so only if it has the host's kind of government |
 
 **Leaving lasts a year.** A country that left the invader's alliance over a front, as host or as ally, cannot go back to it or be asked back for 365 days.
@@ -255,6 +257,10 @@ The numbers are in `data/front.toml` under `[guests]`, and `tools/guests.py` wri
 - Made to refuse and then to lose two regions, it sent the guests home the next day and had no war with an American country left except with Ohio and Michigan, which
   had stayed in the Axis when North Carolina joined the front itself three weeks later. It is now asked no sooner than 120 days after.
 - Germany sends divisions to Cedillo's Mexico by itself. Texas heard of it and demanded that they leave, and Cedillo refused.
+
+**Guests on both sides** (1 January 2027, same save). In game wm10 Washington's Swedish guests crossed into Mexico, which had Italian guests of its own, and California and
+New York City went to war for Mexico. Staged again with German guests in North Carolina and the same mark on South Carolina: no alarm in the 19 days the Germans held its
+ground. With the mark taken away the alarm came the next day, and the neighbors joined.
 
 **The full game** (1.8d, historical AI, AI only, 1936 to 1945): no crash, 28 states left, 2.4 wars a year.
 

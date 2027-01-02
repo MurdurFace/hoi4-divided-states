@@ -428,7 +428,7 @@ def build(c) -> None:
                      # The two restorations settle it between themselves (tools/columbus.py).
                      f"{other} {claimant} NOT = {{ AND = {{ OR = {{ tag = {FED} tag = {OHI} }} ROOT = {{ {restoring} }} }} }}"),
            *decision("call_the_congress", "Call the Continental Congress",
-                     f"Half of the states that hold no claim must be behind us. We have §Y[?{support}|0]§! and need §Y[?{needed}|0]§!. The Congress names us the lawful heir. Every state behind us is offered a place in the nation, and every rival must acknowledge us or stand apart.",
+                     f"Half of the states that hold no claim must be behind us. We have §Y[?{support}|0]§! and need §Y[?{needed}|0]§!. The Congress names us the lawful heir. The states behind us that share our form of government and are at war with no other state are offered a place in the nation, and every rival must acknowledge us or stand apart.",
                      "generic_civil_support", u["congress_cost"], f"date > {u['congress_from']} {claimant} NOT = {{ has_global_flag = {congress} }}",
                      f"{quiet_tt} is_subject = no custom_trigger_tooltip = {{ tooltip = {p}_lg_tt_half check_variable = {{ var = {support} value = {needed} compare = greater_than_or_equals }} }}",
                      [f"set_global_flag = {congress}", f"set_country_flag = {lawful}",
@@ -467,7 +467,7 @@ def build(c) -> None:
     province, breakaway = f"{p}_is_province = yes", f"{p}_br_is_breakaway = yes"
     programs = f"{p}_lg_programs_category"
     cap = [f"{programs} = {{"]
-    c.loc += [f' {programs}: "Public Programs"', f' {programs}_desc: "Works and yearly programs that the government pays for with political power."',
+    c.loc += [f' {programs}: "Public Programs"', f' {programs}_desc: "Public works, each built once and as many at a time as we can pay for, and one program a year."',
               f' {p}_lg_tt_one_program: "No other yearly program is running"']
 
     def ladder(line: str) -> str:
@@ -488,7 +488,7 @@ def build(c) -> None:
     running, y = f"{p}_lg_program", data["programs"]
     for prog in data["program"]:
         did = f"{p}_lg_program_{prog['id']}"
-        names[did] = (prog["name"], prog["desc"])
+        names[did] = (f"This Year: {prog['name']}", prog["desc"])
         cap += [f"\t{did} = {{", f"\t\ticon = {prog['icon']}", f"\t\tvisible = {{ date > {y['from']} }}",
                 f"\t\tavailable = {{ {prog.get('available', '')} custom_trigger_tooltip = {{ tooltip = {p}_lg_tt_one_program NOT = {{ has_country_flag = {running} }} }} }}",
                 f"\t\tcost = {prog['cost']}", "\t\tfire_only_once = no", f"\t\tdays_remove = {y['days']}", "\t\tcomplete_effect = {",

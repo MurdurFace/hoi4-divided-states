@@ -42,29 +42,31 @@ def build(c) -> None:
         f"\tany_allied_country = {{ {f}_overseas = yes is_in_faction_with = PREV }}\n\tany_owned_state = {{ {f}_mainland = yes }}\n}}\n\n"
         f"# An overseas country with divisions to spare.\n"
         f"{g}_can_send = {{\n\t{f}_overseas = yes\n\tis_subject = no\n\thas_capitulated = no\n\tnum_divisions > {fewest}\n}}\n\n"
-        f"# At war with a front over its guests.\n"
-        f"{g}_faces_front = {{\n\thas_global_flag = {f}_on\n\tany_enemy_country = {{ {f}_in_it = yes }}\n}}\n\n"
-        f"# State scope: the host is ROOT, the guests' own country the event target. American ground of an enemy with guests on it.\n"
+        f"# At war with a front over its guests. A front against someone else's army, with members we happen to be at war with, is not about them.\n"
+        f"{g}_faces_front = {{\n\thas_global_flag = {f}_on\n\t{f}_other_side = yes\n\tany_enemy_country = {{ {f}_in_it = yes }}\n}}\n\n"
+        f"# State scope: the host is ROOT, the guests' own country the event target. American ground of an enemy with guests on it. An enemy with guests of its own does not count.\n"
         f"{g}_crossed = {{\n\t{f}_mainland = yes\n\tcontroller = {{ OR = {{ tag = ROOT tag = {patron} }} }}\n"
-        f"\towner = {{ {f}_american = yes has_war_with = ROOT }}\n\t{patron} = {{ divisions_in_state = {{ state = PREV size > 0 }} }}\n}}\n")
+        f"\towner = {{ {f}_american = yes has_war_with = ROOT NOT = {{ has_country_flag = {host} }} }}\n\t{patron} = {{ divisions_in_state = {{ state = PREV size > 0 }} }}\n}}\n")
     c.emit(f"common/scripted_triggers/{g}_triggers.txt", head + trig)
     c.check_script(trig, "tools/guests.py triggers")
 
     # ------------------------------------------------------------- effects ----
     arrive = "\n".join(
         f"\t{'else_if' if i else 'if'} = {{ limit = {{ num_divisions > {t['above']} }} "
-        f"{' '.join(['random_country_division = { destroy_unit = yes }'] * t['divisions'])} "
+        f"{' '.join(['random_country_division = { limit = { NOT = { division_has_battalion_in_template = hq_support_company } } destroy_unit = yes }'] * t['divisions'])} "
         f"{station} = {{ create_unit = {{ division = \"name = \\\"{template}\\\" division_template = \\\"{template}\\\" start_experience_factor = 0.3\" "
         f"owner = PREV count = {t['divisions']} }} }} {log(f'''[THIS.GetTag] lands {t['divisions']} divisions in [ROOT.GetTag]''')} }}" for i, t in enumerate(tiers))
     regiments = " ".join(f"infantry = {{ x = {x} y = {y} }}" for x in range(3) for y in range(3))
     standing = f"{f}_mainland = yes event_target:{g}_ally = {{ divisions_in_state = {{ state = PREV size > {s['divisions'] - 1} }} }}"
     home = f"every_owned_state = {{ limit = {{ {f}_mainland = yes }} teleport_armies = {{ limit = {{ {f}_overseas = yes is_in_faction_with = ROOT }} }} }}"
     eff = (
-        # ROOT the host, in the scope of the country that sends them. They are taken from its own army, as in tools/front.py.
+        # ROOT the host, in the scope of the country that sends them. They are taken from its own army, as in tools/front.py. A general's headquarters is a division to random_country_division, so it is ruled out by its company.
         f"{g}_land = {{\n\tROOT = {{\n\t\trandom_owned_controlled_state = {{ limit = {{ {f}_mainland = yes is_fully_controlled_by = ROOT any_neighbor_state = {{ controller = {{ {f}_american = yes has_war_with = ROOT }} }} }} save_event_target_as = {g}_station }}\n"
         f"\t\tif = {{ limit = {{ NOT = {{ has_event_target = {g}_station }} }} random_owned_controlled_state = {{ limit = {{ {f}_mainland = yes }} save_event_target_as = {g}_station }} }}\n\t}}\n"
         f"\tif = {{ limit = {{ NOT = {{ has_template = \"{template}\" }} }} division_template = {{ name = \"{template}\" regiments = {{ {regiments} }} }} }}\n"
-        f"\tif = {{ limit = {{ has_event_target = {g}_station }}\n{arrive}\n\t{flag(sent, 365)}\n\t}}\n}}\n\n"
+        # The host is marked at once: the AI that sent them looks after its guests by this flag, and would ship them home before the weekly check.
+        f"\tif = {{ limit = {{ has_event_target = {g}_station }}\n{arrive}\n\t{flag(sent, 365)}\n"
+        f"\tROOT = {{ {flag(host, s['flag_days'])} set_variable = {{ {source} = PREV.id }} }}\n\t}}\n}}\n\n"
         # ROOT the host: every overseas ally's army goes home to its own capital.
         f"{g}_go = {{\n\t{log('[ROOT.GetTag] sends them home')}\n\t{home}\n\tclr_country_flag = {host} clr_country_flag = {demanded} clr_country_flag = {refused}\n\t{flag(none, s['none_days'])}\n}}\n\n"
         # Out of the alliance and all of its wars. With a peace for the front alone North Carolina fought on by itself against Canada and Britain. The truce opens the roads and stops the members' allies from calling again.
@@ -97,9 +99,16 @@ def build(c) -> None:
     c.check_script(acts, "tools/guests.py on_actions")
 
     # An AI that has sent divisions looks after the fronts of its hosts. Without it they were home again by August (guest.log of 28 December).
+    # That needs a war. In peace it keeps a share of its army in the host's regions, or the divisions leave within the week.
+    camps = ""
+    for tag, n in {**c.nations, **c.provinces}.items():
+        here = (f"has_country_flag = {sent} is_in_faction_with = {tag} "
+                f"{tag} = {{ has_country_flag = {host} NOT = {{ any_enemy_country = {{ {f}_american = yes }} }} }}")
+        camps += (f"\n{g}_camp_{tag} = {{\n\tenable = {{ {here} }}\n\tabort = {{ NOT = {{ AND = {{ {here} }} }} }}\n"
+                  f"\tai_strategy = {{\n\t\ttype = put_unit_buffers\n\t\tratio = {s['camp_share']}\n\t\tstates = {{ {' '.join(map(str, n['states']))} }}\n\t}}\n}}\n")
     c.emit(f"common/ai_strategy/{g}.txt", head +
            f"{g}_stay = {{\n\tenable = {{ has_country_flag = {sent} }}\n\tabort = {{ NOT = {{ has_country_flag = {sent} }} }}\n"
-           f"\tai_strategy = {{\n\t\ttype = front_unit_request\n\t\tcountry_trigger = {{ {f}_american = yes any_enemy_country = {{ has_country_flag = {host} }} }}\n\t\tvalue = 200\n\t}}\n}}\n")
+           f"\tai_strategy = {{\n\t\ttype = front_unit_request\n\t\tcountry_trigger = {{ {f}_american = yes any_enemy_country = {{ has_country_flag = {host} }} }}\n\t\tvalue = 200\n\t}}\n}}\n" + camps)
     c.emit(f"common/opinion_modifiers/{g}.txt", "opinion_modifiers = {\n" + "".join(
         f"\t{g}_{k} = {{\n\t\tvalue = {v}\n\t\tdecay = 1\n\t}}\n" for k, v in (("troops", -20), ("defied", -30), ("sent_off", -30))) + "}\n")
 
@@ -152,11 +161,11 @@ def build(c) -> None:
         f"{head}add_namespace = {g}\n",
         event(1, "generic_army",
               option("1.a", "base = 60 modifier = { factor = 0.2 surrender_progress > 0 } modifier = { factor = 1.5 FROM = { has_war_together_with = ROOT } }",
-                     f"if = {{ limit = {{ is_ai = yes }} FROM = {{ country_event = {{ id = {g}.2 days = {s['voyage_days']} }} }} }}", log("[ROOT.GetTag] agrees to send divisions to [FROM.GetTag]")),
+                     f"if = {{ limit = {{ is_ai = yes }} FROM = {{ country_event = {{ id = {g}.9 days = 1 }} country_event = {{ id = {g}.2 days = {s['voyage_days']} }} }} }}", log("[ROOT.GetTag] agrees to send divisions to [FROM.GetTag]")),
               option("1.b", "base = 40", f"FROM = {{ country_event = {{ id = {g}.8 days = 1 }} }}", log("[ROOT.GetTag] has no divisions for [FROM.GetTag]")),
               trigger="FROM = { exists = yes has_capitulated = no is_in_faction_with = ROOT }"),
         event(2, "ast_troops_landing", option("2.a", "base = 1"),
-              trigger=f"{g}_open = yes FROM = {{ {g}_can_send = yes is_in_faction_with = ROOT }}", first=f"FROM = {{ {g}_land = yes }}"),
+              trigger=f"{g}_open = yes FROM = {{ {g}_can_send = yes is_in_faction_with = ROOT }}", first=f"hidden_effect = {{ FROM = {{ {g}_land = yes }} }}"),
         event(3, "generic_army",
               option("3.a", f"base = 30 modifier = {{ factor = 2 strength_ratio = {{ tag = FROM ratio > 1.2 }} }} modifier = {{ factor = 0.2 {kin} }} modifier = {{ factor = 0.4 has_war = yes }}",
                      f"if = {{ limit = {{ FROM = {{ NOT = {{ has_country_flag = {demanded} }} }} }} FROM = {{ {flag(demanded, s['news_days'])} country_event = {{ id = {g}.4 days = 2 }} }} }}",
@@ -177,9 +186,10 @@ def build(c) -> None:
               option("7.a", "base = 25 modifier = { factor = 3 surrender_progress > 0.1 }", f"{g}_break = yes"),
               option("7.b", "base = 75", log("[ROOT.GetTag] stands by its guests")),
               trigger=f"has_country_flag = {host} {g}_faces_front = yes", first=f"var:{source} = {{ save_event_target_as = {g}_patron }}"),
-        event(8, "generic_read_write", option("8.a", "base = 1"))])
+        event(8, "generic_read_write", option("8.a", "base = 1")),
+        event(9, "generic_read_write", option("9.a", "base = 1"))])
     c.emit(f"events/{g}.txt", ev)
-    c.known_events.update(f"{g}.{n}" for n in range(1, 9))
+    c.known_events.update(f"{g}.{n}" for n in range(1, 10))
     c.check_script(ev, "tools/guests.py events")
 
     P = f"[{g}_patron.GetNameDef]"
@@ -221,7 +231,11 @@ def build(c) -> None:
         "8.t": "No Divisions for Us",
         "8.d": "Our envoy to [From.GetNameDef] reports that it will send no troops. Its staff needs them nearer home and does not care to have an army at the end of so long a line of ships. "
                "It assures us that the alliance stands as before. We shall have to hold our border with the Guard that we have.",
-        "8.a": "Then we hold it ourselves."}
+        "8.a": "Then we hold it ourselves.",
+        "9.t": "Divisions Are on Their Way",
+        "9.d": f"Our envoy to [From.GetNameDef] cables that its government agrees to our request. An expeditionary force is being put aboard ship and is expected here in about {s['voyage_days']} days. Its staff asks "
+               "for the use of a port, for camps near the railroad and for an officer of ours to meet the first transports. The governments next door will learn of it soon after the landing.",
+        "9.a": "Have the camps ready."}
     c.loc += [f' {g}.{k}: "{v}"' for k, v in text.items()] + [f' {g}.{k}.tt: "{v}"' for k, v in tips.items()]
     c.loc += [
         f' {g}_ask: "Ask Our Allies for Divisions"',

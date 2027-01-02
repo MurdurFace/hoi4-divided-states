@@ -60,6 +60,12 @@ def build(c) -> None:
             f"# The invader, its allies and its subjects.\n"
             f"{f}_other_side = {{\n\tOR = {{ tag = {inv} is_in_faction_with = {inv} is_subject_of = {inv} }}\n}}\n\n"
             f"{f}_is_host = {{\n\t{hosted}\n\ttag = {host}\n}}\n\n"
+            # Mexico had Italian divisions of its own when Washington's Swedish guests crossed its border, and California went to war for it
+            # (game wm10, June 1941). That is a war of two alliances. A landing with no host beside it still raises the alarm.
+            f"# State scope, only inside {f}_raise: the army came through a host, and the owner has foreign guests too. Neither side is the one invaded.\n"
+            f"{f}_both_hosts = {{\n\towner = {{ has_country_flag = {hflag} }}\n\tOR = {{\n\t\tcontroller = {{ has_country_flag = {hflag} }}\n"
+            f"\t\tany_neighbor_state = {{ controller = {{ has_country_flag = {hflag} has_war_with = event_target:{f}_owner "
+            f"is_in_faction_with = event_target:{f}_holder }} }}\n\t}}\n}}\n\n"
             f"# Ground that became foreign property since the alarm.\n"
             f"{f}_ceded = {{\n\t{f}_mainland = yes\n\tNOT = {{ has_state_flag = {before} }}\n\towner = {{ {f}_overseas = yes {f}_other_side = yes }}\n}}\n\n"
             f"# Held by the invader's side. Ground it was given by treaty counts too while a member of the front still fights for it.\n"
@@ -98,7 +104,7 @@ def build(c) -> None:
     for i, t in enumerate(tiers):
         n = t["divisions"]
         sends.append(f"\t{'else_if' if i else 'if'} = {{ limit = {{ num_divisions > {t['above']} }} "
-                     f"{' '.join(['random_country_division = { destroy_unit = yes }'] * n)} "
+                     f"{' '.join(['random_country_division = { limit = { NOT = { division_has_battalion_in_template = hq_support_company } } destroy_unit = yes }'] * n)} "
                      f"event_target:{f}_station = {{ create_unit = {{ division = \"name = \\\"Expeditionary Division\\\" division_template = \\\"Expeditionary Division\\\" "
                      f"start_experience_factor = 0.2\" owner = ROOT count = {n} }} }} {log(f'[ROOT.GetTag] sends {n} divisions')} }}")
     regiments = " ".join(f"infantry = {{ x = {x} y = {y} }}" for x in range(3) for y in range(3))
@@ -193,6 +199,9 @@ def build(c) -> None:
           f"\telse = {{ random_neighbor_state = {{ limit = {{ controller = {{ has_country_flag = {hflag} is_in_faction_with = {inv} has_war_with = {vic} }} }} "
           f"controller = {{ save_global_event_target_as = {f}_host }} }} }}\n"
           f"\tif = {{ limit = {{ {hosted} }} {host} = {{ {log('[THIS.GetTag] is the host')} }} }}\n\t{f}_mark = yes\n}}\n\n"
+        # The saved countries stand in for PREV.PREV, which came up empty here in a staged game.
+        + f"{f}_raise = {{\n\towner = {{ save_event_target_as = {f}_owner }}\n\tcontroller = {{ save_event_target_as = {f}_holder }}\n"
+          f"\tif = {{ limit = {{ NOT = {{ has_global_flag = {on} }} NOT = {{ {f}_both_hosts = yes }} }} {f}_alarm = yes }}\n}}\n\n"
         + f"{f}_weekly = {{\n\tadd_to_variable = {{ {weeks} = 1 }}\n\t{f}_mark = yes\n"
           # Ground a member holds goes back to the owner it is not at war with.
           f"\tevery_state = {{\n\t\tlimit = {{ {f}_mainland = yes controller = {{ {f}_in_it = yes PREV = {{ owner = {{ {f}_american = yes NOT = {{ tag = PREV.PREV }} "
@@ -247,14 +256,14 @@ def build(c) -> None:
         # ROOT the new controller, FROM.FROM the region.
         "\ton_state_control_changed = {\n\t\teffect = {\n"
         f"\t\t\tif = {{\n\t\t\t\tlimit = {{ {f}_overseas = yes FROM.FROM = {{ {f}_held = yes }} }}\n"
-        f"\t\t\t\tif = {{ limit = {{ NOT = {{ has_global_flag = {on} }} NOT = {{ has_global_flag = {quiet} }} }} FROM.FROM = {{ {f}_alarm = yes }} }}\n"
+        f"\t\t\t\tif = {{ limit = {{ NOT = {{ has_global_flag = {on} }} NOT = {{ has_global_flag = {quiet} }} }} FROM.FROM = {{ {f}_raise = yes }} }}\n"
         f"\t\t\t\telse_if = {{ limit = {{ has_global_flag = {on} {f}_other_side = yes FROM.FROM = {{ NOT = {{ is_owned_by = {vic} }} }} }} set_global_flag = {spread} }}\n"
         "\t\t\t}\n\t\t}\n\t}\n"
         "\ton_weekly = {\n\t\teffect = {\n"
         f"\t\t\tif = {{\n\t\t\t\tlimit = {{ NOT = {{ has_global_flag = {tick} }} }}\n\t\t\t\tset_global_flag = {{ flag = {tick} value = 1 days = 6 }}\n"
         f"\t\t\t\tif = {{ limit = {{ has_global_flag = {on} }} {f}_weekly = yes }}\n"
         # Ground lost while another front was on, or in the quiet after it.
-        f"\t\t\t\telse_if = {{ limit = {{ NOT = {{ has_global_flag = {quiet} }} }} random_state = {{ limit = {{ {f}_held = yes }} {f}_alarm = yes }} }}\n\t\t\t}}\n"
+        f"\t\t\t\telse_if = {{ limit = {{ NOT = {{ has_global_flag = {quiet} }} }} every_state = {{ limit = {{ {f}_held = yes NOT = {{ has_global_flag = {on} }} }} {f}_raise = yes }} }}\n\t\t\t}}\n"
         "\t\t}\n\t}\n}\n")
     c.emit(f"common/on_actions/{f}.txt", head + acts)
     c.check_script(acts, "tools/front.py on_actions")

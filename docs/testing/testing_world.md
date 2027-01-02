@@ -249,7 +249,7 @@ Two more full games with the fixes and historical AI off (`wm9`, `wm10`) reached
   and 4, 5, 20, 24, 34, 35, 46, 147 without. Over 100 in 5 of 8 against 1 of 8 (about 1 in 17 by chance). Without the mod Germany can grow as large too: `wb6` had 215 in 1942. So it is a lean towards a larger Germany, not proof.
 - **Japan and the naval treaties: settled, not ours.** Japan had left them by January 1941 in all 22 full games, 11 with the mod and 11 without. The difference in the first sweep was only one of timing.
 - The common front put California at war with Washington and New York in June 1941 (`wm10`): Sweden, in Washington's alliance, held Mexican ground, so Washington was the host. This follows the rule in
-  `docs/design/common_front.md`, sections 3 and 9, and the front was won in November. Not a fault, but odd to read when the invaded country is itself in the Axis.
+  `docs/design/common_front.md`, sections 3 and 9, and the front was won in November. Changed since: Mexico had Italian guests of its own, and such a country raises no alarm now.
 
 The pact's own declaration of war on `USA` still does nothing. The focuses that lead nowhere wait for a later release, on the user's word.
 
