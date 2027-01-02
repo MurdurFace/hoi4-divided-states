@@ -2,6 +2,24 @@
 
 Paste the newest entry into the Workshop change notes box when uploading.
 
+## 1.8.0 - the long game
+
+The years after 1945 have something to fight over now, and a foreign army on American soil gets an answer.
+
+- From 1946 a state that has grown large can claim to be the Union's rightful heir. Ask the other states for recognition, invite your backers in, contest a rival's claim, and from 1948 call a Continental Congress to settle it. Look for The Question of the Union in your decisions.
+- When an overseas army takes American ground, the invaded state can call on its neighbors. They can join, send rifles or stay out, and those who join keep a truce with each other until the invader is gone. If the invader is still there after two months, the call goes further out.
+- Ask Our Allies for Divisions: a state allied with an overseas power can bring its troops in. Your neighbors will hear about it, and may demand that you send them home.
+- When such a front wins, countries the invader annexed come back.
+- If the leader of your league surrenders, you don't go down with it. A member that hasn't been beaten can't be annexed at that peace table.
+- The war ends at home too. The men want to come back, war orders stop, and a state that built too many arms plants gets a slump.
+- Public Programs, a new panel for the later years: one-time public works such as a dam or a highway, and a program for each year.
+- New late focuses: 24 for the states, of which you get about ten, and 20 for the Canadian provinces.
+- Ohio can take over Washington's powers once Washington is gone, and only one Union Compact can exist at a time.
+- War goals other countries used to get on the old United States did nothing. They now point at whoever holds New York, or California for countries on the Pacific.
+- John B. McNair can become Premier of New Brunswick, the Philippines no longer start in debt over our first event, and the plot around Smedley Butler ends if he has died.
+
+Finish a game you have running before you update if you can.
+
 ## 1.7.3 - a fix for broken saves
 
 Your saved games from 1.7.2 will load.

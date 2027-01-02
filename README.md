@@ -10,7 +10,7 @@ A Hearts of Iron IV mod in which every US state and Canadian province is a playa
 [Change notes](docs/workshop/changelog.md) ·
 [Roadmap](docs/roadmap.md)
 
-The released version is 1.7.3, for game version 1.20. No expansions are required.
+The released version is 1.8.0, for game version 1.20. No expansions are required.
 
 ![Map of the states at the start of the game](assets/workshop/map_states.jpg)
 

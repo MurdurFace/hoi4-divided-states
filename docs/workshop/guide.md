@@ -3,7 +3,7 @@
 Published: <https://steamcommunity.com/sharedfiles/filedetails/?id=3865062519>
 
 A short guide for a first game, for the Guides tab of the Workshop item's hub. Paste each section into a section of its own. The
-pictures are in `assets/workshop/`. Written for 1.7.2: check the numbers against the panels when a rule changes.
+pictures are in `assets/workshop/`. Written for 1.8.0: check the numbers against the panels when a rule changes.
 
 **Title:** Divided States: Your First Year
 
@@ -121,7 +121,21 @@ You don't have to. Staying independent works too.
 
 Picture: `panel_union.jpg`
 
-## 7. Good to know
+## 7. Invaders, and the years after the war
+
+```text
+[b]A foreign army on your ground.[/b] If an overseas power takes one of your regions, you'll get Foreign Army on Our Ground within a week. Call on your neighbors. They can join you, send rifles or stay out, and the ones who join keep a truce with each other until the invader is gone. You may be asked to help a neighbor the same way.
+
+[b]Guests.[/b] If you're allied with an overseas power, Ask Our Allies for Divisions brings its troops in. It costs 50 political power. Your neighbors won't like it, and if those troops cross a border, the front forms against you too.
+
+[b]After 1945.[/b] Two panels matter in the late game:
+[list]
+[*][b]The Question of the Union[/b] opens in 1946. A state that has grown by three regions can claim the succession, ask others for recognition and invite its backers in. From 1948 it can call a Continental Congress.
+[*][b]Public Programs[/b] has a few large public works and one program a year, so there's always something to spend political power on.
+[/list]
+```
+
+## 8. Good to know
 
 ```text
 [list]
@@ -135,7 +149,7 @@ Picture: `panel_union.jpg`
 Found a bug? Post it in the [url=https://steamcommunity.com/workshop/filedetails/discussion/3860129801/694281604468740827/]bug reports thread[/url] with your version, your mod list and the date in your game. Ideas go in [url=https://steamcommunity.com/workshop/filedetails/discussion/3860129801/694281604468740948/]ideas and feedback[/url].
 ```
 
-## 8. The states: Northeast
+## 9. The states: Northeast
 
 ```text
 Here's what every state starts with on January 1, 1936. If a state's line doesn't mention a military factory, it doesn't have one, so take over a plant early.
@@ -157,7 +171,7 @@ Here's what every state starts with on January 1, 1936. If a state's line doesn'
 
 Picture: `region_northeast.jpg`
 
-## 9. The states: South
+## 10. The states: South
 
 ```text
 [list]
@@ -181,7 +195,7 @@ Picture: `region_northeast.jpg`
 
 Picture: `region_south.jpg`
 
-## 10. The states: Midwest
+## 11. The states: Midwest
 
 ```text
 [list]
@@ -202,7 +216,7 @@ Picture: `region_south.jpg`
 
 Picture: `region_midwest.jpg`
 
-## 11. The states: West
+## 12. The states: West
 
 ```text
 [list]
@@ -225,7 +239,7 @@ Picture: `region_midwest.jpg`
 
 Picture: `region_west.jpg`
 
-## 12. Canada and Mexico
+## 13. Canada and Mexico
 
 ```text
 The provinces are playable too, and each one has its own focus tree. All of them start as subjects of Canada except Newfoundland, which answers to London.
