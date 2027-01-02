@@ -14,6 +14,8 @@ STANDOFF = "dsa_border_standoff_spirit"
 
 
 def build(c) -> None:
+    """Writes the decisions, which only the AI sees, and describes the same four in `c.feet` for the panel Affairs of State.
+    Checks that the regiment's template is in data/guard.toml."""
     with open(DATA / "capitol.toml", "rb") as fh:
         d = tomllib.load(fh)
     with open(DATA / "guard.toml", "rb") as fh:

@@ -148,6 +148,9 @@ def sub_ideologies(game) -> dict[str, str]:
 
 
 def build(c) -> None:
+    """Writes each country's characters, the effects that give roles to those who arrive later, and the effect that promotes a
+    real leader after a change of government. Fills `c.known_characters`, and `c.character_history` and
+    `c.character_leader` for the history files."""
     traits = game_traits(c.game)
     ideologies = sub_ideologies(c.game)
     seen: set[str] = set()

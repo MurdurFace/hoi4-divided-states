@@ -53,10 +53,12 @@ def parse(text: str) -> list[tuple[str, str, object]]:
 
 
 def script(parts: list) -> str:
+    """A parsed block as script again, on one line."""
     return " ".join(k if not s else f"{k} {s} " + (f"{{ {script(v)} }}" if isinstance(v, list) else v) for k, s, v in parts)
 
 
 def find(parts: list, key: str, default=None):
+    """The value of the first `key` in a parsed block (see `parse`)."""
     return next((v for k, _, v in parts if k == key), default)
 
 
@@ -188,6 +190,8 @@ class Words:
 
 
 def build(c) -> None:
+    """Reads the decisions, effects and opinion modifiers already written in `c.out`, then draws one panel for each file in
+    data/panels/. So it runs after the modules whose decisions it turns into buttons."""
     c.loc_words = dict(m.groups() for m in (re.match(r' (\w+):\d? "(.*)"$', line) for line in c.loc) if m)
     for path in sorted(DATA.rglob("*.toml")):       # texts the focus trees bring, which are built later
         with open(path, "rb") as fh:

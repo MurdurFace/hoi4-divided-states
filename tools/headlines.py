@@ -28,6 +28,8 @@ def by_consent(p: str, annex: str) -> str:
 
 
 def build(c) -> None:
+    """Checks every headline (picture, options, names in its text), and that each focus or event of a large state that ends
+    elections reports it. Then writes the news events and the effect that fires each."""
     p, ns = c.prefix, f"{c.prefix}_headline"
     with open(DATA / "headlines.toml", "rb") as fh:
         d = tomllib.load(fh)

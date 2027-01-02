@@ -41,6 +41,8 @@ SOFT = ("modifier = { factor = 2 has_government = democratic } modifier = { fact
 
 
 def build(c) -> None:
+    """Writes the ladder against Mexico and Canada: decisions, events, effects, opinions and AI strategies. Then Mexico's
+    civil war and the oil chain (build_mexico). Leaves `c.foreign` for the panel (tools/border_panel.py)."""
     path = DATA / "foreign.toml"
     if not path.exists():
         return

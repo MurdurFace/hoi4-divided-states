@@ -34,6 +34,9 @@ IDEOLOGIES = ["democratic", "neutrality", "fascism", "communism"]
 
 
 def build(c) -> None:
+    """Writes the effects, triggers and modifier that run a machine, the decisions of the government, and the boss's events.
+    Checks that each entry in data/machines.toml is for a state with the `machine` trait; such a state without an entry
+    gets the defaults."""
     path = DATA / "machines.toml"
     if not path.exists():
         return

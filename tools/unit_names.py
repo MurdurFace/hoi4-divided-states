@@ -23,19 +23,23 @@ MILITIA_FROM = 500   # added to their numbers in a state with a list; `then` and
 
 
 def load() -> dict:
+    """data/unit_names.toml as it stands."""
     with open(PATH, "rb") as fh:
         return tomllib.load(fh)
 
 
 def militia_group(tag: str) -> str:
+    """The id of a country's list of militia names."""
     return f"{tag}_MIL_01"
 
 
 def militia_base(data: dict, tag: str) -> int:
+    """The number after which a country's militia names start, so that they stay clear of its infantry's."""
     return MILITIA_FROM if tag in data.get("units", {}) else 0
 
 
 def infantry_group(data: dict, tag: str) -> str:
+    """The id of a country's list of infantry names, or an empty string if data/unit_names.toml has none for it."""
     return f"{tag}_INF_01" if tag in data.get("units", {}) else ""
 
 
@@ -45,6 +49,8 @@ def numbers(data: dict, tag: str) -> dict[str, int]:
 
 
 def check(data: dict, nations: dict, provinces: dict) -> list[str]:
+    """What is wrong with data/unit_names.toml: unknown nations, repeated numbers, wrong endings (2th), units without a
+    source, Confederate units, and lists that run into each other."""
     problems = []
     for tag, entry in data.get("units", {}).items():
         where = f"data/unit_names.toml: {tag}"

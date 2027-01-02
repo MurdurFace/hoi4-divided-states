@@ -22,11 +22,14 @@ SPIRIT = "dsa_broken_word_spirit"
 
 
 def settings() -> dict:
+    """The [settings] of data/truces.toml, which tools/federation.py reads as well."""
     with open(DATA / "truces.toml", "rb") as fh:
         return tomllib.load(fh)["settings"]
 
 
 def build(c) -> None:
+    """Writes the price of breaking a truce, the AI's refusal of calls to arms, the watch for a broken word, and the events
+    for a truce that is broken or runs its course."""
     s, p = settings(), c.prefix
     ns, truces, ended, enemies = f"{p}_truce", f"{p}_truces", f"{p}_truces_ended", f"{p}_tr_enemies"
     still = f"{p}_truces_still"

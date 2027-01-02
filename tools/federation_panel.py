@@ -14,6 +14,7 @@ TERMS = {"guard": ("Guard", "Our Own Guard"), "courts": ("Courts", "Our Own Cour
 
 
 def build(c) -> None:
+    """Draws the panel with tools/board.py from `c.road_acts`, which tools/federation_roads.py leaves behind, so it runs after it."""
     with open(DATA / "federation.toml", "rb") as fh:
         data = tomllib.load(fh)
     s, sp, p, acts, w = data["roads"], data["split"], c.prefix, c.road_acts, c.in_words

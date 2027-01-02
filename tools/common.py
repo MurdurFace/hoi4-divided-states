@@ -36,11 +36,13 @@ def unit_name(nation: dict) -> str:
 
 
 def load_table() -> dict:
+    """data/nations.toml: the settings, the defaults and every nation."""
     with open(DATA / "nations.toml", "rb") as fh:
         return tomllib.load(fh)
 
 
 def local_config() -> dict:
+    """local.toml, this computer's own paths, or an empty table if there is none."""
     if LOCAL_CONFIG.exists():
         with open(LOCAL_CONFIG, "rb") as fh:
             return tomllib.load(fh)
@@ -77,10 +79,12 @@ def user_dir() -> Path:
 
 
 def enabled_nations(table: dict) -> dict:
+    """The nations of data/nations.toml, without those that say `enabled = false`."""
     return {tag: n for tag, n in table.get("nations", {}).items() if n.get("enabled", True)}
 
 
 def read_vanilla_tags(game: Path) -> set[str]:
+    """The tag of every country in the base game."""
     tags: set[str] = set()
     for f in (game / "common" / "country_tags").glob("*.txt"):
         for line in f.read_text(encoding="utf-8-sig", errors="replace").splitlines():
@@ -91,6 +95,7 @@ def read_vanilla_tags(game: Path) -> set[str]:
 
 
 def state_files(game: Path) -> dict[int, Path]:
+    """State id -> its history file in the base game."""
     out: dict[int, Path] = {}
     for f in (game / "history" / "states").glob("*.txt"):
         m = re.match(r"\s*(\d+)", f.name)

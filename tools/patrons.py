@@ -18,6 +18,7 @@ STEPS = ("consulate", "trade", "mission", "align")
 
 
 def build(c) -> None:
+    """Writes the ladder for the states, the patrons' answers as events, the Monroe reaction and the AI's strategies."""
     path = DATA / "patrons.toml"
     if not path.exists():
         return

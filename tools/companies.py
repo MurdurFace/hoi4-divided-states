@@ -120,6 +120,7 @@ def organisation(text: str, name: str) -> list[str]:
 
 
 def load() -> dict:
+    """data/companies.toml as it stands."""
     with open(DATA / "companies.toml", "rb") as fh:
         return tomllib.load(fh)
 
@@ -130,6 +131,8 @@ def more(value: float, s: dict) -> str:
 
 
 def build(c) -> None:
+    """Checks that every country has one firm in each field, and that real firms have a description and invented ones have
+    none. Then writes the firms for both of the game's systems, and the home firms' events."""
     import breakaways
     import canada
     d, p, ns = load(), c.prefix, f"{c.prefix}_companies"

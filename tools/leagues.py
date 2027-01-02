@@ -19,6 +19,8 @@ WHAT = ("§YA league§! is an alliance of states. Each member keeps its own gove
 
 
 def build(c) -> None:
+    """Writes the weekly check for a league without a charter, the event that offers one, and the event that names a league
+    that becomes a nation. Puts the button Found a League in `c.feet` for the panel Affairs of State."""
     p, ns = c.prefix, f"{c.prefix}_league"
     with open(DATA / "federation.toml", "rb") as fh:
         names = tomllib.load(fh)["names"]

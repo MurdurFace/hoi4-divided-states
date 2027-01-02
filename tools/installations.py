@@ -46,6 +46,8 @@ def fmt(key: str, value: float, labels: dict) -> str:
 
 
 def build(c) -> None:
+    """Checks the data against the map, then writes the effects that open, close and add up installations, the dynamic modifier
+    that carries their gains, and the decisions."""
     data = load()
     if not data:
         return

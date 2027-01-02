@@ -15,6 +15,8 @@ HQ, JOINT, GRIEVANCE = "dsa_division_hq_spirit", "dsa_joint_command_spirit", "ds
 
 
 def build(c) -> None:
+    """Writes the decisions for the three settlements, the events that tell the other members, and the monthly check on joint
+    commands."""
     path = DATA / "shared_divisions.toml"
     if not path.exists():
         return

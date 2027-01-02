@@ -15,6 +15,8 @@ from common import DATA
 
 
 def build(c) -> None:
+    """Writes the AI's decisions, the effects and the events. Adds its buttons to `c.feet`, and sets `c.feet_rows` and
+    `c.feet_for`, for the panel Affairs of State (tools/own_feet.py)."""
     # Regions that seceded (Superior, Franklin and the rest) often start without a factory, so they need the works most.
     with open(DATA / "secessions.toml", "rb") as fh:
         rebels = " ".join(f"tag = {t}" for t in sorted(tomllib.load(fh)["nations"]))

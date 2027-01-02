@@ -17,15 +17,18 @@ errors: list[str] = []
 
 
 def err(msg: str) -> None:
+    """Record a problem. main() prints them all at the end."""
     errors.append(msg)
 
 
 def strip_script(text: str) -> str:
+    """Script without its comments and the contents of its strings, so that brackets in them do not count."""
     text = re.sub(r'"[^"\n]*"', '""', text)
     return re.sub(r"#.*", "", text)
 
 
 def check_braces() -> None:
+    """Every script file closes the brackets it opens."""
     for f in MOD.rglob("*.txt"):
         text = strip_script(f.read_text(encoding="utf-8-sig", errors="replace"))
         depth = 0
@@ -47,6 +50,8 @@ def check_byte_order_marks() -> None:
 
 
 def check_localisation() -> set[str]:
+    """The English texts: byte-order mark, header, one well-formed line for each key, no key twice, American spelling. Returns the
+    keys."""
     keys: set[str] = set()
     for f in (MOD / "localisation" / "english").rglob("*.yml"):
         raw = f.read_bytes()
@@ -142,6 +147,7 @@ def check_flags() -> None:
 
 
 def check_politics() -> None:
+    """Each nation's popularities add up to 100, and its ruling party and leader fit together."""
     table = load_table()
     defaults = table["defaults"]
     for tag, n in enabled_nations(table).items():

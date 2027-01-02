@@ -22,6 +22,7 @@ START = AGENDAS[:5]   # "patron" (seek a patron, section 9) is never a starting 
 
 
 def flag(agenda: str) -> str:
+    """The country flag that holds an agenda."""
     return f"dsa_agenda_{agenda}"
 
 
@@ -35,6 +36,8 @@ def setter(agenda: str) -> str:
 
 
 def build(c) -> None:
+    """Writes the effects that set and change an agenda, and each agenda's AI strategies. Checks that every nation in
+    data/blocs.toml has one and that its spirit exists."""
     p = c.prefix
     nations = c.blocs["nations"]
     blocs = c.blocs["blocs"]

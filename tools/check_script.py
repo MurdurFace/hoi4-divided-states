@@ -27,6 +27,7 @@ notes: collections.Counter = collections.Counter()
 
 
 def parse(text: str) -> list:
+    """Game script as nested lists: (key, value) for a pair, where the value is a string or another list."""
     toks = [t for t in TOKEN.findall(text) if not t.startswith("#")]
     pos = 0
 

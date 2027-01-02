@@ -21,6 +21,8 @@ OPTION_KEYS = "abcefghi"   # no d or t: those are the description and title keys
 
 
 def build(c) -> None:
+    """Writes one event file for each state that has a file in data/history/, and the schedule that fires the dated events
+    from the start of the game."""
     folder = DATA / "history"
     if not folder.is_dir():
         return

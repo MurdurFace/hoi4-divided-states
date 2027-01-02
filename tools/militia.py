@@ -26,6 +26,8 @@ def settings() -> dict | None:
 
 
 def build(c) -> None:
+    """Writes the decision, the event for the neighbors and the effect that gives a country the template. Puts the button in
+    `c.feet` for the panel Affairs of State. Does nothing without data/militia.toml."""
     s = settings()
     if not s:
         return

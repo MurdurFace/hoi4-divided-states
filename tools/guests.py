@@ -15,6 +15,8 @@ from common import DATA
 
 
 def build(c) -> None:
+    """Writes the request for divisions, the neighbors' demand and the host's answers, and the weekly check that sets the flag
+    and the variable by which tools/front.py recognises a host."""
     with open(DATA / "front.toml", "rb") as fh:
         data = tomllib.load(fh)
     s, left_days = data["guests"], data["settings"]["left_days"]

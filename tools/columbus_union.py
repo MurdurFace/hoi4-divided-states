@@ -18,6 +18,8 @@ WON, LOST = "dsa_dispute_won_spirit", "dsa_dispute_lost_spirit"
 
 
 def build(c) -> None:
+    """Writes the triggers, the events that ask the states, and the disputes sent to Columbus. They start only once Ohio has
+    proclaimed the Union and no Washington stands outside its bloc."""
     if OHI not in c.nations or FED not in c.nations:
         return
     loaded = {}

@@ -38,6 +38,8 @@ data/*.toml  +  installed game files  ──  tools/generate.py  ──>  mod/  
   and modifiers, and writes nothing if a check fails.
 - **`mod/` is committed.** Each change shows what it does to the shipped files, and the checks run without a copy of the game.
 
+[docs/architecture.md](docs/architecture.md) explains how the code is put together and how to add a system.
+
 | Folder | Contents |
 | --- | --- |
 | `data/` | All content and balance values. Each file starts with a comment on its format and the tool that reads it |

@@ -18,6 +18,9 @@ FED, OHI = "FED", "OHI"
 
 
 def build(c, union_states: list[int]) -> None:
+    """`union_states`: every state of the lower 48, which the restored Union claims. Writes legitimacy and its monthly change,
+    recognition and admission with their events, the Compact as a faction of its own, the decision to proclaim the Union,
+    and its name and flag."""
     path = DATA / "federal.toml"
     if not path.exists() or FED not in c.nations:
         return

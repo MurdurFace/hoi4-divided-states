@@ -16,6 +16,7 @@ Start with the [README](../README.md) for the project and [CONTRIBUTING.md](../C
 | Document | What it covers |
 | --- | --- |
 | [features.md](features.md) | The systems and content in the released version |
+| [architecture.md](architecture.md) | How the generator works, and how to add a system to it |
 | [modding_notes.md](modding_notes.md) | How the game really behaves, for any HOI4 modder |
 | [design/](design/) | One note per system, and one per focus tree (`<TAG>_tree.md`). Begin with [dynamics.md](design/dynamics.md), [blocs.md](design/blocs.md) and [shared_tree.md](design/shared_tree.md) |
 | [research/](research/README.md) | A sourced dossier for each state, province and foreign power |

@@ -40,6 +40,7 @@ FONTS = ["/usr/share/fonts/noto/NotoSerif-Black.ttf", "/usr/share/fonts/truetype
 
 
 def blender(given: str | None) -> list[str]:
+    """The command that starts Blender: the one given, else an installed one, else the Flatpak."""
     if given:
         return given.split()
     if shutil.which("blender"):

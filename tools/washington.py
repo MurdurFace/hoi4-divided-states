@@ -23,6 +23,8 @@ MEMBER = "autonomy_dsa_member_state"
 
 
 def build(c) -> None:
+    """Writes the treasury, the federal claims and the autonomy ladder. Leaves `c.member_state`, the text of the Member State, for
+    tools/federation_roads.py."""
     path = DATA / "washington.toml"
     if not path.exists() or FED not in c.nations:
         return

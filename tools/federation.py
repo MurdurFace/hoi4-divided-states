@@ -26,6 +26,8 @@ FED = "FED"
 
 
 def build(c) -> None:
+    """Writes the consent process, the answers to a giant, the AI's strategies, and a name and flag for each league that can
+    become a nation."""
     path = DATA / "federation.toml"
     if not path.exists():
         return

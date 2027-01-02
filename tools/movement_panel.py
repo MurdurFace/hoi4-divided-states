@@ -39,6 +39,7 @@ MODIFIERS = {
 
 
 def icon(name: str, sprite: str, x: int, y: int, more: str) -> str:
+    """One picture in a window; `more` is further lines of script for it."""
     return (f"\t\t\ticonType = {{\n\t\t\t\tname = \"{name}\"\n\t\t\t\tspriteType = \"{sprite}\"\n"
             f"\t\t\t\tposition = {{ x = {x} y = {y} }}\n{more}\t\t\t}}\n")
 
@@ -49,6 +50,8 @@ def load(name: str) -> dict:
 
 
 def build(c) -> None:
+    """Writes the pictures, the weekly order of the rows, one window for each movement, and the buttons' effects. Needs `c.rights`
+    (tools/rights.py). Leaves `c.in_words`, which every later panel uses to say what a spirit does, and `c.mv_calls`."""
     data, p = load("movements.toml"), c.prefix
     s = data["settings"]
     movements = {mid: m for mid, m in data["movements"].items() if m.get("kind") != "secession"}

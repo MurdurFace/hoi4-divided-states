@@ -20,6 +20,8 @@ IDEOLOGIES = ["democratic", "neutrality", "fascism", "communism"]
 
 
 def build(c) -> None:
+    """Writes each movement's demand and its three answers, and the monthly growth. Leaves `c.rights` for the Movements panel
+    (tools/movement_panel.py)."""
     with open(DATA / "rights.toml", "rb") as fh:
         data = tomllib.load(fh)
     with open(DATA / "movements.toml", "rb") as fh:

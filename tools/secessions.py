@@ -76,6 +76,7 @@ def flag_pixel(spec: dict, aspect: float):
 
 
 def name_list_body(game, source_tag: str) -> str:
+    """The body of a base game country's name list, as in tools/generate.py."""
     text = (game / "common" / "names" / "00_names.txt").read_text(encoding="utf-8-sig", errors="replace")
     m = re.search(rf"^{source_tag}\s*=\s*\{{", text, re.M)
     depth, i = 1, m.end()
@@ -113,6 +114,8 @@ def in_sentence(region: str) -> str:
 
 
 def build(c) -> None:
+    """Checks the nations and hosts, writes the movements' monthly change, the demand and the release, then the new nations
+    themselves: definition, history, units, flag, tag and names."""
     path = DATA / "secessions.toml"
     if not path.exists():
         return

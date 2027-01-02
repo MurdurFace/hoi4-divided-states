@@ -84,6 +84,7 @@ def loosen_paths(focuses: list[dict]) -> set[str]:
 
 
 def build(c) -> None:
+    """Writes the hidden event that deals each AI state its agenda again when the game's historical AI setting is off."""
     from agendas import START, flag, setter
     p, nations = c.prefix, c.blocs["nations"]
     tags = sorted(t for t in nations if t in c.nations and t != "FED")

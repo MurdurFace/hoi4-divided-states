@@ -27,6 +27,8 @@ NS = "dsa_charter"
 
 
 def build(c) -> None:
+    """Writes the convention, the articles and their exit spirits, the two fault lines, and the monthly check that keeps
+    spirits in step with membership. The convention starts when a league is convened (Content.build_bloc_system)."""
     path = DATA / "charters.toml"
     if not path.exists():
         return

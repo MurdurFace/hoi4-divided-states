@@ -117,6 +117,10 @@ def take_ship(fleet: str, name: str) -> tuple[str, str] | None:
 # -------------------------------------------------------------------- split ----
 
 class ForceSplit:
+    """The base game's American forces, shared out to whoever owns the ground each unit was based on.
+
+    `run` fills `army`, `naval` and `air` by tag. Units on ground that none of the `receivers` owns go to `dropped`.
+    """
     def __init__(self, game: Path, province_owner: dict[int, str], receivers: set[str]):
         self.game = game
         self.units = game / "history" / "units"

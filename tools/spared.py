@@ -14,6 +14,8 @@ FIGHT_STRENGTH = 0.7        # an AI fights on alone only with at least this shar
 
 
 def build(c) -> None:
+    """Writes the trigger that says which ally is spared, the peace conference rules that protect it, and the event in which it
+    decides for itself."""
     p = c.prefix
     f = f"{p}_spared"
     by, lead = f"{f}_by", f"{f}_leader"

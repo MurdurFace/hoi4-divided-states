@@ -19,6 +19,7 @@ from common import DATA
 
 
 def load_splits() -> dict:
+    """data/splits.toml, or an empty table if there is none."""
     path = DATA / "splits.toml"
     if not path.exists():
         return {"split": [], "split_names": {}}

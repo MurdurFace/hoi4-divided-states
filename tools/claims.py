@@ -24,6 +24,8 @@ def load(name: str) -> dict:
 
 
 def build(c) -> None:
+    """Writes the daily count for people, then the panel's window, its words and its scripted GUI. Reads the settings of all three
+    claimants: federal.toml, columbus.toml and federation.toml."""
     p = c.prefix
     fed, col, uni = load("federal.toml"), load("columbus.toml"), load("federation.toml")["roads"]["union"]
     fed, col = fed.get("settings", fed), col.get("settings", col)

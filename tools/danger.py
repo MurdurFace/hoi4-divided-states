@@ -12,6 +12,8 @@ from common import DATA
 
 
 def build(c) -> None:
+    """Writes the weekly search for a threat, and the events for asking a protector, asking the other side for terms and
+    digging in. Reads data/disputes.toml to know who presses a claim on whom."""
     with open(DATA / "danger.toml", "rb") as fh:
         s = tomllib.load(fh)["settings"]
     with open(DATA / "disputes.toml", "rb") as fh:

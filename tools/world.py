@@ -13,6 +13,8 @@ from __future__ import annotations
 
 
 def build(c) -> None:
+    """Writes the repairs, which run once at the start, and new words for base game texts that do not fit, such as the Monroe
+    Doctrine spirit and some headlines."""
     p = c.prefix
     # on_startup runs after the history files. The log lines record the result, so that a
     # run shows whether it worked, and whether base game content that asks for USA to exist can still fire.

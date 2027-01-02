@@ -24,6 +24,8 @@ OHI, FED = "OHI", "FED"
 
 
 def build(c) -> None:
+    """Writes the monthly legitimacy, Ohio's decisions, the decision of the states, the events and the flag. Admission to the
+    Union uses the terms in data/federal.toml, as Washington's does."""
     path = DATA / "columbus.toml"
     if not path.exists() or OHI not in c.nations:
         return

@@ -44,6 +44,7 @@ def elements(text: str) -> list[tuple[str, str]]:
 
 
 def check(err) -> int:
+    """Reports through `err` each number on a panel that no tooltip explains. Returns how many it looked at."""
     loc, choices, seen, count = texts(), scripted(), set(), 0
 
     def said(key: str, depth: int = 0) -> str:

@@ -29,6 +29,8 @@ def wants_to_govern(m: dict) -> bool:
 
 
 def build(c) -> None:
+    """Writes the movements' starting strength, their monthly change, the drift they cause and their pull towards a league,
+    the decisions on them, their leaders as advisors, and the event in which one demands power."""
     path = DATA / "movements.toml"
     if not path.exists():
         return

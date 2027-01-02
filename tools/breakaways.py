@@ -28,6 +28,7 @@ CHARTERED, COLONY = "autonomy_dsa_chartered", "autonomy_dsa_crown_colony"
 
 
 def load() -> dict:
+    """data/breakaways.toml, with the defaults filled in for each country."""
     with open(DATA / "breakaways.toml", "rb") as fh:
         table = tomllib.load(fh)
     table["nations"] = {t: table["defaults"] | n for t, n in table["nations"].items()}
@@ -40,6 +41,8 @@ def article(full: str) -> str:
 
 
 def build(c) -> None:
+    """Writes the movements (effects, triggers, decisions, events, autonomy) and then the countries themselves: definition,
+    history, starting units, flag, tag and names. Checks each country's land, host and names first."""
     from secessions import FLAG_SIZES, name_list_body, tga
     table = load()
     s, nations = table["settings"], table["nations"]

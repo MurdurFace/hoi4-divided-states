@@ -48,6 +48,8 @@ LADDERS = {
 
 
 def build(c) -> None:
+    """Writes one effect for each ladder in LADDERS, and a push and a calm effect for each movement in data/movements.toml. Checks
+    that every step's spirit exists."""
     p = c.prefix
     out = []
     for effect, (stem, full) in LADDERS.items():

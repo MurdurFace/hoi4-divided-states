@@ -1,10 +1,14 @@
-"""Generate the repetitive mod files from data/nations.toml.
+"""Build the whole mod: everything in mod/, from data/ and the installed game.
 
 Usage:  python tools/generate.py
 
-Reads the base game's state files from your install, so re-run it after a game patch.
-Only files listed in data/generated_files.txt are ever deleted or overwritten;
-hand-written content elsewhere in mod/ is left alone.
+This file does the map, the countries' own files (definition, history, starting army, flag, names) and the start
+screen. Focus trees, events and every system beyond that are in tools/content.py, which runs one module for each.
+docs/architecture.md explains how the parts fit together.
+
+It reads many files of the base game, so run it again after a game patch. The checks run before anything in mod/ is
+written, so a failed one leaves mod/ as it was. Each build deletes the files listed in data/generated_files.txt and the
+other languages' folders in mod/localisation/, then writes them all again.
 """
 from __future__ import annotations
 
@@ -53,6 +57,7 @@ def emit(rel: str, text: str | bytes, bom: bool = False) -> None:
 
 
 def write_all() -> None:
+    """Delete the files of the last build and write the new ones."""
     clean_previous()
     for path, data in pending.items():
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -60,6 +65,7 @@ def write_all() -> None:
 
 
 def clean_previous() -> None:
+    """Delete the files that data/generated_files.txt lists, and nothing outside mod/."""
     if not MANIFEST.exists():
         return
     for line in MANIFEST.read_text(encoding="utf-8").splitlines():
@@ -69,6 +75,7 @@ def clean_previous() -> None:
 
 
 def merged(defaults: dict, nation: dict) -> dict:
+    """A nation's table on top of the defaults. `names` is merged key by key."""
     out = dict(defaults)
     out.update(nation)
     names = dict(defaults.get("names", {}))
@@ -80,6 +87,7 @@ def merged(defaults: dict, nation: dict) -> dict:
 # ---------------------------------------------------------------- states ----
 
 def parse_state(text: str) -> dict:
+    """The victory points (largest first), provinces and manpower in a state's history file."""
     vps = [(int(p), int(v)) for p, v in re.findall(r"victory_points\s*=\s*\{\s*(\d+)\s+(\d+)", text)]
     provs = re.search(r"provinces\s*=\s*\{([^}]*)\}", text)
     manpower = re.search(r"manpower\s*=\s*(\d+)", text)
@@ -91,6 +99,8 @@ def parse_state(text: str) -> dict:
 
 
 def patch_state(raw: bytes, former: str, tag: str, keep_cores: bool) -> bytes:
+    """A state's history file with `tag` as owner and core instead of `former`; `keep_cores` leaves the former owner's core beside
+    it."""
     text = raw.decode("latin-1")  # byte-preserving round trip; base files are not all valid UTF-8
     text = re.sub(r"(?m)^[ \t]*#[ \t]*add_core_of\b[^\n]*\n", "", text)  # Alaska's core is commented out in the base game
     text, n = re.subn(rf"(\bowner\s*=\s*){former}\b", rf"\g<1>{tag}", text)
@@ -198,6 +208,7 @@ def find_workshop_id(settings: dict) -> str:
 
 
 def country_names(tag: str, name: str, n: dict) -> list[str]:
+    """Localisation for a country's name, definite name and adjective under each ideology."""
     adj, out = n["adjective"], []
     for ideo in IDEOLOGIES:
         full = n["names"][ideo].format(name=name)
@@ -231,6 +242,7 @@ def emit_territory_forces(game: Path, tag: str, n: dict, federal) -> None:
 
 
 def print_force_summary(federal) -> None:
+    """Print what each nation inherited of the federal forces, and what was left out."""
     import re as _re
     rows = []
     for tag in sorted(set(federal.army) | set(federal.naval) | set(federal.air)):
@@ -259,6 +271,8 @@ def leader_block(n: dict) -> str:
 # ------------------------------------------------------------------ main ----
 
 def main() -> None:
+    """The whole build, in order (docs/architecture.md): map, forces, content, one pass over the nations, the Canadian
+    provinces, and the texts that need everything else. Nothing is written to mod/ until the end."""
     table = load_table()
     settings, defaults = table["settings"], table["defaults"]
     prefix, former = settings["file_prefix"], settings["former_owner"]

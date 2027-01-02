@@ -25,6 +25,7 @@ MILD = ("democratic", "neutrality")
 
 
 def build(c) -> None:
+    """Writes what a member remembers, what makes it restless, the mission that shows it, and the leader's four answers."""
     with open(DATA / "federation.toml", "rb") as fh:
         s = tomllib.load(fh)["split"]
     p = c.prefix

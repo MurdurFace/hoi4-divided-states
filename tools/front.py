@@ -19,6 +19,8 @@ RETURNED = "Returned Volunteers"      # the first divisions of a country that is
 
 
 def build(c) -> None:
+    """Works out which regions are American mainland, then writes the triggers that say who is an invader, the alarm, the weekly
+    count, the events and the front's diplomacy."""
     with open(DATA / "front.toml", "rb") as fh:
         data = tomllib.load(fh)
     s, force = data["settings"], data["force"]

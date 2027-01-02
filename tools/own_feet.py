@@ -22,6 +22,8 @@ LAMPS = "\t\t\talso_"
 
 
 def build(c) -> None:
+    """Draws the panel from `c.feet`, which tools/militia.py, leagues.py, capitol.py and works.py have filled by now, with the
+    words in data/works.toml."""
     with open(DATA / "works.toml", "rb") as fh:
         d = tomllib.load(fh)
     p, k = c.prefix, f"{c.prefix}_feet"

@@ -11,6 +11,7 @@ MONTHS = "January February March April May June July August September October No
 
 
 def build(c) -> None:
+    """Draws the panel with tools/board.py from `c.emergency`, which tools/politics.py leaves behind, so it runs after it."""
     e, p, w = c.emergency, c.prefix, c.in_words
     s, at = e["settings"], lambda n: f"check_variable = {{ {p}_emergency = {n} }}"
     with open(DATA / "movements.toml", "rb") as fh:

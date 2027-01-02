@@ -19,6 +19,8 @@ EMERGENCY_SPIRITS = ["dsa_martial_law_spirit", "dsa_rule_by_decree_spirit", "dsa
 
 
 def build(c) -> None:
+    """Checks that each state's strike names a dossier that exists, then writes the strike's events and the monthly chance of
+    one. Does nothing without data/strikes.toml."""
     path = DATA / "strikes.toml"
     if not path.exists():
         return

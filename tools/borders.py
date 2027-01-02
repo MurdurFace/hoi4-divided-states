@@ -18,6 +18,7 @@ PORT_STACKS = {19, 20}        # of unitstacks.txt: ships in the harbour and off 
 
 @functools.cache
 def load() -> dict:
+    """data/borders.toml, or an empty table if there is none."""
     path = DATA / "borders.toml"
     if not path.exists():
         return {}
@@ -57,6 +58,7 @@ def redrawn(game: Path) -> tuple[bytes, dict[int, set[tuple[int, int]]], dict[tu
 
 
 def bitmap(game: Path) -> bytes:
+    """The game's provinces.bmp with the borders redrawn."""
     return redrawn(game)[0]
 
 

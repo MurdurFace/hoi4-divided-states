@@ -29,6 +29,8 @@ TERMS = {"guard": ("Our Own Guard", "our own Guard"), "courts": ("Our Own Courts
 
 
 def build(c) -> None:
+    """Writes the three roads, their decisions and events, and Columbus's copy of the Member State (`c.member_state`, from
+    tools/washington.py, which must run first). Leaves `c.road_acts` for the panel (tools/federation_panel.py)."""
     with open(DATA / "federation.toml", "rb") as fh:
         data = tomllib.load(fh)
     s, p = data["roads"], c.prefix

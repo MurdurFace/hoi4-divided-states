@@ -48,6 +48,7 @@ def compatible(other: str) -> str:
 
 
 def build(c) -> None:
+    """Writes the contest for the Union's heir, the end of the war economy, and Public Programs with its yearly programs."""
     with open(DATA / "long_game.toml", "rb") as fh:
         data = tomllib.load(fh)
     u, w, p = data["union"], data["after_the_war"], c.prefix

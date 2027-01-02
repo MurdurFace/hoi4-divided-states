@@ -12,6 +12,8 @@ from common import DATA
 
 
 def build(c) -> None:
+    """Writes the two decisions on a conquered region (granting home rule, and taking it in), the modifier of home rule, and
+    the trigger that says which regions count."""
     with open(DATA / "conquest.toml", "rb") as fh:
         s = tomllib.load(fh)["settings"]
     p = c.prefix

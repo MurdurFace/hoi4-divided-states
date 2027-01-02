@@ -14,6 +14,7 @@ NG_MARK = "(National Guard)"   # how the base game names its Guard divisions
 
 
 def load() -> dict:
+    """data/guard.toml, or an empty table if there is none."""
     if not PATH.exists():
         return {}
     with open(PATH, "rb") as fh:
@@ -56,6 +57,7 @@ def militia(data: dict, guard_units: int, population: int) -> int:
 
 
 def check(data: dict, nations: dict) -> list[str]:
+    """What is wrong with data/guard.toml: unknown nations, missing sources, templates that are not defined."""
     problems = []
     templates = data.get("templates", {})
     for tag, entry in data.get("guard", {}).items():

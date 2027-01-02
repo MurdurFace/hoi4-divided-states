@@ -14,6 +14,7 @@ BUILDINGS = {"industrial_complex": "civilian factory", "arms_factory": "military
 
 
 def build(c) -> None:
+    """Draws the panel with tools/board.py from `c.foreign`, which tools/foreign.py leaves behind, so it runs after it."""
     d, p = c.foreign, c.prefix
     s, flag, foe = d["settings"], d["flag"], d["any_foe"]
     decisions = {k: v for _, _, body in parse(c.out[f"common/decisions/{p}_foreign.txt"]) for k, _, v in body if isinstance(v, list)}

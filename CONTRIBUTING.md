@@ -12,7 +12,7 @@ read this page before opening a pull request.
 - **Write a state's tree.** Eighteen states still use the shared tree, with a branch for their region
   ([docs/design/regional_branches.md](docs/design/regional_branches.md)). Nebraska is the next candidate. Open an issue
   first to say which state you are taking on, so two people don't write the same one.
-- **Improve the tools.** The generator and checks in `tools/`.
+- **Improve the tools.** The generator and checks in `tools/`. [docs/architecture.md](docs/architecture.md) explains how they work.
 
 ## How the repository works
 

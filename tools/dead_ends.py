@@ -61,6 +61,7 @@ def dead_ends(focuses):
 
 
 def problems():
+    """Every dead end in data/focus/ that is not in ALLOWED, and every entry of ALLOWED that is no longer needed."""
     found, seen = [], set()
     for path in sorted((ROOT / "data/focus").glob("*.toml")):
         focuses = tomllib.loads(path.read_text(encoding="utf-8")).get("focus", [])

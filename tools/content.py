@@ -30,11 +30,13 @@ HAND_TRAITS = ["farm_unrest", "machine", "federal_installation", "jim_crow", "mi
 
 
 def load(path: Path) -> dict:
+    """One TOML file."""
     with open(path, "rb") as fh:
         return tomllib.load(fh)
 
 
 def load_dir(sub: str) -> list[tuple[str, dict]]:
+    """(name without .toml, contents) of every TOML file in a folder of data/, by name."""
     folder = DATA / sub
     return [(p.stem, load(p)) for p in sorted(folder.glob("*.toml"))] if folder.is_dir() else []
 
@@ -65,6 +67,7 @@ class GameRefs:
         self.gfx = gfx
 
     def is_modifier(self, name: str) -> bool:
+        """Whether the game has a modifier of this name."""
         # A template that opens with its blank, such as <ModifierStat>_factor, fits nearly any name. So a name that fits no
         # other must also be one the base game uses: naval_base_speed_factor passed here and failed in the game.
         fits = [p for p in self.patterns if p.match(name)]
@@ -83,18 +86,18 @@ class GameRefs:
         return names
 
     def is_known(self, name: str) -> bool:
+        """Whether the game documents an effect, trigger or modifier of this name."""
         return (name in self.effects or name in self.triggers or name in self.modifiers
                 or any(p.match(name) for p in self.patterns))
 
     @staticmethod
     def _doc_names(path: Path) -> set[str]:
+        """The names that one of the game's documentation files lists in its index."""
         if not path.exists():
             return set()
         return set(re.findall(r"^\* \[([A-Za-z0-9_<>]+)\]\(#", path.read_text(encoding="utf-8", errors="replace"), re.M))
 
 
-# Keys that may appear inside script blocks without being effects or triggers: parameters of other
-# commands, scopes and logic words. Unknown keys are reported as warnings, not errors.
 def found_league(prefix: str, name: str) -> str:
     """Create a league. The base game lets a faction's leader join another faction, which dissolves its own and brings the members along:
     in run 1.5m nine states of three leagues entered Britain's alliance that way in one month. An AI leader keeps its league, and
@@ -103,6 +106,8 @@ def found_league(prefix: str, name: str) -> str:
             f"else = {{ create_faction = {name} }}")
 
 
+# Keys that may appear inside script blocks without being effects or triggers: parameters of other
+# commands, scopes and logic words. Unknown keys are reported as warnings, not errors.
 SCRIPT_WORDS = {
     "limit", "if", "else", "else_if", "AND", "OR", "NOT", "ROOT", "FROM", "PREV", "THIS", "OVERLORD", "capital_scope", "controller",
     "array", "template", "winner_scope", "loser_scope",   # start_peace_conference (effects_documentation.md gives them only in its example)
@@ -154,12 +159,18 @@ LEAGUE_FACTOR = 5
 
 
 def script_keys(raw: str) -> set[str]:
+    """Every word that stands before =, < or > in a piece of script."""
     return set(re.findall(r"(?m)(?:^|[\s{])([A-Za-z_][A-Za-z0-9_]*)\s*(?:=|>|<)", raw))
 
 
 # --------------------------------------------------------------------- the build ----
 
 class Content:
+    """Everything the mod adds beyond the map and the countries' own files. tools/generate.py makes one and calls `build`.
+
+    Every system's module gets this object as `c`. It writes with `c.emit`, adds its texts to `c.loc`, and reports with
+    `c.errors`, which stop the build, or `c.warnings`. docs/architecture.md lists the rest of what it offers.
+    """
     def __init__(self, game: Path, emit, prefix: str, nations: dict, state_text: dict[int, tuple[str, bytes]]):
         self.game, self.emit, self.prefix = game, emit, prefix
         self.nations = nations          # tag -> merged nation table (only generated nations)
@@ -189,6 +200,7 @@ class Content:
     # ---------------------------------------------------------------- traits ----
 
     def derived_traits(self, tag: str) -> set[str]:
+        """The traits that the map gives a country: its resources, a naval base, a dockyard."""
         traits = set()
         for sid in self.countries[tag]["states"]:
             text = self.state_text[sid][1].decode("latin-1")
@@ -204,6 +216,7 @@ class Content:
         return traits
 
     def traits(self, tag: str) -> set[str]:
+        """A country's traits, from data/blocs.toml and from the map. They decide which focus branches and rules it gets."""
         if tag in self.breakaways:
             return set()   # the generated trait triggers list only the states, so the game hides these branches from it
         hand = set(self.blocs["nations"].get(tag, {}).get("traits", []))
@@ -215,6 +228,8 @@ class Content:
     # --------------------------------------------------- triggers and effects ----
 
     def build_bloc_system(self) -> None:
+        """The leagues of data/blocs.toml: triggers for tiers, traits and membership, which most other modules use, and the
+        effects that found a league and ask to join one."""
         blocs, members = self.blocs["blocs"], self.blocs["nations"]
         tags = [t for t, n in self.nations.items()]
         for tag in tags:
@@ -321,6 +336,7 @@ class Content:
     # ------------------------------------------------------------------- ideas ----
 
     def build_ideas(self) -> None:
+        """The spirits in data/ideas/. Fills `known_ideas`, which later checks need, and `start_ideas` for the history files."""
         foreign = load(DATA / "foreign_icons.toml")["spirits"]
         for stem, data in load_dir("ideas"):
             canadian = stem.removeprefix("start_") in ("canada", "ABA", "SKW", "MNB", "BCL", "ONT", "QUE", "NBR", "NVS", "PEI", "NFL")
@@ -368,6 +384,7 @@ class Content:
     # ------------------------------------------------------------------ events ----
 
     def build_events(self) -> None:
+        """The events in data/events/, and the effects those files hook to the game's on_actions. Fills `known_events`."""
         for stem, data in load_dir("events"):
             ns = data["namespace"]
             out = [f"add_namespace = {ns}\n"]
@@ -489,6 +506,8 @@ class Content:
 
     def focus_block(self, f: dict, excl: set[str], keyword: str, depth: int, branch: str, offsets: list[tuple[str, int, int]],
                     growth: tuple[int, str] | None = None) -> list[str]:
+        """One focus as script. `keyword`: focus or shared_focus; `branch`: its allow_branch; `offsets`: (tag, dx, dy) for the
+        countries that see it elsewhere; `growth`: (factor, trigger) for a further AI weight."""
         t = "\t" * depth
         fid = f["id"]
         lines = [f"{t}{keyword} = {{", f"{t}\tid = {fid}", f"{t}\ticon = {f['icon']}",
@@ -852,6 +871,8 @@ class Content:
         return True
 
     def check_script(self, raw: str, where: str) -> None:
+        """Check a piece of script from a data file or a module: unbalanced brackets and people who are not in data/characters
+        are errors, and a word the game does not document is a warning. `where` is named in the message."""
         if raw.count("{") != raw.count("}"):
             self.errors.append(f"{where}: unbalanced braces")
         for cid in re.findall(r"(?:recruit_character|promote_character|retire_character)\s*=\s*(\w+)", raw):
@@ -867,6 +888,11 @@ class Content:
     # ------------------------------------------------------------------ build ----
 
     def build(self) -> None:
+        """Run the module of every system in turn, then the focus trees, and write the texts last.
+
+        The order matters: a module may read what an earlier one left on this object (docs/architecture.md, "The order of the
+        modules").
+        """
         self.out: dict[str, str | bytes] = {}       # every file so far, for the tools that read what another has written
         emit = self.emit
 

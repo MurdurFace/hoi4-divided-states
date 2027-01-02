@@ -9,6 +9,7 @@ SEATS = 8               # taken regions shown at once: work under way first, the
 
 
 def build(c) -> None:
+    """Draws the panel with tools/board.py from what tools/proclaim.py leaves behind, so it runs after it."""
     p, s, w = c.prefix, c.proclaim_settings, c.in_words
     b = Board(c, "prp", "The Proclamation", "Decisions to make conquered states one nation. Prices in £pol_power",
               "OR = { " + " ".join(f"tag = {t}" for t in c.proclaim_tags) + " }", "GFX_decision_category_generic_political_actions", 113)

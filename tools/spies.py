@@ -24,6 +24,7 @@ TOKENS = {
 
 
 def build(c):
+    """Writes the effect that takes the entries away, and calls it when an operation ends and once a week."""
     p = c.prefix
     lines = []
     for tag in TAGS:

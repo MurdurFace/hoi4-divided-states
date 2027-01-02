@@ -16,6 +16,8 @@ FED = "FED"
 
 
 def build(c) -> None:
+    """Works out how many of its regions each league needs, then writes the proclamation and the work that makes taken regions
+    core. Leaves `c.proclaims`, `c.proclaim_tags` and `c.proclaim_settings` for the panel (tools/proclaim_panel.py)."""
     with open(DATA / "federation.toml", "rb") as fh:
         data = tomllib.load(fh)
     s, names, p = data["proclaim"], data["names"], c.prefix

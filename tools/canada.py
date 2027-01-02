@@ -29,6 +29,7 @@ TEMPLATES = {
 
 
 def load() -> dict:
+    """data/canada.toml, with the defaults filled in for each province."""
     with open(DATA / "canada.toml", "rb") as fh:
         table = tomllib.load(fh)
     table["nations"] = {t: table["defaults"] | n for t, n in table["nations"].items()}
@@ -121,6 +122,9 @@ def federal_militia(text: str, keep: int, home: int, where: str) -> str:
 
 def build(game, emit, prefix: str, state_text: dict, pending_states: dict, flag_art, name_list_body, content,
           unit_data: dict) -> None:
+    """Writes the provinces' countries, history and militia, and the new history files of Canada and Britain. Called by
+    tools/generate.py and not by content.py, as it needs its helpers: `pending_states` takes the regions with their new owners,
+    `flag_art(tag, nation, draw)` and `name_list_body(game, tag)` come from there, and `content` is the finished Content."""
     table = load()
     nations, ottawa = table["nations"], table["ottawa"]
     vanilla = set((DATA / "vanilla_tags.txt").read_text(encoding="utf-8").split())

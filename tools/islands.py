@@ -27,6 +27,8 @@ from common import DATA
 
 
 def build(c) -> None:
+    """Writes the meters, modifiers, missions, words and flags. An effect or trigger for a meter is written only for the
+    amounts that some file in data/ uses, so it reads all of them."""
     from content import script
     from secessions import FLAG_SIZES, flag_pixel, tga
     p = c.prefix

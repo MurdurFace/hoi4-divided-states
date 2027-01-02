@@ -34,6 +34,8 @@ def day(text: str) -> datetime.date:
 
 
 def build(c) -> None:
+    """Writes the elections, the ladder of emergency rule and the coups. Leaves `c.emergency` for the panel
+    (tools/emergency_panel.py)."""
     path = DATA / "politics.toml"
     if not path.exists():
         return

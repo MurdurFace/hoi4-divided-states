@@ -87,6 +87,8 @@ def split_actions(lines: list[str]) -> tuple[str, str, dict]:
 
 
 def build(c) -> None:
+    """Checks the data, then writes the ladder's decisions, events and effects, the rules for ending wars that no dispute started,
+    and the AI's strategies. Leaves `c.disputes` for the panel (tools/dispute_panel.py)."""
     path = DATA / "disputes.toml"
     if not path.exists():
         return

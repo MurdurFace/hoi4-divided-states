@@ -61,6 +61,8 @@ def country(tag: str | list[str], prefix: str) -> str:
 
 
 def build(c) -> None:
+    """Writes what each file in data/world/ defines, the monthly voices, and the base game's two AI plans for Japan. Runs
+    after the ordinary events and spirits, which it checks against. Leaves `c.cosmetic_flags` for tools/canada.py to draw."""
     from content import script
     p = c.prefix
     c.cosmetic_flags = {}       # drawn by tools/canada.py
